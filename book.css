@@ -1,0 +1,367 @@
+/* Shared booking and rescheduling layout */
+:root {
+  color-scheme: light;
+  --pine: #123c32;
+  --ink: #15362e;
+  --muted: #50655c;
+  --paper: #f7f8f4;
+  --soft: #eff6e5;
+  --rule: #dce3d9;
+  --lime: #d6f579;
+  --focus: #2a774c;
+  font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, h1, h2, h3, dl, dd { margin: 0 }
+a { color: inherit; text-underline-offset: .23em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+.wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 5; background: white }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap }
+.skip:focus { padding: 14px }
+header { border-bottom: 1px solid var(--rule) }
+nav, .brand, .nav-action, .total, .explore, .agree, #payment-link, footer { display: flex; align-items: center }
+nav { justify-content: space-between; gap: 12px; min-height: 83px }
+.brand { color: var(--pine); gap: 10px; text-decoration: none; font-size: 27px; line-height: 1; font-weight: 730; letter-spacing: -.055em }
+.brand small { display:block; text-transform:uppercase; font-size:9px; line-height:1.6; letter-spacing:.5px; font-weight:660; white-space:nowrap }
+@media(max-width:390px) { header .brand small { font-size:8px; letter-spacing:.12px } header .wrap { gap:6px } }
+.brand svg { flex: none; width: 38px; height: 38px }
+.nav-action {
+  gap: 14px; padding: 9px 17px; border: 1px solid #b7c6b8; border-radius: 999px;
+  font-size: 14px; font-weight: 610; text-decoration: none; line-height: 1.35;
+}
+.nav-action span { font-size: 18px; line-height: 1.3 }
+.nav-action:hover { border-color: var(--pine); background: white }
+.introduction { margin: clamp(36px, 4.5vw, 64px) 0 35px }
+.kicker {
+  color: var(--pine); display: flex; align-items: center; gap: 9px;
+  font-size: 12px; font-weight: 680; letter-spacing: .095em; text-transform: uppercase;
+}
+.introduction .kicker::before { content: ""; width: 18px; height: 9px; border-radius: 20px; background: var(--lime); box-shadow: inset 0 0 0 1px #123c3221 }
+h1, h2, legend { color: var(--pine); font-weight: 620; letter-spacing: -.038em; line-height: 1.14 }
+h1 { font-size: clamp(38px, 5.1vw, 64px); letter-spacing: -.045em; margin: 11px 0 16px; text-wrap: balance }
+.introduction p { font-size: clamp(16px, 1.45vw, 18px); max-width: 65ch; color: var(--muted); text-wrap: pretty }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(345px, 1fr); gap: 25px; align-items: start; margin-bottom: 58px }
+.picker, .panel, #summary { min-width: 0; border-radius: 22px; padding: clamp(22px, 2.9vw, 36px) }
+.picker, .panel { background: white; border: 1px solid var(--rule); box-shadow: 0 5px 14px #19332404 }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0 }
+legend, h2 { font-size: clamp(22px, 2vw, 26px); padding: 0 }
+.number {
+  display: inline-grid; place-items: center; vertical-align: middle; width: 28px; height: 28px;
+  margin: -4px 12px 0 0; border-radius: 50%; background: var(--lime); color: var(--pine);
+  font-size: 14px; font-weight: 680; letter-spacing: 0;
+}
+input[type=radio], input[type=checkbox] { accent-color: var(--pine); margin: 0; width: 19px; height: 19px; cursor: pointer; flex: none }
+.sessions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 28px }
+.choice {
+  display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 6px 5px; cursor: pointer;
+  border: 1px solid #aab9ae; border-radius: 13px; padding: 18px 20px; font-size: 15px; font-weight: 570;
+}
+.choice input { grid-column: 2; grid-row: 1 }
+.choice strong { grid-column: 1 / -1; font-size: 34px; letter-spacing: -.05em; font-weight: 650; line-height: 1.18; font-variant-numeric: tabular-nums }
+.choice small { font-size: 13px; font-weight: 550; letter-spacing: .025em; color: var(--muted) }
+.tax { display: block; grid-column: 1 / -1; font-size: 13px; line-height: 1.4; font-weight: 400 }
+.choice .tax { color: var(--muted) }
+.choice:hover, .slot:hover { border-color: var(--pine) }
+.choice:has(:checked), .session label:has(:checked) { border-color: var(--pine); background: var(--soft); box-shadow: inset 0 0 0 1px var(--pine) }
+.calendar { padding-top: 9px }
+.calendar legend { padding-top: 26px; border-top: 1px solid var(--rule); width: 100% }
+#timezone { font-size: 14px; color: var(--muted); margin-left: 40px }
+#notice:not(:empty) { padding: 11px 14px; background: #fff0c6; color: #623d03; margin-top: 16px; border-radius: 7px; font-size: 14px }
+.empty { display: flex; gap: 15px; align-items: start; margin-top: 23px; border-radius: 13px; background: #f4f6f0; padding: 23px }
+.empty svg { flex: none; width: 28px; color: #48735d }
+.empty h2 { letter-spacing: -.015em; font-weight: 640; font-size: 17px; line-height: 1.35 }
+.empty p { font-size: 14px; color: var(--muted); margin: 6px 0 14px }
+.explore { gap: 11px 24px; flex-wrap: wrap; font-size: 14px; font-weight: 620 }
+.day { margin-top: 24px }
+.day h2 { font-size: 15px; line-height: 1.35; margin-bottom: 11px; font-weight: 630; letter-spacing: -.01em }
+.times { display: flex; gap: 8px; flex-wrap: wrap }
+.slot {
+  display: inline-block; position: relative; border: 1px solid #aab9ae; border-radius: 9px; background: white;
+  min-width: 105px; padding: 11px 13px; text-align: center; font-size: 15px; font-weight: 590; cursor: pointer;
+}
+.slot input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.slot:has(:checked) { background: var(--pine); color: white; border-color: var(--pine) }
+.slot:has(:focus-visible), .choice:has(:focus-visible), .session label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px }
+.choice input:focus-visible, .session input:focus-visible { outline: 0 }
+#summary { position: sticky; top: 16px; background: var(--pine); color: #fff; font-size: 15px }
+#summary .kicker { color: var(--lime); font-size: 11px; gap: 9px; letter-spacing: .08em }
+#summary .kicker svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round }
+#summary h2 { font-size: clamp(26px, 2.35vw, 31px); color: white; font-weight: 580; margin: 13px 0 22px; scroll-margin-top: 24px }
+.date { font-weight: 620 }
+#summary-time { color: #e1ece5; margin-top: 3px }
+.total { justify-content: space-between; flex-wrap: wrap; gap: 8px; border-block: 1px solid #ffffff40; margin: 19px 0; padding: 17px 0 }
+.total > div { text-align: right }
+.total strong { font-size: 23px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; font-weight: 630 }
+.total small { color: #e2ecdf }
+.explain, .policy p, .merchant { color: #e0eae2 }
+.policy { margin-top: 22px }
+.policy h3 { font-size: 15px; margin-bottom: 4px; font-weight: 640 }
+.policy a { display: inline-block; margin-top: 10px; color: var(--lime); font-size: 14px }
+.agree { align-items: flex-start; gap: 10px; margin: 23px 0 16px; cursor: pointer }
+.agree input[type=checkbox] { margin-top: 2px; accent-color: var(--lime) }
+#summary :focus-visible { outline-color: var(--lime) }
+#payment-link { justify-content: space-between; gap: 10px; background: var(--lime); color: var(--pine); padding: 13px 17px; border-radius: 10px; text-decoration: none; font-weight: 670 }
+#payment-link span { font-size: 20px }
+#payment-link[aria-disabled=true] { background: #bed1c7; color: #334c40; cursor: not-allowed }
+#payment-link[href]:hover { background: #e6ffa0 }
+#payment-note { font-size: 13px; margin-top: 9px; color: #e2ecdf }
+footer { justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding: 22px 0 32px; font-size: 13px; color: var(--muted) }
+@media (max-width: 985px) {
+  .wrap { width: calc(100% - 48px) }
+  .layout { gap: 17px; grid-template-columns: minmax(0, 1.27fr) minmax(304px, 1fr) }
+  .picker, .panel, #summary { padding: 22px }
+  .choice { padding: 13px; font-size: 14px }
+  .sessions { gap: 9px }
+  .empty { padding: 18px; gap: 12px }
+  .empty svg { width: 24px }
+  .total > div { text-align: left }
+}
+@media (max-width: 800px) {
+  .wrap { width: min(630px, calc(100% - 32px)) }
+  nav { min-height: 71px }
+  .introduction { margin: 31px 0 25px }
+  .layout { grid-template-columns: 1fr; margin-bottom: 32px }
+  #summary { position: static }
+  .kicker { font-size: 11px }
+  .slot { min-width: 95px; padding-inline: 10px }
+  #timezone { margin: 3px 0 0 }
+  .choice strong { font-size: 29px }
+  .total > div { text-align: right }
+}
+@media (max-width: 460px) {
+  .wrap { width: calc(100% - 28px) }
+  .brand { font-size: 22px; gap: 7px }
+  .brand svg { width: 31px; height: 31px }
+  .nav-action { font-size: 13px; padding: 9px 11px; gap: 7px }
+  .picker, .panel, #summary { border-radius: 16px; padding: 18px }
+  .choice { padding: 12px 9px; font-size: 13px }
+  .choice input[type=radio] { width: 16px; height: 16px }
+  .choice strong { font-size: 26px }
+  .choice small, .tax { font-size: 12px }
+  .empty { display: block }
+  .empty svg { margin-bottom: 8px }
+  .slot { flex: 1 0 42%; max-width: calc(50% - 4px) }
+  .total strong { font-size: 19px }
+  footer { flex-wrap: wrap; font-size: 12px }
+}
+@media (max-width: 350px) {
+  .nav-action span { display: none }
+  .nav-action { min-height: 42px }
+  .picker, .panel, #summary { padding: 15px }
+  .number { margin-right: 8px; width: 25px; height: 25px }
+  legend, h2 { font-size: 20px }
+}
+@media (max-height: 730px) { #summary { position: static } }
+
+.session-result{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.support-links,footer.wrap{display:flex;gap:8px 20px;flex-wrap:wrap}
+.support-links{margin-top:16px;font-size:14px}
+.support-links a,.questions a,footer.wrap a,.form-help a{text-underline-offset:4px}
+footer.wrap span{margin-right:auto}
+.support-links a,footer.wrap a,.questions>div>a{display:inline-flex;align-items:center;min-height:44px}
+.questions{margin-block:48px;display:grid;grid-template-columns:1fr 1.8fr;gap:24px}
+.questions h2,.terms-grid h2{font-size:clamp(23px,2.5vw,32px);line-height:1.2;letter-spacing:-.04em;margin:12px 0}
+.questions details,.terms-grid section{border-top:1px solid var(--rule)}
+.questions details:last-child{border-bottom:1px solid var(--rule)}
+.questions summary{font-weight:630;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:12px 2px}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary:after{content:"+";font-size:22px;line-height:1}
+.questions details[open] summary:after{content:"−"}
+.questions p,.terms-grid p{color:var(--muted);margin:2px 0 20px;max-width:68ch}
+.questions a,.terms-grid a,.form-help a{color:var(--pine);text-decoration:underline}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 50px;margin:20px auto 46px}
+.terms-grid h2{margin:22px 0 14px;font-size:24px}
+.terms-grid p{font-size:16px}
+.support-topic{display:grid;gap:8px;margin:14px 0;font-weight:600}
+.support-topic select{max-width:100%;min-width:0;border-radius:9px;border:1px solid #889e90;background:white;color:var(--ink);font:inherit;font-weight:480;min-height:48px;padding:8px 12px}
+.official-form{font-size:16px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:14px 20px;margin-top:14px;border-radius:12px;text-decoration:none;background:var(--lime);color:var(--pine)}
+.form-help{color:var(--muted);font-size:15px}
+@media(max-width:730px){
+ .questions,.terms-grid{grid-template-columns:1fr;gap:10px;margin-block:30px}
+ .questions summary{line-height:1.4}
+ footer.wrap{align-items:flex-start;flex-direction:row;justify-content:flex-start;gap:5px 16px}
+ footer.wrap span{width:100%}
+ .support-links{gap:0 14px}
+}
+
+/* The appointment form shares its base sheet with support and rescheduling. */
+.booking {
+  --pine: #101c34;
+  --ink: #101c34;
+  --muted: #46536a;
+  --paper: #f6f8fa;
+  --soft: #edfcf8;
+  --rule: #d9e1e8;
+  --lime: #7affe0;
+  --focus: #096d91;
+  --sea: #066954;
+  --gutter: clamp(18px, 2.25vw, 30px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.booking .wrap { width: min(1180px, 92vw) }
+.booking header { background: white }
+.booking nav { min-height: 76px }
+.booking .nav-action { background: var(--pine); color: white; min-height: 44px; border-color: transparent }
+.booking .nav-action:hover { background: #243959 }
+.booking .introduction {
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: 22px; align-items: center; margin-block: clamp(28px, 3.4vw, 46px) 30px;
+}
+.booking .introduction .kicker, .booking .questions .kicker { color: var(--sea); font-size: 11px; letter-spacing: .12em }
+.booking .introduction .kicker::before { background: var(--sea); height: 2px; width: 25px }
+.booking h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.06; margin: 10px 0 12px; letter-spacing: -.05em }
+.booking .introduction p { max-width: 54ch; font-size: clamp(16px, 1.37vw, 18px); line-height: 1.5 }
+.booking .prep {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding-left: var(--gutter); border-left: 1px solid #bcc9d5;
+}
+.booking .prep svg { color: var(--sea); flex: 0 0 23px; width: 23px; height: 23px }
+.booking .prep h2 { font-size: 17px; line-height: 1.4; letter-spacing: -.018em; margin-bottom: 4px }
+.booking .prep p { font-size: 15px; max-width: 36ch }
+.booking .layout { gap: 22px; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr) }
+.booking .picker, .booking #summary { padding: var(--gutter); border-radius: 22px }
+.booking .picker { box-shadow: 0 7px 28px #101c3406 }
+.booking legend, .booking #summary h2 { font-size: clamp(21px, 2vw, 26px); line-height: 1.2; letter-spacing: -.035em; font-weight: 650 }
+.booking .number { background: var(--pine); color: var(--lime) }
+.booking .sessions { gap: 12px; margin: 20px 0 26px }
+.booking .choice {
+  align-content: start; align-items: center; gap: 0 7px;
+  grid-template-columns: minmax(0, 1fr) auto; border: 1px solid #bdc9d5;
+  padding: clamp(15px, 1.55vw, 20px); border-radius: 15px; text-wrap: pretty;
+}
+.booking .choice:hover, .booking .slot:hover { border-color: var(--sea) }
+.booking .choice:has(:checked) { background: var(--soft); border-color: #00806b; box-shadow: inset 0 0 0 1px #00806b }
+.booking .choice input { width: 20px; height: 20px; accent-color: var(--sea) }
+.booking .session-name { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.35; letter-spacing: -.025em; font-weight: 670 }
+.booking .session-rate {
+  display: flex; gap: 4px 14px; align-items: baseline; flex-wrap: wrap; grid-column: 1/-1;
+  margin-top: 12px; font-size: 14px; font-weight: 620;
+}
+.booking .session-rate strong { font-size: clamp(26px, 2.35vw, 32px); letter-spacing: -.04em; line-height: 1.18; white-space: nowrap }
+.booking .session-rate small { font-size: 12px; font-weight: 610; letter-spacing: 0 }
+.booking .choice .tax { font-size: 13px; margin-top: 3px }
+.booking .deliverable { grid-column: 1/-1; margin-top: 13px; color: #34445b; font-size: 15px; font-weight: 430; line-height: 1.47 }
+.booking .calendar { padding-top: 6px }
+.booking #timezone { line-height: 1.5; margin-bottom: 8px }
+.booking .day { margin: 0; padding-block: 15px; display: grid; grid-template-columns: 45% 1fr; gap: 12px; align-items: center }
+.booking .day + .day { border-top: 1px solid var(--rule) }
+.booking .day:last-child { padding-bottom: 0 }
+.booking .day h2 { margin: 0; letter-spacing: -.012em; text-wrap: pretty }
+.booking .slot { border-radius: 10px; min-width: 108px; padding: 12px 15px; line-height: 1.35; border-color: #96a7b9; font-variant-numeric: tabular-nums }
+.booking .slot:has(:checked) { background: var(--pine); border-color: var(--pine) }
+.booking .slot:has(:checked)::before { content: ""; display: inline-block; width: 8px; height: 5px; border: solid var(--lime); border-width: 0 0 2px 2px; transform: translateY(-3px) rotate(-45deg); margin-right: 7px }
+.booking .empty { background: #f0f5f9; margin-top: 19px }
+.booking .empty svg { color: var(--sea) }
+.booking .explore a { min-height: 44px; display: inline-flex; align-items: center; color: var(--sea) }
+.booking #summary {
+  position: static; background: radial-gradient(ellipse at 97% -10%, #203c59, transparent 57%), #0b162e;
+  font-size: 15px; line-height: 1.47; color: white;
+}
+.booking #summary .number { color: var(--pine); background: var(--lime) }
+.booking #summary h2 { margin: 20px 0 11px }
+.booking .session-result { color: #e0ebf7; margin: 0; text-wrap: pretty }
+.booking .selected-time { display: flex; gap: 12px; align-items: flex-start; padding: 15px 16px; margin-top: 20px; border: 1px solid #ffffff26; background: #ffffff0c; border-radius: 12px }
+.booking .selected-time svg { color: var(--lime); width: 21px; height: 21px; flex: none }
+.booking #summary-time { color: #e2ebf8 }
+.booking #summary-time:empty { margin: 0 }
+.booking .total { border-top: 0; margin: 0 0 18px; padding: 16px 0; font-weight: 570; font-variant-numeric: tabular-nums }
+.booking .total strong { display: block; font-size: 25px; line-height: 1.3; letter-spacing: -.03em }
+.booking .total small { display: block; margin-top: 3px }
+.booking #payment-note, .booking .total small, .booking .explain, .booking .policy p { color: #cdd9e9 }
+.booking .policy { margin-top: 16px }
+.booking .policy a { margin-top: 1px; min-height: 38px; display: inline-flex; align-items: center }
+.booking .agree { margin: 9px 0 8px; min-height: 44px; padding: 9px 0; color: white; font-weight: 560 }
+.booking .agree input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--lime) }
+.booking #payment-link { padding: 14px 20px; font-size: 16px; border-radius: 12px }
+.booking #payment-link[aria-disabled=true] { background: #c1ccdb; color: #25334c }
+.booking #payment-link[href]:hover { background: #b0ffed }
+.booking .support-links { border-top: 1px solid #ffffff33; margin-top: 16px; padding-top: 9px; margin-bottom: -7px; align-items: center }
+.booking .support-links a:hover { color: var(--lime) }
+.booking .questions summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+.booking .questions summary { min-height: 62px; padding-block: 10px; line-height: 1.45 }
+.booking .questions summary::after { color: var(--sea) }
+.booking .questions a { color: var(--sea); font-weight: 570 }
+.booking .official-form { grid-column: 1/-1; justify-self: start; background: var(--ink); color: white }
+
+@media (min-width: 961px) and (min-height: 920px) {
+  .booking #summary { position: sticky }
+}
+@media (max-width: 960px) {
+  .booking .wrap { width: min(720px, 93vw) }
+  .booking .layout, .booking .introduction { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  .booking .introduction { margin-block: 26px 22px; gap: 12px }
+  .booking .introduction p { max-width: 56ch }
+  .booking .prep { padding-left: 0; border: 0; gap: 8px }
+  .booking .prep svg { width: 19px; height: 19px; flex-basis: 19px; margin-top: 2px }
+  .booking .prep h2, .booking .prep p { font-size: 15px; line-height: 1.5 }
+  .booking .prep h2 { margin-bottom: 2px }
+  .booking .questions { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-block: 34px }
+}
+@media (max-width: 575px) {
+  .booking nav { min-height: 69px; gap: 8px }
+  .booking .brand { font-size: 22px; gap: 7px }
+  .booking .brand svg { width: 31px; height: 31px }
+  .booking .nav-action { font-size: 13px; gap: 5px; padding-inline: 11px }
+  .booking .introduction .kicker { font-size: 10px }
+  .booking .picker, .booking #summary { border-radius: 17px }
+  .booking .sessions { grid-template-columns: 1fr; margin: 17px 0 20px; gap: 10px }
+  .booking .choice { padding: 14px 15px }
+  .booking .session-name { font-size: 17px }
+  .booking .session-rate { margin-top: 6px; gap: 4px 12px }
+  .booking .session-rate strong { font-size: 24px }
+  .booking .deliverable { margin-top: 9px; font-size: 14px }
+  .booking .calendar legend { padding-top: 20px }
+  .booking #timezone { margin: 3px 0 0 }
+  .booking .day { display: block; padding-block: 16px }
+  .booking .times { margin-top: 11px }
+  .booking .slot { flex: 1 0 42%; max-width: calc(50% - 4px); min-width: 104px; padding-inline: 7px }
+  .booking .explore { gap: 0 18px }
+  .booking .empty { padding: 14px }
+  .booking .empty p { margin-bottom: 4px }
+  .booking .number { width: 25px; height: 25px; margin-right: 9px; font-size: 13px }
+  .booking .total strong { font-size: 21px }
+  .booking .support-links { gap: 0 16px }
+  .booking .policy a { min-height: 44px }
+  .booking .selected-time { padding: 13px; gap: 9px }
+}
+@media (max-width: 370px) {
+  .booking { --gutter: 14px }
+  .booking .brand { font-size: 21px }
+  .booking .brand small { letter-spacing: 0 }
+  .booking .nav-action span { display: none }
+  .booking .support-links { flex-direction: column; align-items: flex-start }
+  .booking legend, .booking #summary h2 { font-size: 20px }
+  .booking .selected-time { padding: 12px 10px; gap: 7px; font-size: 14px }
+  .booking .slot { font-size: 14px }
+}
+@media (forced-colors: active) {
+  .booking .choice:has(:checked), .booking .slot:has(:checked) { border: 3px solid Highlight }
+}
+
+
+.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}

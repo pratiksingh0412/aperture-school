@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aperture · Ten studies on scheduling and verification</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="description" content="Ten research notes connect arXiv preprints on scheduling, delegation and verification to Aperture project checks. Open each check to see the evidence.">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/research">
+<style>
+:root{--forest:#183b2e;--ink:#18231e;--soft:#48584d;--paper:#faf5e9;--surface:#fffdf6;--line:#d6d1bd;--mint:#e6ecda;--gold:#f6c45b;--accent:#206346}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:var(--forest);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,select,summary{cursor:pointer}button,select{font:inherit;color:var(--forest);min-height:44px}button:hover,select:hover{border-color:var(--forest)}:focus-visible{outline:3px solid #ac6113;outline-offset:3px}a:focus-visible{border-radius:2px}[hidden]{display:none!important}
+.frame{width:min(1080px,100%);margin:auto;padding-inline:clamp(15px,4vw,40px)}header{background:var(--forest);color:#fffdf4}header .frame,.actions,.titlebar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header .frame{padding-block:17px}.brand{display:flex;align-items:center;gap:9px;font:bold 28px Georgia,serif;letter-spacing:-.035em}.brand svg{width:22px;height:auto;fill:var(--gold)}header a{color:#fffdf4;font-size:14px}header a:focus-visible{outline-color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:26px;align-items:center;padding-block:clamp(28px,4vw,48px) 22px}.kicker{display:block;text-transform:uppercase;font-size:12px;line-height:1.5;letter-spacing:.12em;font-weight:740;color:var(--accent)}
+h1,h2,p{margin:0}h1{font:600 clamp(38px,5vw,57px)/1.02 Georgia,serif;color:var(--forest);letter-spacing:-.045em;margin:9px 0 14px;text-wrap:balance}h2{font:bold 25px/1.1 Georgia,serif;color:var(--forest);letter-spacing:-.025em}.hero p{max-width:62ch;font-size:17px}.diagram{background:var(--forest);padding:15px 10px 12px;border-radius:13px;color:white}.diagram svg{width:100%;display:block}.diagram p{color:#edf3e0;font-size:13px;text-align:center;line-height:1.3;margin:5px 0 3px}.note{font-size:14px;color:var(--soft);padding:13px 16px;background:var(--mint);border-radius:8px}.note strong{color:var(--forest)}
+.controls{margin:23px 0 13px}.actions,.titlebar{flex-wrap:wrap}.titlebar{margin-bottom:12px}.clear{border:1px solid transparent;background:transparent;padding:5px 2px;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}.clear:hover{border-color:transparent;text-decoration-thickness:2px}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button,select{border:1px solid #b4baa5;background:var(--surface);border-radius:7px;padding:8px 13px;font-size:14px;font-weight:620}.filters button{display:flex;gap:9px;align-items:center;justify-content:space-between}.filters button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}.filters b{display:inline-grid;place-items:center;background:var(--mint);border-radius:4px;min-width:24px;height:24px;padding:0 4px;font-size:13px;color:var(--forest)}.filters button[aria-pressed=true] b{background:var(--gold)}.sort{display:flex;gap:9px;align-items:center;color:var(--soft);font-size:14px}.sort select{padding-right:6px}
+.count{font-size:14px;color:var(--soft);margin:11px 0 0}.study{background:var(--surface);border:1px solid var(--line);border-radius:11px;margin:9px 0}.study[open]{border-color:#99a990}.study summary{display:grid;grid-template-columns:74px minmax(0,1fr) 28px;align-items:center;gap:16px;padding:16px 20px;border-radius:11px;list-style:none}.study summary::-webkit-details-marker{display:none}.study summary:hover .check{text-decoration:underline;text-underline-offset:4px}.date{display:block;background:var(--mint);color:var(--forest);font-weight:680;font-size:14px;padding:7px 6px;border-radius:6px;text-align:center}.study[open] .date{background:var(--gold)}.check,.byline{display:block}.check{font:bold 23px/1.2 Georgia,serif;letter-spacing:-.02em;color:var(--forest)}.byline{font-size:14px;color:var(--soft);margin-top:3px}.chevron{position:relative;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:transparent}.chevron::before,.chevron::after{content:"";position:absolute;background:var(--forest);width:12px;height:2px}.chevron::after{transform:rotate(90deg)}.study[open] .chevron::after{display:none}.study[open] .chevron{background:var(--mint);border-color:transparent}
+.study-body{display:grid;grid-template-columns:1fr 1fr;gap:17px 25px;margin:0 20px;border-top:1px solid var(--line);padding:19px 0 16px;font-size:15px}.study-body .kicker{margin-bottom:8px}.paper{display:block;font-weight:690;line-height:1.38}.paper span{color:var(--accent)}.research p,.test p+p{margin-top:10px}.test{border-left:1px solid var(--line);padding-left:24px}.limit{grid-column:1/-1;padding:10px 13px;background:#f4f1e6;border-radius:7px;font-size:14px;color:var(--soft)}
+.sources{background:var(--mint);border-radius:10px;padding:0 17px;margin:26px 0 14px}.sources summary{padding:15px 0;color:var(--forest);font-weight:700}.sources p{padding:0 0 13px;font-size:14px;max-width:91ch}footer{border-top:1px solid var(--line);margin-top:22px;padding-block:17px 32px;color:var(--soft);font-size:14px}
+@media(max-width:830px){.hero{grid-template-columns:1fr;gap:0}.diagram{display:none}.actions{align-items:stretch}.sort{margin-left:auto}.filters button{padding-inline:10px}.study-body{gap:15px}.test{padding-left:15px}}
+@media(max-width:670px){.hero{padding-block:25px 16px}.hero p{font-size:16px}.note{padding:11px 13px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.filters button{gap:4px;font-size:14px}.filters button b{min-width:21px;height:22px}.sort{width:100%;justify-content:space-between}.sort select{min-width:56%}.study summary{grid-template-columns:60px minmax(0,1fr) 25px;padding:14px 12px;gap:11px}.date{font-size:13px;padding:6px 3px}.check{font-size:20px}.byline{font-size:13px}.study-body{grid-template-columns:1fr;margin-inline:14px;padding:15px 0}.test{border:0;padding:0}.limit{font-size:14px}.titlebar{margin-bottom:5px}.controls{margin-top:15px}.brand{font-size:24px}header .frame{padding-block:15px}.brand svg{width:19px}.actions{gap:9px}.sources{padding:0 13px}.count,footer{font-size:13px}}
+@media(max-width:380px){.filters button{padding:8px;font-size:13px}.check{font-size:18px}.study summary{gap:8px}.brand{font-size:22px}.hero .kicker{font-size:11px}h1{font-size:33px}h2{font-size:23px}.clear{font-size:13px}}
+@media print{body{background:white;color:#111;font-size:10pt}.frame{padding:0;max-width:none}.actions,.clear,.diagram,.chevron,header a,footer{display:none}header{background:white;color:var(--ink)}.hero{grid-template-columns:1fr;padding:14px 0}.hero h1{font-size:28pt}.hero p,.note,.study-body,.limit{font-size:10pt}.study{break-inside:avoid}.study summary{padding:9px 13px}.study-body{padding:9px 0;gap:10px}.study .check{font-size:14pt}.paper::after{display:block;content:attr(href);font-size:9pt;font-weight:400}.sources{break-inside:avoid}}
+.skip{position:fixed;top:-120px;left:14px;z-index:5;background:var(--forest);color:#fffdf4;padding:12px 16px;border-radius:8px;font-weight:700}.skip:focus{top:12px}
+</style>
+<link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head>
+<body id="top">
+<a class="skip" href="#main">Skip to research notes</a>
+<header><div class="frame"><div class="brand"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 2Q7 1 11 5V18Q7 14 1 15ZM23 2Q17 1 13 5V18Q17 14 23 15Z"/></svg>Aperture</div><a href="#sources">Source notes</a></div></header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details>
+<main class="frame" id="main" tabindex="-1">
+<section class="hero" aria-labelledby="heading">
+<div><span class="kicker">Research notes · December 8–14, 2026</span>
+<h1 id="heading">When can tasks run together?</h1>
+<p>Open a check to see how ten preprints inform scheduling, delegation and verification in Aperture.</p></div>
+<div class="diagram" aria-hidden="true">
+<svg viewBox="0 0 224 102" fill="none"><path d="M27 51H49C62 51 62 21 76 21H99M49 51C62 51 62 81 76 81H99M125 21H148C163 21 163 51 177 51H197M125 81H148C163 81 163 51 177 51" stroke="#a9c7ae" stroke-width="2.2"/>
+<g fill="#f6c45b"><circle cx="24" cy="51" r="12"/><circle cx="200" cy="51" r="12"/></g><g fill="#ecf1df"><rect x="88" y="6" width="48" height="30" rx="8"/><rect x="88" y="66" width="48" height="30" rx="8"/></g>
+<g stroke="#183b2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 46 5 5-5 5m173 0 4 4 6-8M106 21l4 4 8-9M106 81l4 4 8-9"/></g></svg><p>Two checks. One review.</p></div>
+</section>
+<p class="note"><strong>Dates</strong> · We compare arXiv v1 submissions with December 11, the release-day reference. These software checks do not measure GPT-6.3 performance or student learning.</p>
+<section class="controls" aria-label="Study filters">
+<div class="titlebar"><h2>Project checks</h2><button class="clear" id="expand" type="button" hidden>Expand all</button></div>
+<div class="actions" id="actions" hidden>
+<div class="filters" role="group" aria-label="arXiv v1 date">
+<button type="button" data-filter="all" aria-pressed="true">All studies <b>10</b></button>
+<button type="button" data-filter="before" aria-pressed="false">Before Dec 11 <b>3</b></button>
+<button type="button" data-filter="release" aria-pressed="false">Release day <b>3</b></button>
+<button type="button" data-filter="after" aria-pressed="false">After Dec 11 <b>4</b></button>
+</div>
+<label class="sort" for="sort">Sort by <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Check name</option></select></label>
+</div>
+<p class="count" id="count" role="status">10 studies · December 8–14 inclusive</p>
+</section>
+<section id="studies" aria-label="Study list">
+<details class="study" data-id="2612.20271v1" data-group="after" data-date="2026-12-12" data-name="Queue order" open>
+  <summary><span class="date"><time datetime="2026-12-12">Dec 12</time></span>
+    <span class="study-head"><span class="check">Queue order</span><span class="byline">Lead author · Saif Punjwani <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.20271v1" target="_blank" rel="noopener noreferrer">Learning Libraries of Scheduling Heuristics with Verifiable Rewards <span aria-hidden="true">↗</span></a>
+      <p>RuleForge trains a model to propose scheduling rules. A simulator rewards each rule for what it adds to the existing collection.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Start with ready tasks. Use confirmed Task Mafia priority first, then the longest remaining chain. Break ties consistently.</p>
+      <p><strong>Expected</strong> · Run the same mixed-priority task list twice. Both runs should start tasks in the expected order.</p></div>
+    <p class="limit"><strong>Limit</strong> · The paper studies simulated workloads and optimization problems. It does not establish an optimal order for school projects.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.19820v1" data-group="after" data-date="2026-12-12" data-name="Dependency gate" >
+  <summary><span class="date"><time datetime="2026-12-12">Dec 12</time></span>
+    <span class="study-head"><span class="check">Dependency gate</span><span class="byline">Lead author · Tianao Li <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.19820v1" target="_blank" rel="noopener noreferrer">SpecSched: A Coordinated Speculative Decoding Control Plane for Multi-Agent Workflows on Edge GPUs <span aria-hidden="true">↗</span></a>
+      <p>SpecSched estimates how each extra verified token affects the whole workflow. A slow branch can hold up every task waiting for it.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Every downstream check waits for its slowest prerequisite.</p>
+      <p><strong>Expected</strong> · No job starts before all its dependencies have passed.</p></div>
+    <p class="limit"><strong>Limit</strong> · The experiments use speculative decoding on two hardware platforms. A software dependency check measures a much simpler property.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.19732v1" data-group="after" data-date="2026-12-12" data-name="Evidence before approval" >
+  <summary><span class="date"><time datetime="2026-12-12">Dec 12</time></span>
+    <span class="study-head"><span class="check">Evidence before approval</span><span class="byline">Lead author · Chengshuo Zhai <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.19732v1" target="_blank" rel="noopener noreferrer">Yimao: Goal-Centered Agents for Long-Horizon Tasks in Open Environments <span aria-hidden="true">↗</span></a>
+      <p>Yimao keeps the main goal separate from tool execution. It requires evidence for each subgoal and checks the final environment again.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>A project needs a test record and review before handoff.</p>
+      <p><strong>Expected</strong> · Review without evidence is blocked. A passing test alone cannot release the project.</p></div>
+    <p class="limit"><strong>Limit</strong> · The evaluation covers five interactive agent benchmarks. A simulated review cannot verify real student work.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.19555v1" data-group="after" data-date="2026-12-12" data-name="Independent replay" >
+  <summary><span class="date"><time datetime="2026-12-12">Dec 12</time></span>
+    <span class="study-head"><span class="check">Independent replay</span><span class="byline">Lead author · Koushik Ghosh <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.19555v1" target="_blank" rel="noopener noreferrer">A Multi-Agent Prover-Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing <span aria-hidden="true">↗</span></a>
+      <p>One agent proposes a cause and another checks it against the original data with statistical tools. The second agent can challenge the claim.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Compare the displayed route with the downloadable Python planner.</p>
+      <p><strong>Expected</strong> · The route, detour, required stop, time limit and impossible journey agree across both implementations.</p></div>
+    <p class="limit"><strong>Limit</strong> · The authors use synthetic manufacturing data. Two route planners can still agree on the same incorrect assumption.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.19424v1" data-group="release" data-date="2026-12-11" data-name="Explicit verdict" >
+  <summary><span class="date"><time datetime="2026-12-11">Dec 11</time></span>
+    <span class="study-head"><span class="check">Explicit verdict</span><span class="byline">Lead author · Ruide Yin <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.19424v1" target="_blank" rel="noopener noreferrer">When Do Explicit Verifier Verdicts Help LLM Agents? Evidence Quality and Repair in Self-Correction <span aria-hidden="true">↗</span></a>
+      <p>The authors hold the evidence fixed and vary how a verifier presents its judgment. Clear verdicts can help an agent decide when to revise.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Show the required threshold, observed result and failure that remains.</p>
+      <p><strong>Expected</strong> · The rover retest must show both the 9/10 target and the 9/10 result. The download must retain failed trial 7.</p></div>
+    <p class="limit"><strong>Limit</strong> · The effect varied by task and weakened with less reliable scores. A clear label cannot repair weak evidence.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.18401v1" data-group="release" data-date="2026-12-11" data-name="Permission boundary" >
+  <summary><span class="date"><time datetime="2026-12-11">Dec 11</time></span>
+    <span class="study-head"><span class="check">Permission boundary</span><span class="byline">Lead author · Haifeng Sun <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.18401v1" target="_blank" rel="noopener noreferrer">How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls? <span aria-hidden="true">↗</span></a>
+      <p>A monitor remembers how much permission has been used and which inputs are private when an agent moves between local and remote tools.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Keep private records on the device and separate from student downloads.</p>
+      <p><strong>Expected</strong> · Synthetic uploads cause zero outgoing requests and reset clears all displayed totals.</p></div>
+    <p class="limit"><strong>Limit</strong> · The analysis uses specific permission rules and recorded tool calls. A browser test covers only the actions exercised.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.17924v1" data-group="release" data-date="2026-12-11" data-name="Failure tracing" >
+  <summary><span class="date"><time datetime="2026-12-11">Dec 11</time></span>
+    <span class="study-head"><span class="check">Failure tracing</span><span class="byline">Lead author · Taiyu Zhu <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.17924v1" target="_blank" rel="noopener noreferrer">FABLoc: Forward Alarm Triggering and Backward Error Localization for Online Auditing of Multi-Agent Systems <span aria-hidden="true">↗</span></a>
+      <p>FABLoc first detects a warning in the current execution, then looks back for the earlier step that most likely caused it.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Keep the failing check visible next to its blocked dependent.</p>
+      <p><strong>Expected</strong> · A deliberately altered practice file fails the download check and blocks integration with the reason recorded.</p></div>
+    <p class="limit"><strong>Limit</strong> · The study uses recorded agent traces. A test with a deliberately damaged file covers only one failure path.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.14434v1" data-group="before" data-date="2026-12-09" data-name="Safe resumption" >
+  <summary><span class="date"><time datetime="2026-12-09">Dec 9</time></span>
+    <span class="study-head"><span class="check">Safe resumption</span><span class="byline">Lead author · Yanfei Zhang <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.14434v1" target="_blank" rel="noopener noreferrer">SATO: A Scheduling Harness for Turning SOPs into Single-Worker Work Orders <span aria-hidden="true">↗</span></a>
+      <p>SATO turns reviewed procedures into work orders and allows a pause only when the remaining steps can still fit a later shift.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Reopen an unfinished case at its last valid milestone and invalidate stale approval after a change.</p>
+      <p><strong>Expected</strong> · Moving between cases must preserve progress in the same session. Changing the plan must require new evidence.</p></div>
+    <p class="limit"><strong>Limit</strong> · The case study schedules one worker. It does not establish that the approach scales to a team or preserves work across devices.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.14428v1" data-group="before" data-date="2026-12-09" data-name="Forecast check" >
+  <summary><span class="date"><time datetime="2026-12-09">Dec 9</time></span>
+    <span class="study-head"><span class="check">Forecast check</span><span class="byline">Lead author · Jiahao Wang <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.14428v1" target="_blank" rel="noopener noreferrer">ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation <span aria-hidden="true">↗</span></a>
+      <p>ShadowSched screens policies with past requests and compares the most promising ones with a separate simulation of live traffic.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Compare predicted work with actual start, finish and dependencies.</p>
+      <p><strong>Expected</strong> · The run log must show elapsed time, peak concurrency and zero early starts. Forecasts cannot mark a task complete.</p></div>
+    <p class="limit"><strong>Limit</strong> · The reported results come from one provider’s serving infrastructure. A local timing record cannot predict production latency.</p>
+  </div>
+</details>
+<details class="study" data-id="2612.14381v1" data-group="before" data-date="2026-12-09" data-name="Capacity limit" >
+  <summary><span class="date"><time datetime="2026-12-09">Dec 9</time></span>
+    <span class="study-head"><span class="check">Capacity limit</span><span class="byline">Lead author · Yanhang Shi <span aria-hidden="true">·</span> arXiv v1</span></span>
+    <span aria-hidden="true" class="chevron"></span></summary>
+  <div class="study-body">
+    <div class="research"><span class="kicker">Study</span>
+      <a class="paper" href="https://arxiv.org/abs/2612.14381v1" target="_blank" rel="noopener noreferrer">CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving <span aria-hidden="true">↗</span></a>
+      <p>CARTA adjusts how many sessions can run together by estimating how much memory each will need after its context is shortened.</p>
+    </div>
+    <div class="test"><span class="kicker">Aperture check</span><p>Limit the number of simultaneous checks, then compare one and four slots.</p>
+      <p><strong>Expected</strong> · One-slot and four-slot runs should agree on outcomes, stay within their limits and make no paid model calls.</p></div>
+    <p class="limit"><strong>Limit</strong> · The study concerns memory-constrained model serving. A four-slot test cannot estimate the paper’s throughput gains.</p>
+  </div>
+</details>
+</section>
+<details class="sources" id="sources">
+<summary>Sources and selection</summary>
+<p>We chose ten relevant preprints from the <a href="https://export.arxiv.org/api/query?search_query=%28cat%3Acs.MA+OR+cat%3Acs.AI+OR+cat%3Acs.DC%29+AND+%28ti%3Aagent+OR+ti%3Aagents+OR+ti%3Ascheduling%29+AND+submittedDate%3A%5B202612080000+TO+202612142359%5D&amp;start=0&amp;max_results=180&amp;sortBy=submittedDate&amp;sortOrder=descending">arXiv search</a> for December 8–14, inclusive. The first 180 of 251 results were available for screening. Each title opens its versioned abstract. These dates do not establish peer review or a model release.</p>
+<p><a href="https://neurips.cc/Conferences/2026/Dates">NeurIPS</a> scheduled presentations that week. The <a href="https://neurips.cc/virtual/2026/workshop/137575">December 13 workshop</a> required registration for its detailed schedule. The <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Conference">OpenReview</a> notes API required verification. <a href="https://icml.cc/Conferences/2026/Dates">ICML</a> and <a href="https://2026.automl.cc/">AutoML</a> met earlier in the year.</p>
+<p><a href="https://paperswithcode.com/">Papers with Code</a> redirected to a trending list. The <a href="https://huggingface.co/api/daily_papers?date=2026-12-11">Hugging Face Daily Papers</a> API returned no matches for the ten selected IDs over the seven days. The <a href="https://blog.langchain.com/">LangChain</a> feed redirected to its blog. We could not verify the MLPapersWeekly archive.</p>
+</details>
+<footer><span>Aperture · Research notes</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+(() => {
+  const list = document.getElementById('studies');
+  const studies = Array.from(list.querySelectorAll('.study'));
+  const controls = Array.from(document.querySelectorAll('[data-filter]'));
+  const sort = document.getElementById('sort');
+  const expand = document.getElementById('expand');
+  const count = document.getElementById('count');
+  const sources = document.getElementById('sources');
+  const ranges = {all:'December 8–14 inclusive',before:'December 8–10',release:'December 11 only',after:'December 12–14'};
+  let group = 'all';
+  const visible = () => studies.filter(study => !study.hidden);
+  function label() {
+    expand.textContent = visible().every(study => study.open) ? 'Collapse all' : 'Expand all';
+  }
+  function update(changedGroup = false) {
+    const ordered = [...studies].sort((a,b) => {
+      if (sort.value === 'name') return a.dataset.name.localeCompare(b.dataset.name,'en');
+      const byDate = a.dataset.date.localeCompare(b.dataset.date);
+      return sort.value === 'old' ? byDate : -byDate;
+    });
+    for (const study of ordered) {
+      study.hidden = group !== 'all' && study.dataset.group !== group;
+      list.appendChild(study);
+    }
+    const current = visible();
+    if (changedGroup && !current.some(study => study.open)) ordered.find(study=>!study.hidden).open = true;
+    count.textContent = current.length + ' studies · ' + ranges[group];
+    for (const button of controls) button.setAttribute('aria-pressed',String(button.dataset.filter===group));
+    label();
+  }
+  for (const button of controls) button.addEventListener('click',() => { group=button.dataset.filter; update(true); });
+  sort.addEventListener('change',() => update());
+  expand.addEventListener('click',() => {
+    const open = !visible().every(study=>study.open);
+    for(const study of visible()) study.open = open;
+    label();
+  });
+  for(const study of studies) study.addEventListener('toggle',label);
+  const showSources = () => { if (location.hash==='#sources') sources.open = true; };
+  document.querySelector('header a').addEventListener('click',() => { sources.open = true; });
+  window.addEventListener('hashchange',showSources);
+  showSources();
+  let priorOpen = [];
+  window.addEventListener('beforeprint',() => {
+    priorOpen = [...visible(),sources].filter(item => !item.open);
+    for (const item of priorOpen) item.open=true;
+  });
+  window.addEventListener('afterprint',() => {for(const item of priorOpen) item.open=false;});
+  document.getElementById('actions').hidden=false;
+  expand.hidden=false;
+  update();
+})();
+</script>
+<script defer src="/site-paths.js?v=64d24b95711e" data-route="research" data-label="Scheduling and verification studies"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

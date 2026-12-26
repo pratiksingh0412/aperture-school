@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your program · Aperture School of Technology</title>
+<meta name="description" content="Answer four quick questions and match your goal to an Aperture camp, coaching option or free project. Compare prices from $149 and choose your next step.">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/find">
+<link rel="icon" href="/images/aperture.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#183b2e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aperture School of Technology">
+<meta property="og:title" content="Find your program · Aperture School of Technology">
+<meta property="og:description" content="Answer four quick questions and match your goal to an Aperture camp, coaching option or free project.">
+<meta property="og:url" content="https://aperture-technology-group.pages.dev/find">
+<meta property="og:image" content="https://aperture-technology-group.pages.dev/robotcamp-intro.jpg">
+<meta property="og:image:alt" content="Find your program · Aperture School of Technology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Aperture program finder","url":"https://aperture-technology-group.pages.dev/find","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Aperture School of Technology","url":"https://aperture-technology-group.pages.dev/"}}</script>
+<link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Sans";src:url(/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Instrument";src:url(/serif-regular.woff2) format("woff2");font-display:swap}
+:root{--paper:#f7f2e6;--card:#fffdf7;--ink:#152a22;--muted:#5c6c62;--green:#183b2e;--green2:#25604c;--gold:#f3c56a;--line:#ded8c5;--chip:#eef0e5;--focus:#b4590e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 88% -8%,#fbe9bd66,transparent 62%),radial-gradient(900px 480px at -8% 6%,#dfe9d866,transparent 58%),var(--paper);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.fskip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--green);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;text-decoration:none;font-weight:600}
+.fskip:focus{top:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.fwrap{width:min(1120px,90%);margin:0 auto}
+/* Header */
+.fhead{position:sticky;top:0;z-index:20;background:#f7f2e6e0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4deccaa}
+.fbar{display:flex;align-items:center;gap:10px 26px;min-height:70px}
+.fbrand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.fbrand img{display:block;width:36px;height:36px}
+.fname{display:flex;flex-direction:column;line-height:1.05}
+.fname strong{font-size:21px;font-weight:750;letter-spacing:-.025em}
+.fname small{font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:#5f6f65;margin-top:3px}
+.fhead nav{display:flex;align-items:center;gap:22px;font-size:14.5px;font-weight:550}
+.fhead nav a{text-decoration:none;color:#263c33;padding:6px 0}
+.fhead nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.fcta{display:inline-flex;align-items:center;min-height:40px;padding:9px 18px;border-radius:999px;background:#152a22;color:#fff;text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap;transition:background .15s ease}
+.fcta:hover{background:#2a4036}
+/* Hero */
+.fhero{padding:clamp(44px,6.4vw,92px) 0 clamp(24px,3vw,42px);position:relative}
+.feyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3b5c4f}
+.fdot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #f3c56a3d}
+.fhero h1{font-family:Instrument,Georgia,serif;font-weight:400;font-size:clamp(46px,7.4vw,96px);line-height:.97;letter-spacing:-.028em;margin:18px 0 22px;max-width:12ch}
+.fhero h1 em{font-style:normal;color:#1f6a52;position:relative;white-space:nowrap}
+.fhero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.07em;height:.09em;border-radius:99px;background:linear-gradient(90deg,#f3c56a,#e9a23b);z-index:-1}
+.fdek{font-size:clamp(17px,1.55vw,20px);line-height:1.55;color:#41554b;max-width:56ch;margin-bottom:30px}
+.fstats{display:flex;flex-wrap:wrap;gap:14px 40px}
+.fstats strong{display:block;font-family:Instrument,Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.02em;color:var(--green)}
+.fstats span{display:block;margin-top:5px;font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#62736a}
+/* Finder card */
+.fmain{padding:8px 0 22px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,36px);box-shadow:0 28px 70px -34px rgba(20,45,35,.4),0 1px 0 #fff inset;scroll-margin-top:92px}
+.ftop{display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,2.4vw,28px)}
+.fstep{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#4d6458;white-space:nowrap}
+.fprog{flex:1;height:6px;border-radius:99px;background:#e9e4d2;overflow:hidden}
+.fprog span{display:block;height:100%;width:25%;border-radius:99px;background:linear-gradient(90deg,#2a6a55,#f0be5a);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+.fprog .s1{width:25%}.fprog .s2{width:50%}.fprog .s3{width:75%}.fprog .s4{width:100%}
+.fghost{margin-left:auto;background:none;border:0;color:#1d5c46;font-size:13.5px;font-weight:650;cursor:pointer;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.fghost:hover{background:#eef0e5;text-decoration:underline;text-underline-offset:3px}
+.fpanel:focus{outline:none}
+.fq-title:focus,.fq-title:focus-visible{outline:none}
+.fq-title{font-family:Instrument,Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,44px);line-height:1.04;letter-spacing:-.022em;margin-bottom:8px;max-width:22ch}
+.fhint{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:22px;max-width:60ch}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease,background .15s ease}
+.fopt:hover{border-color:#2a6a55;background:#fffef9;box-shadow:0 12px 26px -20px rgba(20,60,42,.5);transform:translateY(-1px)}
+.fopt:active{transform:none}
+.fopt[aria-pressed="true"]{border-color:#2a6a55;background:#f1f6ec}
+.fkey{flex:none;width:34px;height:34px;border-radius:10px;background:var(--chip);color:#25493a;display:grid;place-items:center;font:700 13px/1 ui-monospace,monospace}
+.fopt[aria-pressed="true"] .fkey{background:#2a6a55;color:#fff}
+.ftxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ftxt strong{font-size:16.5px;font-weight:660;line-height:1.25;letter-spacing:-.015em}
+.ftxt small{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.farr{margin-left:auto;flex:none;color:#8ea096;font-size:18px;line-height:1;transition:transform .15s ease,color .15s ease}
+.fopt:hover .farr{transform:translateX(3px);color:#2a6a55}
+.fnav{margin-top:18px;display:flex;align-items:center;gap:14px}
+.fback{background:none;border:0;padding:7px 2px;color:#1d5c46;font-size:14px;font-weight:650;cursor:pointer;border-radius:7px}
+.fback:hover{text-decoration:underline;text-underline-offset:3px}
+.fnote{margin-top:16px;font-size:13px;color:#73827a}
+/* Results */
+.fchips{display:inline-flex;flex-wrap:wrap;gap:6px;margin:2px 0 20px}
+.fchip{display:inline-block;padding:5px 11px;border-radius:999px;background:#eef0e5;border:1px solid #dfe3d2;font-size:12.5px;font-weight:600;color:#3d564a}
+.fchip-btn{font-family:inherit;line-height:1.5;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.fchip-btn:hover{border-color:#2a6a55;background:#e4ecdc;text-decoration:underline;text-underline-offset:2px}
+.fresults{display:flex;flex-direction:column;gap:14px;counter-reset:m}
+.fmatch{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,26px);background:#fff;transition:border-color .15s ease,box-shadow .15s ease}
+.fmatch:first-child{border-color:#2a6a55;background:linear-gradient(180deg,#fffef8,#fff);box-shadow:0 18px 40px -30px rgba(20,60,42,.55)}
+.fmatch-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.fbest{padding:5px 11px;border-radius:999px;background:#f7e2b2;color:#6b4712;font-size:11.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.fkind{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#718077}
+.fmatch h3{font-family:Instrument,Georgia,serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.06;letter-spacing:-.02em;margin-bottom:8px}
+.fmatch .fblurb{font-size:15.5px;line-height:1.55;color:#3f5349;max-width:64ch;margin-bottom:12px}
+.fmeta{font-size:13.5px;font-weight:600;color:#284c3d;margin-bottom:16px}
+.fmatch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.fgo{display:inline-flex;align-items:center;min-height:44px;padding:11px 20px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:15px;font-weight:650;transition:background .15s ease,transform .15s ease}
+.fgo:hover{background:#255444;transform:translateY(-1px)}
+.falt{color:#1d5c46;font-size:14.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;border-radius:6px}
+.falt:hover{color:#123a2c}
+.fnext{margin-top:22px;padding:20px 22px;border-radius:18px;background:#f1ede0;border:1px solid #e4dfcc}
+.fnext h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+.fnext-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fnext-links a{color:#1d5c46;font-weight:600;font-size:14.5px;text-decoration:none;padding:5px 0}
+.fnext-links a:hover{text-decoration:underline;text-underline-offset:4px}
+/* Compare at a glance */
+.fcompare{padding:clamp(34px,5vw,68px) 0 8px}
+.fcompare>h2{font-family:Instrument,Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.04;letter-spacing:-.022em;margin-bottom:10px}
+.fcompare>p{font-size:16px;line-height:1.55;color:var(--muted);max-width:58ch;margin-bottom:26px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fccard{display:flex;flex-direction:column;gap:7px;padding:22px;border-radius:20px;border:1px solid var(--line);background:#fffdf8;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.fccard:hover{border-color:#8fa896;box-shadow:0 18px 36px -26px rgba(20,50,35,.45);transform:translateY(-2px)}
+.fccard small{font-size:11.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#718077}
+.fccard strong{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.fccard p{font-size:14.5px;line-height:1.5;color:#54665c}
+.fccard .fcprice{margin-top:auto;padding-top:8px;font-size:14px;font-weight:650;color:#1d5c46}
+/* Footer */
+.ffoot{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding:26px 0 104px;font-size:14px;color:var(--muted)}
+.ffoot .fwrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.ffoot nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-right:auto}
+.ffoot a{text-decoration:none;color:#33493f;font-weight:550}
+.ffoot a:hover{text-decoration:underline;text-underline-offset:4px}
+/* Responsive */
+@media(max-width:900px){
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fhead nav{display:none}
+}
+@media(max-width:640px){
+  .fbar{min-height:62px}
+  .fname small{display:none}
+  .fcta{padding:8px 14px;font-size:13px}
+  .fhero{padding-top:34px}
+  .fopts{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .fcard{border-radius:20px}
+  .fopt{padding:13px 14px}
+  .fmatch-actions{gap:8px 14px}
+  .ffoot{padding-bottom:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fopt,.farr,.fgo,.fccard,.fprog span{transition:none}
+  .fopt:hover,.fgo:hover,.fccard:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="fskip" href="#finder">Skip to the program finder</a>
+<header class="fhead">
+  <div class="fwrap fbar">
+    <a class="fbrand" href="/"><img src="/images/aperture.svg" width="36" height="36" alt=""><span class="fname"><strong>Aperture</strong><small>School of Technology</small></span></a>
+    <nav aria-label="Main"><a href="/camps">Camps</a><a href="/pricing">Pricing</a><a href="/guides">Projects</a><a href="/school">School</a></nav>
+    <a class="fcta" href="/book">Book a session</a>
+  </div>
+</header>
+<main>
+  <section class="fhero">
+    <div class="fwrap">
+      <p class="feyebrow"><span class="fdot" aria-hidden="true"></span>Program finder · About one minute</p>
+      <h1>Find the right <em>program.</em></h1>
+      <p class="fdek">Four quick questions. We match your answers to a camp, a coach or a free project, with the price and next step you need to choose.</p>
+      <ul class="fstats">
+        <li><strong>$149</strong><span>Camps from</span></li>
+        <li><strong>$250</strong><span>Coaching from</span></li>
+        <li><strong>Free</strong><span>Labs and guides</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="fwrap fmain" id="finder" aria-label="Program finder">
+    <div class="fcard">
+      <div class="ftop">
+        <span class="fstep" id="fstep">Question 1 of 4</span>
+        <div class="fprog" aria-hidden="true"><span id="fbar" class="s1"></span></div>
+        <button type="button" class="fghost" id="frestart" hidden>Start over</button>
+      </div>
+      <div class="fpanel" id="fpanel">
+        <noscript><p class="fhint">The interactive finder needs JavaScript. You can still compare every option below, or open <a href="/camps">camps</a>, <a href="/pricing">pricing</a> or the <a href="/guides">project catalog</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="fwrap fcompare" aria-labelledby="fcompare-title">
+    <h2 id="fcompare-title">Every option at a glance</h2>
+    <p>Prefer to compare first? These are the main programs, with public prices. No email needed.</p>
+    <div class="fgrid">
+      <a class="fccard" href="/camps"><small>Live online camps</small><strong>Three-day camps</strong><p>One finished project in six live hours. 35 projects for ages 7–17.</p><span class="fcprice">From $149 · See dates →</span></a>
+      <a class="fccard" href="/pricing#paths"><small>Camp paths</small><strong>Go deeper</strong><p>Two or three camps that build on each other, or one project each month.</p><span class="fcprice">$328–$547 · From $349/month →</span></a>
+      <a class="fccard" href="/book"><small>1:1 coaching</small><strong>Internship and college prep</strong><p>Turn a project into a résumé bullet, a portfolio outline and an interview answer.</p><span class="fcprice">$250 · 60 min →</span></a>
+      <a class="fccard" href="/school-help"><small>School help</small><strong>Tutoring and practice</strong><p>Find the skill gap, practice it and show what changed.</p><span class="fcprice">Free practice · Rates by request →</span></a>
+      <a class="fccard" href="/studio"><small>Free in the browser</small><strong>Code Studio and labs</strong><p>Scratch blocks, Python, PixelPAD, robotics and 3D worlds. No account.</p><span class="fcprice">Free →</span></a>
+      <a class="fccard" href="/programs"><small>Teams and schools</small><strong>Workshops and partnerships</strong><p>Team sessions, interview clinics, school programs and business project briefs.</p><span class="fcprice">Schools from $4,800/year →</span></a>
+    </div>
+  </section>
+</main>
+<footer class="ffoot">
+  <div class="fwrap">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/camps">Camps</a><a href="/pricing">Pricing</a><a href="/guides">Project catalog</a><a href="/school">Our school</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
+    <span>© 2026 Aperture School of Technology</span>
+  </div>
+</footer>
+<script src="/aperture-plus.js?v=20261230" defer></script>
+<script src="/find.js?v=20261230" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+.eng-vision{
+  --ev-edge:#304563;--ev-dim:#c0cfe6;--ev-teal:#65ead7;--ev-gold:#ffd391;
+  color:#f3f8ff;color-scheme:dark;min-width:0;font-size:15px;line-height:1.4;
+  container:vision / inline-size
+}
+.eng-vision *{box-sizing:border-box;min-width:0}
+.eng-vision [hidden]{display:none!important}
+.eng-vision button,.eng-vision select,.eng-vision input{font:inherit;margin:0}
+.eng-vision button,.eng-vision select,.eng-vision .ev-pick{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 15px;border:1px solid #526681;background:#152945;color:#fff;border-radius:10px;
+  line-height:1.25;letter-spacing:0;font-weight:650;min-height:42px;cursor:pointer;
+  text-decoration:none;text-transform:none;white-space:normal;box-shadow:none
+}
+.eng-vision input{accent-color:var(--ev-teal);cursor:pointer}
+.eng-vision :is(button,select,input,canvas,summary):focus-visible,.eng-vision .ev-pick:focus-within{
+  outline:3px solid #ffc571;outline-offset:3px
+}
+.eng-vision :is(button,select,.ev-pick):hover{border-color:var(--ev-teal);background:#1c3654}
+.eng-vision button:disabled,.eng-vision input:disabled{opacity:.52;cursor:default}
+.eng-vision .ev-tools{
+  display:grid;grid-template-columns:minmax(160px,.89fr) minmax(140px,1.4fr) auto auto;
+  align-items:center;gap:clamp(14px,2.2cqw,29px);margin:0 0 14px
+}
+.eng-vision .ev-tools label,.eng-vision .ev-caption label,.eng-vision .ev-title label{
+  margin:0;letter-spacing:0;text-transform:none
+}
+.eng-vision .ev-select,.eng-vision .ev-range,.eng-vision .ev-caption,.eng-vision .ev-key{
+  font-size:14px;color:var(--ev-dim)
+}
+.eng-vision .ev-select,.eng-vision .ev-range{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;font-weight:600
+}
+.eng-vision .ev-range span,.eng-vision .ev-title,.eng-vision .ev-caption,.eng-vision .ev-credit,.eng-vision .ev-mark{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+.eng-vision .ev-range output{font-weight:700;font-size:16px;line-height:1.1;color:var(--ev-teal);font-variant-numeric:tabular-nums}
+.eng-vision .ev-range input{width:100%;height:42px;background:transparent;border:0;padding:0}
+.eng-vision .ev-select select{width:100%;font-size:15px;padding-inline:11px;display:block}
+.eng-vision .ev-option,.eng-vision .ev-go,.eng-vision .ev-key,.eng-vision .ev-key span{
+  display:flex;align-items:center;gap:9px;font-weight:600;cursor:pointer
+}
+.eng-vision .ev-tools .ev-option,.eng-vision .ev-go{align-self:end;min-height:42px}
+.eng-vision .ev-go{cursor:default}
+.eng-vision .ev-option input{width:18px;height:18px;flex:none}
+.eng-vision button[data-v=run]{background:var(--ev-teal);border-color:var(--ev-teal);color:#071b2c;gap:9px;font-weight:800}
+.eng-vision button[data-v=run]:hover{background:#a4f8eb}
+.eng-vision button[data-v=run] span{font-size:11px}
+.eng-vision .ev-frames{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px
+}
+.eng-vision .ev-frame{
+  margin:0;padding:0;overflow:hidden;border:1px solid var(--ev-edge);border-radius:16px;
+  background:linear-gradient(140deg,#172f4b,#0d203b);box-shadow:0 8px 30px #020a161f
+}
+.eng-vision .ev-title{min-height:49px;padding:6px 13px}
+.eng-vision .ev-title strong{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.eng-vision .ev-title b{font-size:13px;margin-right:6px;color:var(--ev-gold);letter-spacing:.06em}
+.eng-vision .ev-frame + .ev-frame b{color:var(--ev-teal)}
+.eng-vision .ev-pick{
+  position:relative;overflow:hidden;font-size:13px;color:#e5efff;
+  padding:7px 11px;min-height:34px;border-radius:9px;background:#203957
+}
+.eng-vision .ev-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.eng-vision canvas{
+  display:block;position:static;width:100%;height:auto;aspect-ratio:16/9;
+  background:#071229;border-radius:0;border:0;padding:0;max-width:none
+}
+.eng-vision canvas:focus-visible{outline-offset:-4px}
+.eng-vision canvas[data-v=train],.eng-vision canvas.ev-edit{cursor:crosshair;touch-action:none}
+.eng-vision .ev-caption{padding:4px 14px;min-height:42px;font-size:13px;font-variant-numeric:tabular-nums}
+.eng-vision .ev-caption button{
+  color:var(--ev-teal);font-weight:650;border:0;border-radius:5px;
+  text-decoration:underline;text-underline-offset:3px;padding:5px 1px;min-height:33px;
+  background:transparent;flex:none
+}
+.eng-vision .ev-key{font-size:inherit;gap:17px}
+.eng-vision .ev-key span{cursor:default;gap:6px;font-weight:500}
+.eng-vision .ev-key span::before{content:"";width:14px;height:11px;border:2px dashed var(--ev-gold);border-radius:2px}
+.eng-vision .ev-key span:last-child::before{border:2px solid var(--ev-teal)}
+.eng-vision .ev-report{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;
+  border-radius:14px;background:#102741;border:1px solid var(--ev-edge);
+  margin:14px 0 0;padding:10px 0
+}
+.eng-vision .ev-scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.eng-vision .ev-scores div{display:grid;gap:1px;text-align:center;padding:0 4px;border-right:1px solid #35506d}
+.eng-vision .ev-scores span,.eng-vision .ev-credit{color:var(--ev-dim);font-size:13px}
+.eng-vision .ev-scores strong{
+  font-size:clamp(19px,2.28cqw,28px);font-variant-numeric:tabular-nums;
+  line-height:1.15;letter-spacing:-.04em;color:var(--ev-teal)
+}
+.eng-vision .ev-summary{display:grid;gap:2px;padding:0 14px 0 4px;font-size:14px;line-height:1.36}
+.eng-vision .ev-summary strong{color:var(--ev-gold);font-size:15px}
+.eng-vision .ev-credit{align-items:start;margin:11px 0 0;flex-wrap:wrap}
+.eng-vision details{display:block;margin:0;border:0;padding:0;background:transparent;font-size:14px}
+.eng-vision summary{color:var(--ev-teal);cursor:pointer;font-weight:650}
+.eng-vision details[open]{flex:1 1 100%}
+.eng-vision details p{margin:9px 0;color:#d3e5fc;line-height:1.5;max-width:87ch}
+.eng-vision .ev-error{margin:10px 0;padding:10px 14px;color:#ffddc8;background:#43212a;border-radius:10px}
+.eng-vision .ev-mark{border-top:1px solid #35506d;padding:8px 13px;font-size:13px}
+.eng-vision .ev-mark button{min-height:37px;flex:none}
+@container vision (max-width:880px){
+  .eng-vision .ev-tools{grid-template-columns:1fr 1fr;row-gap:8px}
+  .eng-vision .ev-go{justify-content:flex-end}
+  .eng-vision .ev-title{padding:6px 9px}
+  .eng-vision .ev-caption{padding:4px 9px;font-size:12px}
+  .eng-vision .ev-title strong{font-size:14px}
+  .eng-vision .ev-key{gap:9px}
+  .eng-vision .ev-report{grid-template-columns:1fr}
+  .eng-vision .ev-scores div:last-child{border:0}
+  .eng-vision .ev-summary{padding:0 16px}
+}
+@container vision (max-width:665px){
+  .eng-vision .ev-frames{grid-template-columns:1fr;gap:10px}
+  .eng-vision .ev-tools{grid-template-columns:1fr 1fr;column-gap:12px;font-size:14px;margin-bottom:10px}
+  .eng-vision .ev-tools .ev-option{font-size:13px;gap:6px}
+  .eng-vision .ev-go{gap:6px}
+  .eng-vision .ev-tools button{padding:7px 10px;min-height:44px}
+  .eng-vision .ev-range span,.eng-vision .ev-select select,.eng-vision .ev-select span{font-size:13px}
+  .eng-vision .ev-title strong{font-size:16px}
+  .eng-vision .ev-title{padding:5px 12px}
+  .eng-vision .ev-pick{min-height:38px}
+  .eng-vision .ev-key{gap:16px}
+  .eng-vision .ev-caption{padding:4px 13px;font-size:13px}
+  .eng-vision .ev-scores span{font-size:12px}
+  .eng-vision .ev-scores strong{font-size:clamp(18px,5.5cqw,25px)}
+}
+@container vision (max-width:399px){
+  .eng-vision .ev-tools{grid-template-columns:minmax(132px,1fr) minmax(114px,1fr);gap:6px}
+  .eng-vision .ev-select select{padding:5px}
+  .eng-vision .ev-tools button{padding:6px 8px;font-size:13px}
+  .eng-vision button[data-v=run] span{display:none}
+  .eng-vision .ev-title strong{font-size:14px}
+  .eng-vision .ev-pick{font-size:12px;padding:7px}
+  .eng-vision .ev-key{gap:7px}
+  .eng-vision .ev-caption{padding:3px 8px;font-size:12px}
+  .eng-vision .ev-key span::before{width:10px;height:8px}
+  .eng-vision .ev-report{gap:9px}
+  .eng-vision .ev-scores span{font-size:11px}
+  .eng-vision .ev-summary{padding-inline:10px;font-size:13px}
+  .eng-vision .ev-mark{flex-wrap:wrap}
+}
+@media (pointer:coarse){
+  .eng-vision .ev-pick,.eng-vision .ev-caption button,.eng-vision .ev-option,.eng-vision .ev-mark button{min-height:44px}
+}

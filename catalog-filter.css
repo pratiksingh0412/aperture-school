@@ -1,0 +1,19 @@
+.for-guides .ac-bar.ac-with-skill {
+  grid-template-columns: 1.3fr 1fr 1fr minmax(18rem, 1.2fr) auto;
+}
+.for-guides .ac-related-skills {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--green);
+  margin: 10px 0 0;
+  line-height: 1.45;
+}
+@media (max-width: 1150px) {
+  .for-guides .ac-bar.ac-with-skill { grid-template-columns: 1fr 1fr; }
+  .for-guides .ac-with-skill label:first-child { grid-column: 1 / -1; }
+  .for-guides .ac-with-skill label[for="ac-skill"] { grid-column: 1; }
+  .for-guides .ac-with-skill button { justify-self: start; }
+}
+@media (max-width: 655px) {
+  .for-guides .ac-bar.ac-with-skill { grid-template-columns: 1fr; }
+}

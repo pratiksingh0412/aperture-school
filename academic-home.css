@@ -1,0 +1,185 @@
+#app .offer-picker{grid-template-columns:repeat(6,minmax(0,1fr))}
+#app .relay-text [hidden]{display:none!important}
+#app :is(.aw-network,.ar-coach){font-family:"DM Sans",system-ui,sans-serif;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,65px);align-items:center;margin:clamp(22px,3vw,48px) auto;padding:clamp(26px,3.4vw,48px);border-radius:22px;color:#0e2038;text-align:left}
+#app .aw-network{background:#102039;color:white}
+#app .ar-coach{background:#e9efea;align-items:start}
+#app :is(.aw-network,.ar-coach)>*{min-width:0}
+#app :is(.aw-network,.ar-coach) h2{font:400 clamp(41px,4.3vw,64px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:12px 0 15px;color:inherit}
+#app :is(.aw-network,.ar-coach) p{font-size:clamp(16px,1.25vw,19px);line-height:1.57;margin:12px 0 22px;max-width:54ch;color:inherit}
+#app .aw-network .as-kicker,#app .aw-network .ar-links a{color:#ffda91}
+#app .aw-geo{display:block}#app .aw-geo img{width:100%;height:auto;display:block}
+#app a.ar-request{display:inline-block;font-weight:700;padding:14px 20px;border-radius:30px;color:white;background:#11223b;text-decoration:none}
+#app .aw-network a.ar-request{color:#142541;background:#f9d492}
+#app :is(.aw-network,.ar-coach) a:hover{text-decoration:underline;text-underline-offset:4px}
+#app .ar-links{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin-top:21px}
+#app .ar-links :is(a,button){font:650 15px/1.5 "DM Sans",sans-serif;color:#005b53;text-decoration:underline;text-underline-offset:4px}
+#app .ar-links button{background:none;cursor:pointer;padding:6px 0;border:0}
+#app .ar-coach small{display:block;margin-top:18px;font:400 14px/1.55 "DM Sans",sans-serif;color:#415367}
+#app .ar-practice{padding:clamp(18px,2.3vw,34px);background:#fffcf6;border-radius:16px;border:1px solid #d2ddd3}
+#app .ar-practice label{display:block;font:700 17px/1.4 "DM Sans",sans-serif}
+#app .ar-practice select{appearance:auto;display:block;width:100%;font:550 16px/1.5 "DM Sans",sans-serif;color:#15263d;background:white;border:1px solid #aebdb9;border-radius:8px;min-height:46px;padding:8px;margin:9px 0 16px}
+#app .ar-practice blockquote{border-left:3px solid #c6943d;margin:14px 0;padding:0 0 0 16px;font-weight:600}
+#app .ar-practice .as-goals{border:0;border-top:1px solid #ced6d5;background:none;padding:3px 0 0}
+#app .ar-practice .as-goals dl{display:block}#app .ar-practice .as-goals dl div{margin:8px 0}
+@media(max-width:800px){#app :is(.aw-network,.ar-coach){grid-template-columns:1fr;padding:24px;gap:22px}#app .aw-geo{max-width:480px;margin:auto}}
+@media(max-width:680px){#app .offer-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}#app .offer-picker button{padding:6px 1px;font-size:13px}#app :is(.aw-network,.ar-coach){padding:20px 18px}#app .ar-practice{padding:17px 14px}}
+@media(max-width:380px){#app .offer-picker button{font-size:12px}}
+#app .finder-ribbon .quick-rates,#app .aq-rate{display:flex;align-items:center;gap:10px}
+#app .finder-ribbon .quick-rates{font-size:14px}
+#app .quick-rates .aq-rate{gap:2px}
+#app .aq-rate :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;color:#13352f;padding:0 3px;font:600 14px/1.15 "DM Sans",sans-serif}
+#app .aq-rate a{color:#005e54;text-decoration:underline;text-underline-offset:4px;font-weight:750}
+#app .aq-rate button:hover{text-decoration:underline}
+@media(max-width:1240px){#app .finder-ribbon .quick-rates>span{display:none}}
+@media(max-width:960px){#app .finder-ribbon:has(.front-jumps){display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}}
+@media(max-width:620px){#app .finder-ribbon .ap-jump{gap:5px;width:100%;justify-content:space-between;padding-top:1px}
+#app .finder-ribbon .quick-rates{gap:6px}#app .aq-rate :is(a,button){padding:0;font-size:13px}}
+@media(max-width:360px){#app .finder-ribbon .quick-rates{gap:3px}#app .finder-ribbon .ap-jump button#program-open{padding-inline:5px;font-size:12px}#app .ap-jump button#program-open svg{display:none}#app .aq-rate :is(a,button){font-size:12px}#app .quick-rates .aq-rate{gap:0}}
+/* The opening affiliation directory is shared. Only the home instance is compact. */
+body:has(#app .aff-lead){background:#f4f4f1}
+#app #affiliations.aff-lead{margin:0 auto 14px;padding:clamp(10px,1.2vw,17px);border-radius:12px}
+#app .aff-lead#affiliations .aff-intro{padding:18px 10px;border-radius:6px}
+#app #affiliations.aff-lead h1{font:700 clamp(23px,2.25vw,34px)/1.15 "DM Sans",system-ui,sans-serif;text-align:center;color:#fff;max-width:none;letter-spacing:-.024em;margin:0;text-wrap:balance;white-space:normal}
+#app #affiliations.aff-lead .aff-intro p{font-size:clamp(14px,1.25vw,17px);margin-top:6px}
+#app #affiliations.aff-lead .aff-row{padding:14px 0 12px}
+#app #affiliations.aff-lead h3{margin:0 0 4px;font-size:12px;letter-spacing:.105em}
+#app #affiliations.aff-lead a.target{gap:5px;padding:5px 1px;min-height:48px;border-radius:5px}
+#app #affiliations.aff-lead a.target img{width:30px;height:30px}
+#app #affiliations.aff-lead a.target span{font-size:17px}
+#app #affiliations.aff-lead .aff-uspa{padding:5px 0;gap:0 12px}
+#app #affiliations.aff-lead .aff-uspa a{font-size:16px}
+#app #affiliations.aff-lead .aff-programs{border-radius:5px}
+#app #affiliations.aff-lead .aff-programs a{min-height:46px;border-radius:4px;padding:6px 2px;font-size:15px}
+#app #affiliations.aff-lead a:focus-visible{outline:3px solid #ffdc90;outline-offset:1px}
+@media(max-width:620px){
+ #app #affiliations.aff-lead{padding:6px;margin-bottom:8px;border-radius:6px}
+ #app #affiliations.aff-lead .aff-intro{padding:12px 5px}
+ #app #affiliations.aff-lead .aff-intro h1{font-size:clamp(19px,5.5vw,24px);max-width:26ch;margin:auto}
+ #app #affiliations.aff-lead .aff-intro p{font-size:13px;line-height:1.3}
+ #app #affiliations.aff-lead :is(.aff-grid,.aff-programs){grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ #app #affiliations.aff-lead .aff-row{padding:8px 0 6px}
+ #app #affiliations.aff-lead h3{font-size:10.5px;margin:0 0 2px}
+ #app #affiliations.aff-lead a.target{min-height:48px;gap:5px;padding:3px 0}
+ #app #affiliations.aff-lead a.target img{width:23px;height:23px}
+ #app #affiliations.aff-lead a.target span,#app #affiliations.aff-lead .aff-programs a{font-size:clamp(12px,3.28vw,15px);letter-spacing:-.02em}
+ #app #affiliations.aff-lead .aff-uspa{padding:8px 0 2px}
+ #app #affiliations.aff-lead .aff-uspa>span{font-size:10.5px}
+ #app #affiliations.aff-lead .aff-uspa a{font-size:14px}
+}
+@media(max-width:370px){#app #affiliations.aff-lead .aff-programs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A curriculum brief and a lab report share the same page grid. */
+#app:has(.aff-lead){--academic-blue:#1b517a;--academic-line:#cbd3d9;--academic-ink:#182735;--academic-muted:#405466;--academic-callout:#f9f3e7;--academic-label:700 12px/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace}
+body #app .aff-lead~:is(.lp-offer,.finder-ribbon,.offer-picker){border-radius:0;box-shadow:none}
+body #app .aff-lead~.lp-offer{background:#fff;border:1px solid var(--academic-line);margin:10px 0 0;padding:0}
+body #app .aff-lead~.lp-offer a{border-radius:0;background:transparent;box-shadow:none;color:var(--academic-blue);text-decoration:none;min-height:44px}
+body #app .aff-lead~.lp-offer :is(b,span,strong){color:inherit}
+body #app .aff-lead~.lp-offer a:hover{text-decoration:underline}
+body #app .aff-lead~.finder-ribbon{margin:0;padding:4px 0}
+body #app .aff-lead~.finder-ribbon :is(a,button){color:var(--academic-blue);background:none;border-radius:0}
+body #app .aff-lead~.finder-ribbon .front-jumps a{text-decoration:underline;text-underline-offset:3px}
+body #app .offer-picker,body #app #engineering-lab:not(.ex-camps) .ex-picks{border:1px solid var(--academic-line);gap:1px;padding:0;background:var(--academic-line);border-radius:0;margin:0;box-shadow:none;scroll-margin-top:8px}
+body #app .offer-picker button,body #app #engineering-lab:not(.ex-camps) .ex-picks a{font:650 15px/1.25 "DM Sans",Arial,sans-serif;border:0;border-radius:0;box-shadow:none;background:#fff;color:var(--academic-ink);min-height:46px;white-space:normal;letter-spacing:0}
+body #app .offer-picker button:hover,body #app #engineering-lab:not(.ex-camps) .ex-picks a:hover{background:#ebf2f7}
+body #app .offer-picker button[aria-pressed=true],body #app #engineering-lab:not(.ex-camps) .ex-picks a[aria-current]{background:var(--academic-blue);color:#fff}
+body #app .curriculum-record,body #app #engineering-lab:not(.ex-camps){display:block;min-height:0;height:auto;width:100%;margin:0 auto 22px;padding:clamp(18px,2vw,32px);background:white;box-shadow:none;border:1px solid var(--academic-line);border-top:4px solid var(--academic-blue);border-radius:0;color:var(--academic-ink);font:400 16px/1.55 "DM Sans",Arial,sans-serif;letter-spacing:0;text-align:left;overflow:visible}
+body #app .curriculum-record:before,body #app .curriculum-record:after,body #app .curriculum-record .relay-media:after{content:none}
+body #app :is(.curriculum-record,#engineering-lab:not(.ex-camps)) :is(.course-label,.ex-index,.ex-brief>small,.ex-screen>div,.ex-outcome>span,.course-examples>span),body #app .curriculum-record :is(.course-columns,.course-proof) h3{font:var(--academic-label);letter-spacing:.09em;text-transform:uppercase;display:block;color:var(--academic-blue);margin:0;text-align:left}
+body #app .curriculum-record h2#last-link,body #app #engineering-lab:not(.ex-camps) h2#ex-heading{color:var(--academic-ink);font:400 clamp(30px,3.1vw,46px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.024em;text-align:left;margin:7px 0 12px;max-width:none;white-space:normal;text-wrap:balance}
+body #app :is(.curriculum-record h2#last-link,#engineering-lab:not(.ex-camps) h2#ex-heading) em{color:inherit;font:inherit;letter-spacing:inherit;background:none;-webkit-text-fill-color:currentColor}
+body #app .curriculum-record h2 br{display:none}
+body #app .curriculum-record h2 br+em:before{content:' '}
+body #app .curriculum-record p,body #app #engineering-lab:not(.ex-camps) p{font:400 16px/1.55 "DM Sans",Arial,sans-serif;color:var(--academic-muted);width:auto;max-width:none;margin:0;text-align:left;text-wrap:pretty;letter-spacing:0}
+body #app .curriculum-record .course-intro{font-size:clamp(16px,1.23vw,18px);max-width:98ch}
+body #app .curriculum-record :is(a,.proof-open,.course-examples button),body #app #engineering-lab:not(.ex-camps) :is(.ex-hand,.ex-brief) a{color:var(--academic-blue);text-decoration:underline;text-underline-offset:3px;font:650 15px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:0}
+body #app .curriculum-record a:hover,body #app #engineering-lab:not(.ex-camps) a:hover{text-decoration-thickness:2px}
+body #app .curriculum-record .course-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 14px}
+body #app .curriculum-record .course-columns article{display:flex;flex-direction:column;align-items:start;padding:18px 20px 10px;min-width:0;background:#f7f7f5;border:1px solid var(--academic-line)}
+body #app .curriculum-record .course-columns article+article,body #app #engineering-lab:not(.ex-camps) .ex-outcome{background:var(--academic-callout)}
+body #app .curriculum-record .course-columns article+article h3,body #app #engineering-lab:not(.ex-camps) .ex-outcome>span{color:#805511}
+body #app .curriculum-record :is(.course-columns,.course-proof) p{margin-top:7px;color:#24384a;font-size:15px}
+body #app .curriculum-record .course-columns a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto}
+body #app .curriculum-record .course-proof,body #app #engineering-lab:not(.ex-camps) .ex-hand{background:#f1f6fa;padding:16px 20px;border:0;border-left:4px solid var(--academic-blue);color:var(--academic-ink)}
+body #app .curriculum-record .course-research{margin-top:6px;border:0;background:white;padding:0}
+body #app .curriculum-record .course-research summary{font-weight:650;cursor:pointer;color:var(--academic-blue);padding:12px 0}
+body #app .curriculum-record .course-research p{margin:0 0 12px;max-width:92ch}
+body #app .curriculum-record .course-options,body #app .curriculum-record .course-actions,body #app .curriculum-record .course-examples{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap}
+body #app .curriculum-record .course-options{gap:10px;margin-top:10px}
+body #app .curriculum-record .course-options a,body #app #engineering-lab:not(.ex-camps) .ex-open>a:first-child{display:inline-flex;align-items:center;gap:5px 12px;flex-wrap:wrap;padding:11px 18px;background:#172938;color:#fff;min-height:46px;border:1px solid #172938;border-radius:0;text-decoration:none}
+body #app .curriculum-record .course-options a+a{background:#fff;border-color:#1b517a;color:var(--academic-blue)}
+body #app .curriculum-record .course-options a:hover,body #app #engineering-lab:not(.ex-camps) .ex-open>a:first-child:hover{background:var(--academic-blue);color:#fff}
+body #app .curriculum-record .course-options small{font:400 14px/1.38 "DM Sans",Arial,sans-serif;color:inherit}
+body #app .curriculum-record .course-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;box-shadow:none}
+body #app .curriculum-record :is(.course-examples button,.proof-open,.open-relay){border:0;background:transparent;color:var(--academic-blue);border-radius:0;padding:6px 0;min-height:44px;box-shadow:none;font-size:14px}
+body #app .curriculum-record .course-examples{margin-top:5px;padding-top:4px;border-top:1px solid var(--academic-line)}
+body #app .curriculum-record .course-examples button[aria-pressed=true]{color:#172938;text-decoration:none}
+body #app .curriculum-record .course-body{display:flex;align-items:center;justify-content:space-between;gap:16px}
+body #app .curriculum-record .course-body .cover-photo{width:clamp(175px,24vw,320px);height:auto;position:static;inset:auto;aspect-ratio:16/9;object-fit:cover;opacity:1;transform:none}
+body #app .curriculum-record .course-viewer{position:relative}
+body #app .curriculum-record .open-relay{display:inline-flex;position:static;inset:auto;width:auto;gap:7px;align-items:center;transform:none}
+body #app .curriculum-record .open-relay:after{content:' · Satellite relay';font-weight:400}
+body #app .curriculum-record:not(.exploring) .relay-media{display:none}
+body #app .curriculum-record.exploring .relay-media{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;z-index:0;background:#0d2036}
+body #app .curriculum-record.exploring .relay-media :is(canvas,img){position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+body #app .curriculum-record.exploring .relay-sequence{position:static;width:100%;background:#102039;color:white;transform:none;box-sizing:border-box;padding:12px;border-radius:0}
+body #app :is(.curriculum-record,.offer-picker,#engineering-lab:not(.ex-camps),.finder-ribbon) :is(button,summary,a,input):focus-visible{outline:3px solid #134f80;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+body #app .curriculum-record .relay-sequence :focus-visible{outline-color:#ffdc90}
+
+/* Present the actual simulator recordings as figures within a written lab report. */
+body #app #engineering-lab:not(.ex-camps) header{display:block}
+body #app #engineering-lab:not(.ex-camps) .ex-picks{margin:20px 0}
+body #app #engineering-lab:not(.ex-camps) .ex-picks a span{color:inherit;font-weight:600}
+body #app #engineering-lab:not(.ex-camps) .ex-demo{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start}
+body #app #engineering-lab:not(.ex-camps) .ex-screen{padding:10px;background:#f7f7f5;border:1px solid var(--academic-line)}
+body #app #engineering-lab:not(.ex-camps) .ex-screen>a{border-radius:0;display:block;background:white;border:1px solid var(--academic-line)}
+body #app #engineering-lab:not(.ex-camps) .ex-screen>a span{position:static;background:#fff;border:0;min-height:44px;border-radius:0;padding:6px 12px;font-weight:700;font-size:15px;color:var(--academic-blue);text-decoration:underline;text-underline-offset:3px}
+body #app #engineering-lab:not(.ex-camps) .ex-screen>a:hover span{background:#e7f0f7}
+body #app #engineering-lab:not(.ex-camps) :is(.ex-screen b,.ex-open i){color:inherit}
+body #app #engineering-lab:not(.ex-camps) .ex-screen>div{display:flex;gap:6px;justify-content:space-between;letter-spacing:.05em;font-size:11px;color:#475a6e;margin:10px 2px 0}
+body #app #engineering-lab:not(.ex-camps) .ex-brief h3{font:400 clamp(26px,2.32vw,35px)/1.14 Georgia,serif;letter-spacing:-.02em;color:var(--academic-ink);margin:6px 0 10px}
+body #app #engineering-lab:not(.ex-camps) .ex-outcome{border:1px solid var(--academic-line);padding:14px 16px;margin:16px 0}
+body #app #engineering-lab:not(.ex-camps) .ex-outcome b{display:block;font:700 19px/1.3 "DM Sans",Arial,sans-serif;color:var(--academic-ink);margin:4px 0}
+body #app #engineering-lab:not(.ex-camps) .ex-outcome p{font-size:15px;color:var(--academic-ink)}
+body #app #engineering-lab:not(.ex-camps) .ex-brief nav{border-top:1px solid var(--academic-line);margin-top:14px;padding-top:4px;gap:0 18px}
+body #app #engineering-lab:not(.ex-camps) .ex-brief nav a{min-height:44px}
+body #app #engineering-lab:not(.ex-camps) .ex-hand{margin:18px 0 0;font-size:15px}
+body #app #engineering-lab:not(.ex-camps) .ex-hand a{min-height:44px}
+body #app .aff-lead~:is(.aw-network,.ar-coach){margin:22px auto;padding:clamp(18px,2vw,32px);border:1px solid var(--academic-line);border-top:4px solid var(--academic-blue);border-radius:0;background:white;color:var(--academic-ink)}
+body #app .aff-lead~:is(.aw-network,.ar-coach) h2{font:400 clamp(30px,3vw,44px)/1.13 Georgia,serif;letter-spacing:-.024em}
+body #app .aff-lead~:is(.aw-network,.ar-coach) .as-kicker{font:var(--academic-label);letter-spacing:.09em;color:var(--academic-blue)}
+body #app .aff-lead~:is(.aw-network,.ar-coach) .ar-links :is(a,button){color:var(--academic-blue)}
+body #app .aff-lead~:is(.aw-network,.ar-coach) a.ar-request{color:white;background:#172938;border-radius:0;padding:11px 18px}
+body #app .aff-lead~.aw-network .aw-geo{background:#f4f7f9;border:1px solid var(--academic-line);padding:14px}
+body #app .aff-lead~.ar-coach .ar-practice{border-radius:0;background:var(--academic-callout)}
+@media(max-width:920px){
+ body #app .offer-picker button{font-size:14px}
+ body #app #engineering-lab:not(.ex-camps) .ex-demo{grid-template-columns:minmax(0,1fr)}
+ body #app #engineering-lab:not(.ex-camps) .ex-screen{max-width:610px;width:100%;margin:auto}
+ body #app #engineering-lab:not(.ex-camps) .ex-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ body #app .curriculum-record,body #app #engineering-lab:not(.ex-camps){padding:16px 14px}
+ body #app .offer-picker button{font-size:13px}
+ body #app .curriculum-record .course-columns{grid-template-columns:minmax(0,1fr);gap:10px;margin:15px 0 10px}
+ body #app .curriculum-record .course-columns article,body #app .curriculum-record .course-proof,body #app #engineering-lab:not(.ex-camps) .ex-hand{padding:14px}
+ body #app .curriculum-record .course-body{display:block}
+ body #app .curriculum-record .course-body .cover-photo{width:100%;max-height:150px;object-position:50% 45%;margin:12px 0}
+ body #app .curriculum-record .course-options a{width:100%;padding:10px 12px;justify-content:space-between;gap:2px 6px}
+ body #app .curriculum-record .course-options small{font-size:13px}
+ body #app .curriculum-record .course-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 8px}
+ body #app .curriculum-record .course-examples button{text-align:left}
+ body #app .curriculum-record .course-examples>span{grid-column:1/-1;margin-top:10px}
+ body #app #engineering-lab:not(.ex-camps) .ex-picks a{font-size:14px;gap:6px}
+ body #app #engineering-lab:not(.ex-camps) .ex-screen{padding:6px}
+ body #app #engineering-lab:not(.ex-camps) .ex-screen>div{font-size:10px}
+}
+@media(max-width:360px){
+ body #app .offer-picker button,body #app #engineering-lab:not(.ex-camps) .ex-picks a{font-size:12px}
+ body #app .curriculum-record h2#last-link,body #app #engineering-lab:not(.ex-camps) h2#ex-heading{font-size:28px}
+}
+@media(max-width:620px){
+ body #app .finder-ribbon:has(.front-jumps) .ap-jump{order:-1;padding-top:0}
+ body #app .lp-offer{margin-bottom:4px}
+}
+@media(max-width:390px){
+ body #app .targets.aff-lead .aff-intro h1{font-size:30px;line-height:1.1;margin-block:12px}
+}

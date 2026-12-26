@@ -1,0 +1,554 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satellite Engineering · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/engineering-satellite">
+<meta name="description" content="Schedule two photo runs from orbit. Get at least 40 MB to Earth without losing a file or letting the battery fall below 30%.">
+<link rel="icon" href="/images/aperture.svg"><link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="runtime" content="e9630cde449b"><meta name="worker" content="/studio-worker.js?v=5dfa4e373731"><link rel="stylesheet" href="/engineering.css?v=22fb3a6103a8"><link rel="stylesheet" href="/eng-satellite.css?v=7205b42a522b"><script defer src="/engineering-files.js?v=6fa30eb8f387"></script><script defer src="/eng-satellite.js?v=cab8f3a0b79d"></script><script defer src="/engineering.js?v=46e4cd591133"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head><body>
+<a href="#content" class="skip">Skip to the project</a>
+<header class="eng-head"><a class="wordmark" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+<nav aria-label="Main"><a href="/camps">Camps</a><a href="/studio">Code Studio</a><a href="/passport">Passport</a><a href="/book">Book a review ↗</a></nav></header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details><main id="content" data-lab="satellite" data-js="/eng-satellite.js?v=cab8f3a0b79d" data-css="/eng-satellite.css?v=7205b42a522b" data-python="">
+  <nav class="lab-switch" aria-label="Engineering projects"><a href="/engineering">Rover</a><a href="/engineering-satellite" aria-current="page">Satellite</a><a href="/engineering-vision">Vision</a><a href="/engineering-city">Smart city</a></nav>
+  <header class="lab-intro">
+    <div><span class="eyebrow">Aperture / Engineering lab &nbsp; · &nbsp; Aerospace systems</span>
+     <h1>Satellite Engineering</h1><p>Schedule two photo runs from orbit. Get at least 40 MB to Earth without losing a file or letting the battery fall below 30%.</p></div>
+    <div class="lab-badge">Orbital simulation<br><strong>JavaScript</strong></div>
+  </header>
+  <nav class="lab-actions" aria-label="Project tools">
+    <a href="#run">Run it</a><a href="#watch">Watch it</a><a href="#inspect">Inspect it</a>
+    <a href="#measure">Measure it</a><a href="#build">Build it</a><a href="#report">Present it</a>
+  </nav>
+  <section id="run" aria-label="Satellite Engineering interactive lab">
+   <div id="experiment" class="eng-satellite"><p class="eng-loading">Loading the experiment…</p></div>
+   <div class="lab-record">
+    <div><b id="run-message" role="status">Finish a run to save your first result.</b><small>Only saved results stay in this browser. No photos are saved.</small></div>
+    <div class="eng-buttons"><button id="save-trial" class="primary" disabled>Save run A</button><a href="#measure" class="quiet">Compare runs ↓</a></div>
+   </div>
+   <noscript>Turn on JavaScript to operate the lab. The recording, source and instructions below are available without it.</noscript>
+  </section>
+  <section id="watch" class="eng-block eng-pair">
+    <div><span class="eyebrow">Watch it &nbsp; / &nbsp; Screen recording</span><h2>Can you keep every image?</h2>
+     <p>Both radio windows delivered every photo. Missing the first window cost 8 MB.</p><p class="fine">One uninterrupted browser run at actual speed. Silent, with optional captions. This is a software simulation.</p>
+     <a class="quiet" href="#run">Try it yourself ↑</a></div>
+    <div><video controls playsinline preload="none" width="1280" height="760" aria-label="Satellite Engineering continuous browser demonstration" poster="/eng-satellite.jpg?v=ae6572f8df0d" src="/eng-satellite.mp4?v=8ea510cb760b"><track default kind="captions" srclang="en" label="English" src="/eng-satellite.vtt?v=67e107a5d9ca"></video>
+    <details><summary>Read the demonstration</summary><p>The satellite takes photos and stores them for the next pass. The radio sends data during contact. Charge falls in eclipse. Sunlight returns and a second radio contact clears the recorder. 40 MB reach the ground. No image data is lost.</p></details></div>
+  </section>
+  <section id="inspect" class="eng-block">
+   <span class="eyebrow">Inspect it &nbsp; / &nbsp; JavaScript</span><h2>How the system works</h2>
+   <p>A radio can empty the recorder only while a station is in view. At 512 kbps, eight minutes carry 30.72 MB. A single late pass cannot undo an earlier overflow.</p>
+   <ol class="eng-flow"><li>A 90-minute clock opens the camera and radio windows.</li><li>Panel angle and sunlight set the available watts.</li><li>The battery covers any gap between generation and demand.</li><li>The camera adds complete files to a 32 MB store. The radio empties it during contact.</li><li>A flight log tracks charge, storage, deliveries and lost files.</li></ol>
+   
+   <details class="eng-source" id="js-source"><summary>View the running JavaScript</summary>
+    <p>These are the instructions the browser uses to run the demonstration above.</p>
+    <a class="quiet" download="satellite.js" href="/eng-satellite.js?v=cab8f3a0b79d">Download satellite.js ↓</a>
+    <pre tabindex="0"><code>&#x27;use strict&#x27;;
+function mountSatellite(host) {
+  // An orbital operations teaching model. Clock, charge and file transfers are
+  // deterministic. Drawing speed never enters a resource or mission calculation.
+  const CAPACITY=12, BUFFER=32, RESERVE=3.6, GOAL=40, SECONDS=5400, SPEED=600;
+  const reduced=window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+  const initial={panelOffsetDeg:30,busW:3,captureEveryMin:2,radioKbps:512,passA:true,passB:true};
+  const radios={256:4,512:6,1024:16};
+  const tau=Math.PI*2, sin=Math.sin, cos=Math.cos;
+  const clamp=(x,min=0,max=1)=&gt;Math.max(min,Math.min(max,x));
+  const round=(x,n=3)=&gt;Number(x.toFixed(n));
+  const timeString=s=&gt;String(Math.floor(s/60)).padStart(2,&#x27;0&#x27;)+&#x27;:&#x27;+String(Math.floor(s%60)).padStart(2,&#x27;0&#x27;);
+  function operatingMode(cfg,s) {
+    const min=Math.floor(s/60);
+    const sun=min&lt;27||min&gt;=63;
+    const capture=(min&lt;24||min&gt;=64&amp;&amp;min&lt;80)&amp;&amp;min%cfg.captureEveryMin===0;
+    const pass=min&gt;=30&amp;&amp;min&lt;38?&#x27;A&#x27;:min&gt;=82&amp;&amp;min&lt;90?&#x27;B&#x27;:&#x27;&#x27;;
+    return {sun,capture,pass,permitted:pass===&#x27;A&#x27;?cfg.passA:pass===&#x27;B&#x27;?cfg.passB:false};
+  }
+  function flight(cfg) {
+    // File units are integer bytes. A capture takes one full minute and either
+    // fits completely or is discarded. A radio can stop mid-second on empty.
+    const frames=[],byteRate=cfg.radioKbps*125,solarPeak=12*cos(cfg.panelOffsetDeg*Math.PI/180);
+    let power=8.4,low=power,queue=0,sent=0,dropped=0,peak=0,solarWh=0,usedWh=0,
+      curtailedWh=0,txTime=0,deadAt=null,reserveAt=null,overflowAt=null,images=0;
+    for(let s=0;s&lt;=SECONDS;s++){
+      const mode=operatingMode(cfg,s),active=deadAt===null;
+      const solar=active&amp;&amp;mode.sun?Math.max(0,solarPeak):0,imaging=active&amp;&amp;mode.capture;
+      const rate=active&amp;&amp;mode.permitted?Math.min(byteRate,queue):0;
+      const base=active?cfg.busW+(imaging?6:0):0,draw=base+(rate&gt;0?radios[cfg.radioKbps]:0);
+      frames.push({s,sun:mode.sun,imaging,pass:mode.pass,permitted:mode.permitted,rate,draw,solar,
+        power,low,mb:queue/1e6,sent:sent/1e6,dropped:dropped/1e6,peak:peak/1e6,images,
+        txTime,solarWh,usedWh,curtailedWh,deadAt,reserveAt,overflowAt});
+      if(!active||s===SECONDS)continue;
+      // Integrate full-power transmit time and idle time separately so energy
+      // remains conserved even when the battery empties half-way through a step.
+      function apply(seconds,watts){
+        if(seconds&lt;=0||deadAt!==null)return 0;
+        const drain=watts-solar,dt=drain&gt;0?Math.min(seconds,Math.max(0,power*3600/drain)):seconds;
+        solarWh+=solar*dt/3600;usedWh+=watts*dt/3600;
+        const unconstrained=power-drain*dt/3600;
+        curtailedWh+=Math.max(0,unconstrained-CAPACITY);
+        power=clamp(unconstrained,0,CAPACITY);low=Math.min(low,power);
+        if(power+1e-9&lt;RESERVE&amp;&amp;reserveAt===null)reserveAt=s+1;
+        if(power&lt;1e-10){power=0;low=0;deadAt=s+1}
+        return dt
+      }
+      const transmit=rate/byteRate;
+      if(rate&gt;0){
+        const dt=apply(transmit,draw),bytes=Math.min(rate,Math.floor(byteRate*dt+1e-6));
+        queue-=bytes;sent+=bytes;txTime+=dt
+      }
+      apply(1-transmit,base);
+      if(imaging&amp;&amp;deadAt===null&amp;&amp;(s+1)%60===0){
+        images++;
+        if(queue+2e6&lt;=BUFFER*1e6){queue+=2e6;peak=Math.max(peak,queue)}
+        else {dropped+=2e6;if(overflowAt===null)overflowAt=s+1}
+      }
+    }
+    return frames
+  }
+  function radioGroup(key,title,options) {
+    return &#x27;&lt;fieldset&gt;&lt;legend&gt;&#x27;+title+&#x27;&lt;/legend&gt;&lt;div class=&quot;sat-choices&quot;&gt;&#x27;+options.map(([number,label])=&gt;
+      &#x27;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;&#x27;+key+&#x27;&quot; value=&quot;&#x27;+number+&#x27;&quot;&#x27;+(number===initial[key]?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&lt;/label&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/fieldset&gt;&#x27;
+  }
+  host.innerHTML=`
+    &lt;div class=&quot;sat-frame&quot;&gt;
+      &lt;div class=&quot;sat-console&quot;&gt;
+        &lt;div class=&quot;sat-stage&quot;&gt;
+          &lt;canvas class=&quot;sat-space&quot; role=&quot;img&quot; aria-label=&quot;Satellite and live spacecraft instruments&quot;&gt;&lt;/canvas&gt;
+          &lt;div class=&quot;sat-hud&quot;&gt;
+            &lt;span class=&quot;sat-status&quot; data-state=&quot;ready&quot;&gt;Ready to fly&lt;/span&gt;
+            &lt;span class=&quot;sat-clock&quot;&gt;&lt;time&gt;00:00&lt;/time&gt; / 90 min&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sat-readouts&quot;&gt;
+            &lt;div&gt;&lt;span&gt;Array&lt;/span&gt;&lt;strong data-num=&quot;solar&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;span&gt;Draw&lt;/span&gt;&lt;strong data-num=&quot;draw&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;span&gt;Battery&lt;/span&gt;&lt;strong data-num=&quot;battery&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;span&gt;Stored&lt;/span&gt;&lt;strong data-num=&quot;storage&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;span&gt;Received&lt;/span&gt;&lt;strong data-num=&quot;sent&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;sat-plots&quot;&gt;
+          &lt;div class=&quot;sat-plot-key&quot;&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;Battery · Wh&lt;/span&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;Storage · MB&lt;/span&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;Eclipse&lt;/span&gt;&lt;/div&gt;
+          &lt;canvas class=&quot;sat-chart&quot; role=&quot;img&quot; aria-label=&quot;Battery and file storage traces across a 90-minute orbit&quot;&gt;&lt;/canvas&gt;
+          &lt;label class=&quot;sat-time&quot;&gt;&lt;span class=&quot;sat-sr&quot;&gt;Inspect elapsed mission time in minutes&lt;/span&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;90&quot; step=&quot;1&quot; value=&quot;0&quot; aria-label=&quot;Inspect orbit minute&quot;&gt;&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;sat-play&quot;&gt;
+          &lt;button data-action=&quot;run&quot; type=&quot;button&quot;&gt;Run orbit&lt;/button&gt;
+          &lt;button data-action=&quot;reset&quot; type=&quot;button&quot;&gt;Reset&lt;/button&gt;
+          &lt;span data-action=&quot;explain&quot;&gt;90 min in 9 s&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;sat-panel&quot;&gt;
+        &lt;div class=&quot;sat-objective&quot;&gt;
+          &lt;h3&gt;Bring 40 MB home&lt;/h3&gt;
+          &lt;p&gt;Lose no images. Keep at least 30% charge for the entire orbit.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;form aria-label=&quot;Flight plan&quot;&gt;
+          &lt;label class=&quot;sat-angle&quot;&gt;&lt;span&gt;Panel angle from the sun&lt;/span&gt; &lt;b data-angle&gt;30°&lt;/b&gt;
+            &lt;input type=&quot;range&quot; aria-label=&quot;Panel angle from the sun in degrees&quot; name=&quot;panelOffsetDeg&quot; min=&quot;0&quot; max=&quot;90&quot; value=&quot;30&quot; step=&quot;5&quot;&gt;
+          &lt;/label&gt;
+          ${radioGroup(&#x27;busW&#x27;,&#x27;Base power&#x27;,[[2,&#x27;2 W&#x27;],[3,&#x27;3 W&#x27;],[6,&#x27;6 W&#x27;]])}
+          ${radioGroup(&#x27;captureEveryMin&#x27;,&#x27;Time between photos&#x27;,[[1,&#x27;1 min&#x27;],[2,&#x27;2 min&#x27;],[4,&#x27;4 min&#x27;]])}
+          ${radioGroup(&#x27;radioKbps&#x27;,&#x27;Radio speed · kbps&#x27;,[[256,&#x27;256&#x27;],[512,&#x27;512&#x27;],[1024,&#x27;1,024&#x27;]])}
+          &lt;fieldset&gt;&lt;legend&gt;Ground contacts · minutes&lt;/legend&gt;
+            &lt;div class=&quot;sat-contacts&quot;&gt;
+              &lt;label&gt;&lt;input name=&quot;passA&quot; type=&quot;checkbox&quot; checked&gt;&lt;span&gt;A · 30–38&lt;/span&gt;&lt;/label&gt;
+              &lt;label&gt;&lt;input name=&quot;passB&quot; type=&quot;checkbox&quot; checked&gt;&lt;span&gt;B · 82–90&lt;/span&gt;&lt;/label&gt;
+            &lt;/div&gt;
+          &lt;/fieldset&gt;
+        &lt;/form&gt;
+        &lt;div class=&quot;sat-message&quot;&gt;&lt;/div&gt;
+        &lt;span class=&quot;sat-sr sat-voice&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+  const $=sel=&gt;host.querySelector(sel),form=$(&#x27;form&#x27;),slider=$(&#x27;.sat-time input&#x27;),runBtn=$(&#x27;[data-action=&quot;run&quot;]&#x27;),
+    state=$(&#x27;.sat-status&#x27;),clock=$(&#x27;time&#x27;),explain=$(&#x27;[data-action=&quot;explain&quot;]&#x27;),message=$(&#x27;.sat-message&#x27;),voice=$(&#x27;.sat-voice&#x27;),
+    scene=$(&#x27;.sat-space&#x27;),chart=$(&#x27;.sat-chart&#x27;),numbers=Array.from(host.querySelectorAll(&#x27;[data-num]&#x27;));
+  let plan={...initial},frames=flight(plan),second=0,phase=&#x27;ready&#x27;,raf=0,started=0,reference=null;
+  const active=()=&gt;frames[Math.floor(second)];
+  const passed=f=&gt;f.s===SECONDS&amp;&amp;f.sent&gt;=GOAL&amp;&amp;f.dropped===0&amp;&amp;f.reserveAt===null&amp;&amp;f.deadAt===null;
+  function assessment(f){
+    if(f.deadAt!==null)return &#x27;Power cut at &#x27;+timeString(f.deadAt)+&#x27;. Lower the base load or point the panels closer to the sun.&#x27;;
+    if(f.dropped&gt;0)return f.dropped+&#x27; MB lost. The 32 MB store filled at &#x27;+timeString(f.overflowAt)+&#x27;. Try fewer photos or an earlier contact.&#x27;;
+    if(f.reserveAt!==null)return &#x27;Below reserve at &#x27;+timeString(f.reserveAt)+&#x27;. Reduce the panel angle or base power.&#x27;;
+    if(f.sent&lt;GOAL&amp;&amp;f.mb&gt;0)return round(f.mb,2)+&#x27; MB still onboard. Enable both contacts or try a faster radio.&#x27;;
+    if(f.sent&lt;GOAL)return &#x27;Only &#x27;+round(f.sent,2)+&#x27; MB captured. Shorten the interval between photos.&#x27;;
+    return &#x27;Delivered &#x27;+round(f.sent,2)+&#x27; MB. Nothing lost. Lowest charge &#x27;+f.low.toFixed(2)+&#x27; Wh (&#x27;+round(100*f.low/CAPACITY,1)+&#x27;%).&#x27;;
+  }
+  function result(){
+    const f=active();
+    const rows=frames.filter(a=&gt;a.s&lt;=f.s&amp;&amp;(a.s%60===0||a.s===f.s)).map(a=&gt;({
+      second:a.s,batteryWh:round(a.power),storedMB:round(a.mb,6),sentMB:round(a.sent,6),lostMB:a.dropped,
+      solarW:round(a.solar),loadW:a.draw,imaging:a.imaging,contact:a.pass?(a.permitted?a.pass:&#x27;off&#x27;):&#x27;&#x27;,txKbps:round(a.rate*.008,4)
+    }));
+    return {status:phase,input:{...plan},output:{elapsedSeconds:f.s,passed:phase===&#x27;complete&#x27;&amp;&amp;passed(f),batteryWh:round(f.power,4),
+      minimumBatteryWh:round(f.low,4),generatedWh:round(f.solarWh,4),consumedWh:round(f.usedWh,4),curtailedWh:round(f.curtailedWh,4),
+      framesTaken:f.images,storedMB:round(f.mb,6),peakStorageMB:round(f.peak,6),receivedMB:round(f.sent,6),lostMB:f.dropped,
+      radioSeconds:round(f.txTime,3),reserveCrossedAtSecond:f.reserveAt,overflowAtSecond:f.overflowAt,shutdownAtSecond:f.deadAt},
+      telemetry:rows}
+  }
+
+  // The camera looks slightly down on the satellite. All instrument positions
+  // follow the same projected body axes, including the articulated array hinges.
+  const mint=&#x27;#65ead7&#x27;,gold=&#x27;#ffd391&#x27;,snow=&#x27;#f0f8ff&#x27;,muted=&#x27;#a8b9d0&#x27;,alarm=&#x27;#ff8c87&#x27;;
+  function surface(canvas){
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,Math.min(4,3840/Math.max(w,1)));
+    if(!w||!h)return null;
+    if(canvas.width!==Math.ceil(w*dpr)||canvas.height!==Math.ceil(h*dpr)){
+      canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr)
+    }
+    const c=canvas.getContext(&#x27;2d&#x27;);if(!c)return null;
+    c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);c.clearRect(0,0,w,h);
+    return {c,w,h}
+  }
+  function poly(c,points,fill,stroke,width=1){
+    c.beginPath();c.moveTo(...points[0]);for(let i=1;i&lt;points.length;i++)c.lineTo(...points[i]);
+    if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+  }
+  function dot(c,x,y,r,color){
+    c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()
+  }
+  function gradient(c,x,y,xx,yy,colors){
+    const g=c.createLinearGradient(x,y,xx,yy);colors.forEach((col,i)=&gt;g.addColorStop(i/(colors.length-1),col));return g
+  }
+  function glow(c,x,y,r,core,edge){
+    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,core);g.addColorStop(1,edge);dot(c,x,y,r,g)
+  }
+  function label(c,s,x,y,color,size=11,align=&#x27;left&#x27;,weight=600){
+    c.font=weight+&#x27; &#x27;+size+&#x27;px &quot;DM Sans&quot;,system-ui,sans-serif&#x27;;c.textAlign=align;c.textBaseline=&#x27;middle&#x27;;c.fillStyle=color;c.fillText(s,x,y)
+  }
+  function spacecraft(c,cx,cy,k,t,plan,f){
+    c.save();c.translate(cx,cy);
+    const yaw=.361+.16*sin(t*tau),pitch=.36+.097*cos(2*t*tau),tilt=-plan.panelOffsetDeg*tau/360;
+    c.rotate(-.134+.054*cos(t*tau));c.scale(k,k);
+    function point(x,y,z){
+      const z1=z*cos(yaw)-x*sin(yaw);
+      return [x*cos(yaw)+z*sin(yaw),z1*sin(pitch)-y*cos(pitch)]
+    }
+    const shape=(arr,fill,edge,width)=&gt;poly(c,arr.map(p=&gt;point(...p)),fill,edge,width);
+    const line=(a,b,color,width=1)=&gt;shape([a,b],null,color,width);
+    function cube(x,y,z,w,h,d,top,left,front,edge=&#x27;#0b233b&#x27;){
+      const a=x-w/2,b=x+w/2,u=y+h/2,v=y-h/2,j=z-d/2,l=z+d/2;
+      shape([[a,u,j],[b,u,j],[b,u,l],[a,u,l]],top,edge,.62);
+      shape([[a,u,l],[a,u,j],[a,v,j],[a,v,l]],left,edge,.62);
+      shape([[a,u,l],[b,u,l],[b,v,l],[a,v,l]],front,edge,.62)
+    }
+    function disc(x,y,z,r,color,stroke,width=1,n=36){
+      const ps=[];for(let i=0;i&lt;n;i++)ps.push([x+r*cos(tau*i/n),y+r*sin(tau*i/n),z]);
+      shape(ps,color,stroke,width)
+    }
+    function wing(side){
+      const q=(a,b,z=0)=&gt;[side*a,b*cos(tilt)-z*sin(tilt),b*sin(tilt)+z*cos(tilt)];
+      const frame=(x,y,w,h,color,edge,width=.6)=&gt;shape([q(x,y),q(x+w,y),q(x+w,y+h),q(x,y+h)],color,edge,width);
+      line([0,0,0],q(84,0),&#x27;#0a2647&#x27;,10);line([0,1,0],q(84,1),&#x27;#b8d6e7&#x27;,5);
+      for(const x of [52,65])cube(side*x,0,0,6,12,12,&#x27;#ffdf8d&#x27;,&#x27;#c08034&#x27;,&#x27;#f7b857&#x27;);
+      const bright=f.sun&amp;&amp;f.solar&gt;1,sheen=Math.max(.16,cos(tilt));
+      for(let s=0;s&lt;2;s++){
+        const start=76+s*84;
+        for(let i=0;i&lt;2;i++)line(q(start-7,i?26:-26),q(start+3,i?26:-26),&#x27;#e4a33f&#x27;,4.4);
+        frame(start,-39,80,78,&#x27;#182f5c&#x27;,&#x27;#d6e7ec&#x27;,1.2);
+        const panel=gradient(c,...point(...q(start,36)),...point(...q(start+79,-35)),bright?[&#x27;#457cf1&#x27;,&#x27;#154198&#x27;,&#x27;#285abe&#x27;,&#x27;#073483&#x27;]:[&#x27;#38568a&#x27;,&#x27;#152e60&#x27;,&#x27;#152e59&#x27;]);
+        for(let col=0;col&lt;5;col++)for(let row=0;row&lt;4;row++){
+          const a=start+2.8+15.04*col,b=-36.75+18.38*row;
+          frame(a,b,14.05,17.5,panel,&#x27;#84bafa&#x27;,.31);
+          line(q(a+7,b),q(a+7,b+17.5),&#x27;#acc9f3&#x27;,.25);
+          line(q(a+1,b+8.75),q(a+13,b+8.75),&#x27;#89b0ed&#x27;,.27)
+        }
+        for(const b of [-38.5,38.5])line(q(start,b),q(start+80,b),&#x27;#ffcf7f&#x27;,1.65);
+        if(bright){
+          c.save();c.globalAlpha=.16*sheen;
+          const w=25+31*sin(t*tau+s);
+          shape([q(start+11,36),q(start+24,36),q(start+clamp(w+16,12,76),-36),q(start+clamp(w,2,62),-36)],&#x27;#c7f8ff&#x27;);c.restore()
+        }
+      }
+    }
+    wing(1);
+    // Antenna boom, dish, receiver and insulated service module.
+    line([-19,29,-13],[-39,66,-14],&#x27;#e3edf2&#x27;,4);
+    line([14,41,-18],[31,63,-15],&#x27;#a6c5d6&#x27;,2);
+    const end=point(31,63,-15);dot(c,...end,2.7,f.deadAt===null?mint:alarm);
+    c.save();c.translate(...point(-39,66,-14));c.rotate(-.61);
+    c.beginPath();c.moveTo(-20,-4);c.quadraticCurveTo(0,26,20,-4);c.closePath();c.fillStyle=&#x27;#7893b7&#x27;;c.fill();
+    c.beginPath();c.ellipse(0,-4,20,6.7,0,0,tau);c.fillStyle=&#x27;#e2f0ff&#x27;;c.fill();
+    poly(c,[[-16,-4],[0,-17],[16,-4]],null,&#x27;#51708c&#x27;,.9);dot(c,0,-17,2.3,&#x27;#ffd68c&#x27;);c.restore();
+    cube(0,0,0,91,80,75,&#x27;#cbddee&#x27;,&#x27;#556581&#x27;,&#x27;#dd9f33&#x27;);
+    cube(0,37,0,96,7,81,&#x27;#eef7ff&#x27;,&#x27;#829db9&#x27;,&#x27;#b1c7d5&#x27;);
+    cube(0,-37,0,96,7,81,&#x27;#b3c8de&#x27;,&#x27;#738caa&#x27;,&#x27;#94b4cb&#x27;);
+    const foil=gradient(c,-48,-8,44,38,[&#x27;#d28129&#x27;,&#x27;#ffc862&#x27;,&#x27;#c1791f&#x27;,&#x27;#ffd779&#x27;,&#x27;#d69a37&#x27;]);
+    cube(0,0,39,89,64,4,&#x27;#ffdf93&#x27;,&#x27;#bd7730&#x27;,foil);
+    for(let j=0;j&lt;4;j++)for(let i=0;i&lt;8;i++){
+      const x=-44+i*11,y=-31+15.5*j;
+      shape([[x,y,41.1],[x+11,y+15.5,41.1],[x+11,y,41.1]],(i+j)%2?&#x27;#ffeab435&#x27;:&#x27;#a74b042b&#x27;)
+    }
+    for(const x of [-35,35]){
+      cube(x,0,42,5.6,67,3,&#x27;#ffefb9&#x27;,&#x27;#a76513&#x27;,&#x27;#ffcd61&#x27;);
+      for(const y of [-28,28])disc(x,y,44,1.54,&#x27;#59451d&#x27;);
+      for(let j=0;j&lt;6;j++)line([x-4,42,-28+j*11],[x+4,42,-28+j*11],&#x27;#597596&#x27;,2)
+    }
+    cube(-2,45,1,39,8,43,&#x27;#364c6d&#x27;,&#x27;#6585a6&#x27;,&#x27;#192f4a&#x27;);
+    for(let j=0;j&lt;9;j++)line([-18+j*4,50,-17],[-18+j*4,50,19],&#x27;#a3bbd0&#x27;,1.38);
+    for(let j=0;j&lt;6;j++)line([-46,14+j*3,-24],[-46,14+j*3,24],&#x27;#1c324c&#x27;,1.48);
+    for(let j=0;j&lt;4;j++)dot(c,...point(-46,-14,-14+j*10),1.83,f.power&gt;0&amp;&amp;j&lt;f.power/3?mint:&#x27;#19334e&#x27;);
+    // Optical payload, lens stack and asymmetric glint.
+    disc(-1,-1,43,27,&#x27;#15263f&#x27;,&#x27;#ffd481&#x27;,1.3,8);
+    disc(-1,-1,46,24,&#x27;#486882&#x27;,&#x27;#adbfd1&#x27;,1.4);
+    disc(-1,-1,50,20,&#x27;#1c2b46&#x27;,&#x27;#99afc9&#x27;,1.4);
+    const glass=gradient(c,-8,10,19,28,[&#x27;#306990&#x27;,&#x27;#051328&#x27;,f.imaging?&#x27;#20cfc4&#x27;:&#x27;#15487c&#x27;]);
+    disc(-1,-1,54,16,glass,&#x27;#070f22&#x27;,3);
+    disc(-1,-1,54,13,&#x27;#00000005&#x27;,&#x27;#589ccd&#x27;,.81);disc(-1,-1,55,7,&#x27;#0d1a37&#x27;,&#x27;#84cdde&#x27;,.72);
+    disc(-7,6,55,2.8,&#x27;#daffff&#x27;);disc(-2,9,55,1.29,&#x27;#bdeaff&#x27;);
+    if(f.imaging)glow(c,...point(-1,-1,54),27,&#x27;#72ffe39f&#x27;,&#x27;#72ffe300&#x27;);
+    wing(-1);
+    for(const side of [-1,1]){
+      const x=side*36;line([x,-40,4],[x,-48,4],&#x27;#a4c6d5&#x27;,4);
+      shape([[x-4,-48,4],[x+4,-48,4],[x+7,-55,4],[x-7,-55,4]],&#x27;#7e94ae&#x27;,&#x27;#c3dbe7&#x27;,.82)
+    }
+    c.restore()
+  }
+
+  function renderScene(f){
+    const surfaceData=surface(scene);if(!surfaceData)return;
+    const {c,w,h}=surfaceData,clock=reduced.matches?0:second/SECONDS,osc=tau*clock,compact=w&lt;500;
+    const sunlight=clamp(Math.min(Math.abs(f.s-1620),Math.abs(f.s-3780))/96,0,.5);
+    const glowLevel=.5+(f.sun?1:-1)*sunlight,mode=f.deadAt!==null?&#x27;Power off&#x27;:f.rate?&#x27;Sending to &#x27;+f.pass:
+      f.pass&amp;&amp;!f.permitted?&#x27;Pass &#x27;+f.pass+&#x27; off&#x27;:f.pass?&#x27;Files sent&#x27;:f.imaging?&#x27;Imaging&#x27;:&#x27;Standby&#x27;;
+    const status=(f.sun?&#x27;Sunlit&#x27;:&#x27;Eclipse&#x27;)+&#x27;  ·  &#x27;+mode;
+    c.fillStyle=gradient(c,0,0,w,h,[&#x27;#050d20&#x27;,&#x27;#0c1c40&#x27;,&#x27;#10142e&#x27;]);c.fillRect(0,0,w,h);
+    c.save();c.globalAlpha=.38+.48*glowLevel;
+    glow(c,.87*w,.19*h,w*.453,&#x27;#23505f&#x27;,&#x27;#3e5ca700&#x27;);
+    glow(c,.085*w,.482*h,.41*w,&#x27;#263562&#x27;,&#x27;#4f437900&#x27;);c.restore();
+    for(let i=1;i&lt;166;i++){
+      const u=((i*0.618034+clock*.24)%1)*w,v=((i*.351244+sin(i*3.24)*.183+2)%1)*h;
+      dot(c,u,v,i%13===0?1.016:.432,i%5?&#x27;#cddfff8a&#x27;:&#x27;#ffffff96&#x27;)
+    }
+    if(glowLevel&gt;0){
+      c.save();c.globalAlpha=glowLevel;const x=w*(.889+.031*sin(osc)),y=h*(.258+.05*cos(osc));
+      glow(c,x,y,w*.21,&#x27;#ffbc6c61&#x27;,&#x27;#ef893900&#x27;);glow(c,x,y,w*.064,&#x27;#fff9de&#x27;,&#x27;#ffe3a400&#x27;);
+      dot(c,x,y,w*.0123,&#x27;#fff5da&#x27;);poly(c,[[x-w*.09,y],[x+w*.09,y]],null,&#x27;#ffe1aa63&#x27;,.78);c.restore()
+    }
+    // Sweep the ground image under a stationary camera. The enlarged spacecraft
+    // and contact arcs illustrate operations, not a geographical ground track.
+    const radius=w*1.06,ex=w*.484,ey=h*.712+radius+sin(osc)*h*.037;
+    const ground=x=&gt;ey-Math.sqrt(radius**2-(x-ex)**2);
+    c.save();c.beginPath();c.arc(ex,ey,radius,0,tau);c.strokeStyle=f.sun?&#x27;#90eaff&#x27;:&#x27;#416baf&#x27;;c.lineWidth=3.8;
+    c.shadowColor=&#x27;#51b3ff&#x27;;c.shadowBlur=18;c.stroke();c.shadowBlur=0;c.clip();
+    c.fillStyle=gradient(c,0,ey-radius,0,h,[f.sun?&#x27;#3695b7&#x27;:&#x27;#285688&#x27;,&#x27;#10446a&#x27;,&#x27;#0b2346&#x27;,&#x27;#071632&#x27;]);c.fillRect(0,0,w,h);
+    for(let j=-3;j&lt;4;j++)for(let i=-1;i&lt;=1;i++){
+      const ox=w*((.48+j*.21+clock*2)%1+i),oy=ground(ox)+h*(.064+.044*cos(j)),coast=[];
+      if(!Number.isFinite(oy)||ox&lt;-w*.2||ox&gt;w*1.2)continue;
+      for(let n=0;n&lt;67;n++){
+        const a=n*tau/66,r=(.767+.17*cos(3*a+j)+.11*sin(7*a-j)+.078*sin(19*a));
+        coast.push([ox+w*.112*cos(a)*r,oy+h*.103*sin(a)*r])
+      }
+      poly(c,coast,f.sun?&#x27;#3b898955&#x27;:&#x27;#192c56&#x27;,&#x27;#6fbad177&#x27;,.61);
+      for(let q=0;q&lt;13;q++)dot(c,ox+w*.073*sin(q*3.4+j),oy+h*.055*sin(q*1.725+j),.58+q%3*.17,f.sun?&#x27;#a1e1d872&#x27;:&#x27;#ffe6a4c2&#x27;)
+    }
+    c.strokeStyle=&#x27;#e1eaff32&#x27;;c.lineWidth=.73;
+    for(let i=1;i&lt;5;i++){c.beginPath();c.arc(ex,ey,radius-i*h*.067,0,tau);c.stroke()}
+    for(let j=0;j&lt;11;j++)poly(c,[[w*((j*.1+clock*.43)%1),h*.62],[w*((j*.1+clock*.43)%1.0)*1.23-.115*w,h]],null,&#x27;#cdefff28&#x27;,.7);
+    c.restore();
+    const k=Math.min(w/617,h/358),x=w*.487+sin(osc*1.4)*w*.028,y=h*.442+.027*h*cos(osc*2.9);
+    if(f.imaging){
+      const px=w*(.558+.139*sin(osc*2.35));
+      poly(c,[[x+18*k,y+20*k],[px-.075*w,ground(px-.075*w)],[px+.075*w,ground(px+.075*w)]],
+        gradient(c,0,y,0,ground(px),[&#x27;#65ead704&#x27;,&#x27;#65ead753&#x27;]),&#x27;#79fff86b&#x27;,.87)
+    }
+    if(f.pass){
+      const q=(f.s/60-(f.pass===&#x27;A&#x27;?30:82))/8;
+      const gx=w*(.181+q*.623),gy=ground(gx),color=f.rate?gold:muted;
+      if(f.rate){
+        c.save();c.setLineDash([5,5]);poly(c,[[x,y],[gx,gy]],null,gold,1.75);c.restore();
+        for(let j=0;j&lt;4;j++){
+          const u=((reduced.matches?0:q*3.75)+j*.25)%1;dot(c,x+(gx-x)*u,y+(gy-y)*u,2.95,gold)
+        }
+      }
+      glow(c,gx,gy,20,&#x27;#ffd391af&#x27;,&#x27;#edc97300&#x27;);dot(c,gx,gy,5,color);
+      c.strokeStyle=color;c.lineWidth=1.24;c.beginPath();c.arc(gx,gy,7.6+4*sin(q*tau*4),0,tau);c.stroke()
+    }
+    spacecraft(c,x,y,k,clock,plan,f);
+    const size=compact?10:12,head=compact?14:20;
+    label(c,phase===&#x27;complete&#x27;?&#x27;Orbit complete&#x27;:status,head,h-(compact?71:83),f.deadAt!==null?alarm:f.sun?gold:snow,size);
+    let right=f.deadAt!==null?&#x27;No power&#x27;:f.rate?plan.radioKbps+&#x27; kbps&#x27;:f.pass&amp;&amp;!f.permitted?&#x27;Radio off&#x27;:f.pass?&#x27;Radio idle&#x27;:
+      f.s&lt;1620?&#x27;Shadow in &#x27;+timeString(1620-f.s):f.s&lt;1800?&#x27;A in &#x27;+timeString(1800-f.s):
+      f.s&lt;3780?&#x27;Sun in &#x27;+timeString(3780-f.s):f.s&lt;4920?&#x27;B in &#x27;+timeString(4920-f.s):&#x27;End of pass&#x27;;
+    if(phase===&#x27;complete&#x27;)right=round(f.dropped,2)+&#x27; MB lost&#x27;;
+    label(c,right,w-head,h-(compact?71:83),snow,size,&#x27;right&#x27;);
+    scene.setAttribute(&#x27;aria-label&#x27;,timeString(f.s)+&#x27; elapsed. &#x27;+status+&#x27;. &#x27;+right+&#x27;.&#x27;)
+  }
+  function renderChart(f){
+    const surf=surface(chart);if(!surf)return;
+    const {c,w,h}=surf,left=23,right=w-24,bottom=h-19,top=16,height=bottom-top;
+    const x=m=&gt;left+(right-left)*m/90, y=t=&gt;bottom-t*height;
+    c.fillStyle=&#x27;#132a45&#x27;;c.fillRect(left,top,right-left,height);
+    c.fillStyle=&#x27;#080f24&#x27;;c.fillRect(x(27),top,x(63)-x(27),height);
+    for(const [t,k] of [[1,12],[.5,6],[0,0]]){
+      poly(c,[[left,y(t)],[right,y(t)]],null,&#x27;#304461&#x27;,.77);
+      label(c,String(k),left-5,y(t),mint,10,&#x27;right&#x27;);
+      label(c,String(32*t),right+5,y(t),gold,10);
+    }
+    for(const m of [0,15,30,45,60,75,90])label(c,m+(m===90?&#x27;m&#x27;:&#x27;&#x27;),x(m),h-6,muted,10,&#x27;center&#x27;);
+    for(const [a,b,ok,name] of [[30,38,plan.passA,&#x27;A&#x27;],[82,90,plan.passB,&#x27;B&#x27;]]){
+      c.fillStyle=ok?&#x27;#366e8f61&#x27;:&#x27;#4d354b87&#x27;;c.fillRect(x(a),top,x(b)-x(a),height);
+      label(c,name+(ok?&#x27;&#x27;:&#x27; ×&#x27;),x(a+4),7,ok?mint:alarm,10,&#x27;center&#x27;);
+      poly(c,[[x(a),top-2],[x(b),top-2]],null,ok?mint:alarm,2)
+    }
+    label(c,&#x27;27–63 min&#x27;,x(46),7,muted,10,&#x27;center&#x27;);
+    c.save();c.setLineDash([3,4]);poly(c,[[left,y(.3)],[right,y(.3)]],null,&#x27;#fd8192ab&#x27;,1.1);c.restore();
+    function trace(data,to,referenceLine){
+      for(const [key,max,color] of [[&#x27;power&#x27;,CAPACITY,mint],[&#x27;mb&#x27;,BUFFER,gold]]){
+        c.save();c.lineJoin=&#x27;round&#x27;;
+        if(referenceLine){c.globalAlpha=.41;c.setLineDash([4,4])}
+        const points=[];
+        for(let i=0;i&lt;=to;i+=15){
+          const v=data[i][key];
+          if(key===&#x27;mb&#x27;&amp;&amp;i&amp;&amp;v&gt;data[i-15][key])points.push([x(i/60),y(data[i-15][key]/max)]);
+          points.push([x(i/60),y(v/max)])
+        }
+        const tip=[x(to/60),y(data[to][key]/max)];points.push(tip);
+        poly(c,points,null,color,referenceLine?1.3:1.94);
+        if(!referenceLine)dot(c,...tip,3.12,color);c.restore()
+      }
+    }
+    if(reference)trace(reference,SECONDS,true);
+    trace(frames,f.s,false);
+    const xx=x(f.s/60);poly(c,[[xx,top],[xx,bottom]],null,&#x27;#dddffda3&#x27;,1.23);
+    if(f.overflowAt!==null)dot(c,x(f.overflowAt/60),top,3.6,alarm);
+    if(f.reserveAt!==null)dot(c,x(f.reserveAt/60),y(.3),3.6,alarm);
+    chart.setAttribute(&#x27;aria-label&#x27;,&#x27;Battery &#x27;+f.power.toFixed(2)+&#x27; Wh, minimum &#x27;+f.low.toFixed(2)+&#x27; Wh. Stored &#x27;+f.mb.toFixed(2)+&#x27; MB, peak &#x27;+f.peak.toFixed(2)+&#x27; MB. Pink line marks the 30% reserve.&#x27;)
+  }
+
+  function note(text,kind=&#x27;&#x27;){
+    if(message.textContent!==text)message.textContent=text;
+    message.dataset.kind=kind;
+    const spoken=phase===&#x27;running&#x27;?&#x27;Orbit running.&#x27;:text;
+    if(voice.textContent!==spoken)voice.textContent=spoken
+  }
+  function refresh(){
+    const f=active(),ended=phase===&#x27;complete&#x27;,good=passed(f);
+    renderScene(f);renderChart(f);
+    const values=[f.solar.toFixed(1)+&#x27; W&#x27;,f.draw.toFixed(1)+&#x27; W&#x27;,f.power.toFixed(2)+&#x27; Wh&#x27;,f.mb.toFixed(2)+&#x27; MB&#x27;,f.sent.toFixed(2)+&#x27; MB&#x27;];
+    numbers.forEach((o,i)=&gt;{if(o.textContent!==values[i])o.textContent=values[i]});
+    numbers[2].dataset.warn=String(f.power&lt;RESERVE);numbers[3].dataset.warn=String(f.dropped&gt;0);
+    clock.textContent=timeString(f.s);slider.value=Math.floor(f.s/60);
+    slider.setAttribute(&#x27;aria-valuetext&#x27;,Math.floor(f.s/60)+&#x27; minutes, &#x27;+(f.s%60)+&#x27; seconds&#x27;);
+    const mode=f.deadAt!==null?&#x27;Off&#x27;:f.rate?&#x27;Downlink &#x27;+f.pass:f.imaging?&#x27;Camera&#x27;:f.pass&amp;&amp;!f.permitted?&#x27;Missed pass&#x27;:f.sun?(f.solar&gt;f.draw?&#x27;Charging&#x27;:&#x27;On battery&#x27;):&#x27;Eclipse&#x27;;
+    const flag=ended?(good?&#x27;Target met&#x27;:&#x27;Try again&#x27;):phase===&#x27;running&#x27;?mode:phase===&#x27;ready&#x27;?&#x27;Ready to fly&#x27;:&#x27;Paused&#x27;;
+    if(flag!==state.textContent)state.textContent=flag;
+    state.dataset.state=ended?(good?&#x27;pass&#x27;:&#x27;fail&#x27;):phase;
+    const btn=phase===&#x27;running&#x27;?&#x27;Pause&#x27;:ended||f.s===SECONDS?&#x27;Replay orbit&#x27;:phase===&#x27;paused&#x27;?&#x27;Resume&#x27;:&#x27;Run orbit&#x27;;
+    if(runBtn.textContent!==btn)runBtn.textContent=btn;
+    const tip=reference?&#x27;Dashes show last flight&#x27;:phase===&#x27;running&#x27;?&#x27;600× speed&#x27;:phase===&#x27;ready&#x27;?&#x27;90 min in 9 s&#x27;:&#x27;Scrub to inspect&#x27;;
+    if(explain.textContent!==tip)explain.textContent=tip;
+    if(ended)note(assessment(f),good?&#x27;pass&#x27;:&#x27;fail&#x27;);
+    else if(phase===&#x27;ready&#x27;){
+      if(reference)note(&#x27;Previous flight sent &#x27;+round(reference[SECONDS].sent,2)+&#x27; MB. Run again to compare the traces.&#x27;);
+      else note(&#x27;Run the first flight. Then switch off A and watch storage as the second photo strip begins.&#x27;)
+    }else if(f.deadAt!==null||f.reserveAt!==null||f.dropped&gt;0)note(assessment(f),&#x27;fail&#x27;);
+    else if(f.s===SECONDS)note(&#x27;End of the preview. Replay the orbit to check the mission.&#x27;);
+    else if(f.pass&amp;&amp;!f.permitted)note(&#x27;Contact &#x27;+f.pass+&#x27; is switched off. The camera files stay in storage.&#x27;);
+    else if(f.rate)note(&#x27;Contact &#x27;+f.pass+&#x27; is open. Radio power rises by &#x27;+radios[plan.radioKbps]+&#x27; W as stored files reach Earth.&#x27;);
+    else if(!f.sun)note(&#x27;Earth blocks sunlight from minute 27 to 63. The battery alone powers the satellite.&#x27;);
+    else if(f.s&lt;1440||f.s&gt;=3840&amp;&amp;f.s&lt;4800)note(&#x27;Each one-minute photo adds 2 MB and draws an extra 6 W while the shutter is active.&#x27;);
+    else if(f.pass)note(&#x27;The buffer is empty. The radio switches off even though the ground station is still in view.&#x27;);
+    else note(&#x27;Between imaging strips the camera rests. The array supplies up to &#x27;+round(12*cos(plan.panelOffsetDeg*Math.PI/180),1)+&#x27; W in sunlight.&#x27;)
+  }
+  function step(now){
+    if(!host.isConnected||phase!==&#x27;running&#x27;)return;
+    second=Math.min(SECONDS,Math.max(second,(now-started)*SPEED/1000));
+    if(second&gt;=SECONDS)phase=&#x27;complete&#x27;;
+    refresh();
+    if(phase===&#x27;running&#x27;)raf=requestAnimationFrame(step)
+  }
+  function resume(){
+    cancelAnimationFrame(raf);started=performance.now()-second*1000/SPEED;
+    phase=&#x27;running&#x27;;refresh();raf=requestAnimationFrame(step)
+  }
+  function run(){second=0;resume()}
+  function reset(){
+    cancelAnimationFrame(raf);form.reset();second=0;phase=&#x27;ready&#x27;;plan={...initial};
+    reference=null;frames=flight(plan);$(&#x27;[data-angle]&#x27;).textContent=plan.panelOffsetDeg+&#x27;°&#x27;;refresh()
+  }
+  runBtn.addEventListener(&#x27;click&#x27;,()=&gt;{
+    if(phase===&#x27;running&#x27;){cancelAnimationFrame(raf);phase=&#x27;paused&#x27;;refresh()}
+    else if(phase===&#x27;paused&#x27;&amp;&amp;second&lt;SECONDS)resume();
+    else run()
+  });
+  $(&#x27;[data-action=&quot;reset&quot;]&#x27;).addEventListener(&#x27;click&#x27;,reset);
+  slider.addEventListener(&#x27;input&#x27;,()=&gt;{
+    cancelAnimationFrame(raf);second=Number(slider.value)*60;phase=&#x27;paused&#x27;;refresh()
+  });
+  form.addEventListener(&#x27;submit&#x27;,e=&gt;e.preventDefault());
+  form.addEventListener(&#x27;input&#x27;,()=&gt;{
+    const get=name=&gt;Number(form.elements.namedItem(name).value);
+    const next={panelOffsetDeg:get(&#x27;panelOffsetDeg&#x27;),busW:get(&#x27;busW&#x27;),captureEveryMin:get(&#x27;captureEveryMin&#x27;),
+      radioKbps:get(&#x27;radioKbps&#x27;),passA:form.elements.passA.checked,passB:form.elements.passB.checked};
+    if(phase===&#x27;complete&#x27;){reference=frames;second=0;phase=&#x27;ready&#x27;}
+    plan=next;frames=flight(plan);$(&#x27;[data-angle]&#x27;).textContent=plan.panelOffsetDeg+&#x27;°&#x27;;refresh()
+  });
+  // Any edit defines a new whole-orbit plan. The clock stays put during a
+  // paused inspection, so students can examine exactly the same minute.
+  if(typeof ResizeObserver===&#x27;function&#x27;){
+    const observer=new ResizeObserver(()=&gt;{if(host.isConnected)refresh();else observer.disconnect()});
+    observer.observe(scene);observer.observe(chart)
+  }else window.addEventListener(&#x27;resize&#x27;,refresh);
+  refresh();
+  return {run,reset,result}
+}
+
+</code></pre>
+   </details>
+   <div class="eng-buttons"><button class="secondary" id="download-source">Download project files</button><a class="quiet" href="/studio">Open Code Studio ↗</a></div>
+   <p class="fine" id="file-status" role="status">Includes a runnable web project and README for your own GitHub repository. You decide what to publish.</p>
+  </section>
+  <section id="measure" class="eng-block">
+   <div class="heading-pair"><div><span class="eyebrow">Measure it &nbsp; / &nbsp; Run A and run B</span>
+   <h2>Change one thing.</h2><p>Turn off contact A. Keep the photo settings fixed. Find out how many megabytes the satellite loses.</p></div><a href="#run" class="secondary">Back to controls ↑</a></div>
+   <div class="result-pair" id="results"></div>
+   <div id="comparison" aria-live="polite"></div>
+   <div class="eng-buttons"><button id="clear-runs" class="text-link" hidden>Clear saved runs</button></div>
+   <div class="eng-pair eng-lists">
+    <div><h3>Tests to reproduce</h3><ol><li>Reset and run. Expect 40 MB received, 0 MB dropped, 625 seconds on air and 8.10 Wh minimum charge.</li><li>Reset, disable contact A and run. Expect 8 MB lost, 30.72 MB received and 1.28 MB still aboard.</li><li>Reset and choose 256 kbps. Expect 30.72 MB received and 9.28 MB still aboard, with no lost files.</li></ol></div>
+    <div><h3>Where the model falls short</h3><ul><li>This is a simulated schedule. The satellite drawing is enlarged and the ground track is illustrative.</li><li>Sunlight is constant outside a fixed eclipse from minute 27 to 63. Panel output equals 12 W times the cosine of the angle from the sun.</li><li>Camera windows span minutes 0–24 and 64–80. Each window ends before the named end minute. Files that do not fit are dropped whole.</li><li>One MB means one million bytes. Radio rates use decimal kilobits per second. Transfers have no overhead, and the battery has no conversion losses.</li><li>The clock updates energy every second and logs each minute. A flat battery ends operations. Control changes recalculate the whole plan from launch.</li></ul></div>
+   </div>
+  </section>
+  <section id="build" class="eng-block eng-pair">
+   <div><span class="eyebrow">Build it &nbsp; / &nbsp; Hands-on lesson</span><h2>Make your version.</h2>
+    <h3>What you need</h3><ul><li>A simulated 12 W solar array and 12 Wh battery starting at 8.4 Wh. The pink line marks the 3.6 Wh reserve.</li><li>An adjustable base load plus a 6 W camera. A one-minute exposure makes one 2 MB file.</li><li>A 32 MB recorder and radio. At 256, 512 and 1,024 kbps the radio adds 4, 6 and 16 W respectively.</li><li>Two ground contacts at minutes 30–38 and 82–90. The radio rests when the recorder is empty.</li></ul>
+    <div class="eng-buttons"><a class="quiet" href="/build?mission=signal">Rebuild a satellite link ↗</a></div></div>
+   <div><h3>Build and test</h3><ol class="steps"><li>Run the original plan. Pause at minute 24 and check that twelve photos occupy 24 MB. The camera wakes again at minute 64.</li><li>Switch off contact A and replay. Check the buffer at minute 73. Explain why a faster radio at B cannot recover an image already lost.</li><li>Restore A. Set the radio to 256 kbps and compare storage with the earlier flight. Work out how many megabytes one eight-minute pass can carry.</li><li>Try 90° from the sun, then find the largest angle in 5° steps that protects the reserve. Keep the other settings fixed and save both results.</li></ol></div>
+  </section>
+  <section id="report" class="eng-block eng-pair">
+   <div><span class="eyebrow">Present it &nbsp; / &nbsp; Flight software engineer</span><h2>Prove what changed.</h2>
+    <p>Keep your two runs, your own decisions and any failures together. Credit the starter code and explain your contribution.</p>
+    <h3>Practice the interview</h3><ol><li>Two plans each return 30.72 MB. What evidence tells you which plan could still return every file later?</li><li>If the first contact vanished, which setting would you change first to protect the images, and what would it cost?</li></ol>
+    <a class="quiet" href="/pathway-mit">Try a related challenge →</a>
+   </div>
+   <div class="eng-notes">
+    <h3>My build report</h3><p class="fine">Include results, project code and a short explanation. Leave out names and contact details. Notes stay on this page until you download them.</p>
+    <label>What did you change?<textarea id="change" maxlength="1400" rows="2" placeholder="I changed … because I expected …"></textarea></label>
+    <label>What did you measure?<textarea id="evidence" maxlength="1400" rows="2" placeholder="My first run … On the next run …"></textarea></label>
+    <label>What would you try next?<textarea id="next" maxlength="1000" rows="2" placeholder="One limitation I still need to test …"></textarea></label>
+    <div class="eng-buttons"><button class="primary" id="download-report">Download report</button><button class="secondary" id="download-bundle">Project + report</button></div>
+    <p class="fine" id="report-status" role="status"></p>
+   </div>
+  </section>
+  <section class="eng-offer">
+    <div><span class="eyebrow">Aperture coaching</span><h2>Bring your test results.</h2>
+    <p>Use your report in a one-to-one session. Practice explaining a design choice, review the evidence and draft a portfolio entry. The report stays private until you choose to share it.</p></div>
+    <div class="eng-buttons"><a class="primary" href="/book?minutes=60">Book 60 min · $250 ↗</a><a class="secondary" href="/camps?project=space">Satellite communications camp · $179 →</a></div>
+  </section>
+</main>
+<section class="path-directory" aria-label="Affiliations"><span class="eyebrow">Affiliations</span><div><h3>Companies</h3><div><a href="/pathway-google"><img src="/logos/google.ico" loading="lazy" alt="" width="24" height="24">Google</a><a href="/pathway-microsoft"><img src="/logos/microsoft.ico" loading="lazy" alt="" width="24" height="24">Microsoft</a><a href="/pathway-apple"><img src="/logos/apple.ico" loading="lazy" alt="" width="24" height="24">Apple</a><a href="/pathway-nvidia"><img src="/logos/nvidia.ico" loading="lazy" alt="" width="24" height="24">NVIDIA</a></div></div><div><h3>Universities</h3><div><a href="/pathway-stanford"><img src="/logos/stanford.jpg" loading="lazy" alt="" width="24" height="24">Stanford</a><a href="/pathway-mit"><img src="/logos/mit.png" loading="lazy" alt="" width="24" height="24">MIT</a><a href="/pathway-berkeley"><img src="/logos/berkeley.png" loading="lazy" alt="" width="24" height="24">Berkeley</a><a href="/pathway-harvard"><img src="/logos/harvard.png" loading="lazy" alt="" width="24" height="24">Harvard</a></div></div><p>Aperture creates the exercises. Each organization makes its own hiring or admission decisions.</p></section><footer class="eng-footer"><span>Aperture School of Technology</span><a href="/coaching">Internships</a><a href="/college-prep">College</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="engineering-satellite" data-label="Satellite Engineering"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>

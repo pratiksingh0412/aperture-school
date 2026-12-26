@@ -1,0 +1,489 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rover Rescue Mission · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/engineering">
+<meta name="description" content="Collect a distress beacon and bring it back across a rocky basin before the battery runs out.">
+<link rel="icon" href="/images/aperture.svg"><link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="runtime" content="e9630cde449b"><meta name="worker" content="/studio-worker.js?v=5dfa4e373731"><link rel="stylesheet" href="/engineering.css?v=22fb3a6103a8"><link rel="stylesheet" href="/eng-rover.css?v=rv1"><script defer src="/engineering-files.js?v=6fa30eb8f387"></script><script defer src="/eng-rover.js?v=rv1"></script><script defer src="/engineering.js?v=46e4cd591133"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head><body>
+<a href="#content" class="skip">Skip to the project</a>
+<header class="eng-head"><a class="wordmark" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+<nav aria-label="Main"><a href="/camps">Camps</a><a href="/studio">Code Studio</a><a href="/passport">Passport</a><a href="/book">Book a review ↗</a></nav></header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details><main id="content" data-lab="rover" data-js="/eng-rover.js?v=rv1" data-css="/eng-rover.css?v=rv1" data-python="/eng-rover.py?v=4eb0c6730740">
+  <nav class="lab-switch" aria-label="Engineering projects"><a href="/engineering" aria-current="page">Rover</a><a href="/engineering-satellite">Satellite</a><a href="/engineering-vision">Vision</a><a href="/engineering-city">Smart city</a></nav>
+  <header class="lab-intro">
+    <div><span class="eyebrow">Aperture / Engineering lab &nbsp; · &nbsp; Autonomous robotics</span>
+     <h1>Rover Rescue Mission</h1><p>Collect a distress beacon and bring it back across a rocky basin before the battery runs out.</p></div>
+    <div class="lab-badge">Terrain simulation<br><strong>JavaScript + Python</strong></div>
+  </header>
+  <nav class="lab-actions" aria-label="Project tools">
+    <a href="#run">Run it</a><a href="#watch">Watch it</a><a href="#inspect">Inspect it</a>
+    <a href="#measure">Measure it</a><a href="#build">Build it</a><a href="#report">Present it</a>
+  </nav>
+  <section id="run" aria-label="Rover Rescue Mission interactive lab">
+   <div id="experiment" class="eng-rover"><p class="eng-loading">Loading the experiment…</p></div>
+   <div class="lab-record">
+    <div><b id="run-message" role="status">Finish a run to save your first result.</b><small>Only saved results stay in this browser. No photos are saved.</small></div>
+    <div class="eng-buttons"><button id="save-trial" class="primary" disabled>Save run A</button><a href="#measure" class="quiet">Compare runs ↓</a></div>
+   </div>
+   <noscript>Turn on JavaScript to operate the lab. The recording, source and instructions below are available without it.</noscript>
+  </section>
+  <section id="watch" class="eng-block eng-pair">
+    <div><span class="eyebrow">Watch it &nbsp; / &nbsp; Screen recording</span><h2>Can the rover get home?</h2>
+     <p>The rover returned with 2 of 54 charge units left. A shorter path stranded it.</p><p class="fine">One uninterrupted browser run at actual speed. Silent, with optional captions. This is a software simulation.</p>
+     <a class="quiet" href="#run">Try it yourself ↑</a></div>
+    <div><video controls playsinline preload="none" width="1280" height="760" aria-label="Rover Rescue Mission continuous browser demonstration" poster="/eng-rover.jpg?v=9719ea0a4bc4" src="/eng-rover.mp4?v=a5bd4f2ee229"><track default kind="captions" srclang="en" label="English" src="/eng-rover.vtt?v=cdaed6051da0"></video>
+    <details><summary>Read the demonstration</summary><p>The rover scans four directions and starts toward the beacon. New rocks change its route. Sand costs three times as much as solid ground. With the beacon aboard, the rover plans a return to base. It returns in 36 steps with 2 units of charge left.</p></details></div>
+  </section>
+  <section id="inspect" class="eng-block">
+   <span class="eyebrow">Inspect it &nbsp; / &nbsp; JavaScript + Python</span><h2>How the system works</h2>
+   <p>A short route can cost more energy. Dijkstra’s algorithm chooses the least costly path on the map the rover has so far. A range sensor can reveal a rock and force a new plan.</p>
+   <ol class="eng-flow"><li>Terrain grid with known sand costs</li><li>Four range sensors update a rock map</li><li>Dijkstra compares possible next moves</li><li>Battery check and motor step</li><li>Beacon recovery and return log</li></ol>
+   <details class="eng-source" id="python-source" open>
+ <summary>Edit and run Python</summary>
+ <p>Change SCAN to 1 and compare the battery result. This separate Python version uses the same method as the web demonstration. Edits here affect the Python run only.</p>
+ <label class="file-line" for="python-code">rover.py</label>
+ <textarea id="python-code" maxlength="48000" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12" wrap="off">&quot;&quot;&quot;Aperture rover. Run with Python 3. Distances and charge are model units.
+Edit the first three values, run again, then look at distance AND remaining charge.
+&quot;&quot;&quot;
+SCAN = 3              # sight line, in tiles
+BATTERY = 54          # units available for the round trip
+AVOID_DRAG = True     # False seeks the fewest steps
+
+WIDTH, HEIGHT = 12, 8
+BASE, BEACON = 60, 35
+ROCKS = {3, 5, 10, 14, 19, 21, 28, 31, 37, 49, 54, 57, 62, 66, 69, 74, 76, 80, 83, 88, 92, 94}
+SOFT = {8, 9, 16, 27, 29, 30, 33, 34, 39, 42, 44, 46, 53, 56, 58, 64, 65, 70, 78, 79}
+DIRECTIONS = [(1, 0), (0, -1), (0, 1), (-1, 0)]  # east, north, south, west
+
+def neighbor(tile, direction, distance=1):
+    dx, dy = direction
+    x, y = tile % WIDTH + dx * distance, tile // WIDTH + dy * distance
+    if 0 &lt;= x &lt; WIDTH and 0 &lt;= y &lt; HEIGHT:
+        return y * WIDTH + x
+    return None
+
+def scan(tile, known):
+    for direction in DIRECTIONS:
+        for distance in range(1, SCAN + 1):
+            candidate = neighbor(tile, direction, distance)
+            if candidate is None:
+                break
+            if candidate in ROCKS:
+                known.add(candidate)
+                break
+
+def cost(tile):
+    return 3 if tile in SOFT else 1
+
+def plan(start, goal, known):
+    # Dijkstra with stable insertion order for equal costs.
+    frontier = [(0, start, [])]
+    visited = set()
+    while frontier:
+        frontier.sort(key=lambda item: item[0])
+        effort, current, path = frontier.pop(0)
+        if current == goal:
+            return path
+        if current in visited:
+            continue
+        visited.add(current)
+        for direction in DIRECTIONS:
+            tile = neighbor(current, direction)
+            if tile is None or tile in known or tile in visited:
+                continue
+            step = cost(tile) if AVOID_DRAG else 1
+            frontier.append((effort + step, tile, path + [tile]))
+    return []
+
+def mission():
+    if not 1 &lt;= SCAN &lt;= 6 or BATTERY &lt; 1:
+        raise ValueError(&quot;Choose a scan from 1 to 6 and a positive battery.&quot;)
+    position, goal, charge = BASE, BEACON, BATTERY
+    steps, known, path = 0, set(), [BASE]
+    while True:
+        scan(position, known)
+        if position == goal:
+            if goal == BASE:
+                return &#x27;Returned&#x27;, steps, charge, len(known), path
+            goal = BASE
+        route = plan(position, goal, known)
+        if not route:
+            return &#x27;No route&#x27;, steps, charge, len(known), path
+        target = route[0]
+        if target in ROCKS:
+            raise AssertionError(&quot;Sensor check failed. Halt before contact.&quot;)
+        if cost(target) &gt; charge:
+            return &#x27;Low charge&#x27;, steps, charge, len(known), path
+        charge -= cost(target)
+        position, steps = target, steps + 1
+        path.append(position)
+
+status, steps, charge, detected, path = mission()
+print(f&quot;{status} | {steps} steps | {charge} charge left | {detected} rocks mapped&quot;)
+print(&quot;Route:&quot;, *path)
+</textarea>
+ <div class="eng-buttons"><button id="run-python" class="primary">Run Python</button><button id="restore-python" class="secondary">Restore example</button><button class="text-link" id="save-python">Download .py ↓</button></div>
+ <pre role="status" id="python-output" tabindex="0">First run loads the Code Studio Python runtime on this device.</pre>
+ <p class="fine">Your code runs in a separate worker with no network access. Large programs and long loops may stop early.</p>
+</details>
+
+   <details class="eng-source" id="js-source"><summary>View the running JavaScript</summary>
+    <p>These are the instructions the browser uses to run the demonstration above.</p>
+    <a class="quiet" download="rover.js" href="/eng-rover.js?v=rv1">Download rover.js ↓</a>
+    <pre tabindex="0"><code>&#x27;use strict&#x27;;
+function mountRover(host){
+ const cols=12, rows=8, base=60, beacon=35;
+ const rocks=new Set([3,5,10,14,19,21,28,31,37,49,54,57,62,66,69,74,76,80,83,88,92,94]);
+ const soft=new Set([8,9,16,27,29,30,33,34,39,42,44,46,53,56,58,64,65,70,78,79]);
+ const dirs=[[1,0],[0,-1],[0,1],[-1,0]],names=[&#x27;E&#x27;,&#x27;N&#x27;,&#x27;S&#x27;,&#x27;W&#x27;];
+ const cost=tile=&gt;soft.has(tile)?3:1;
+ function neighbor(tile,direction,distance=1){
+   const x=tile%cols+direction[0]*distance,y=Math.floor(tile/cols)+direction[1]*distance;
+   return x&lt;0||y&lt;0||x&gt;=cols||y&gt;=rows?null:y*cols+x;
+ }
+ // The plan knows surface costs. It can see only rocks already mapped by four range sensors.
+ function plan(start,goal,known,avoidDrag){
+   const pending=[[0,start,[]]],visited=new Set();
+   while(pending.length){
+     pending.sort((a,b)=&gt;a[0]-b[0]);
+     const [effort,current,path]=pending.shift();
+     if(current===goal)return path;
+     if(visited.has(current))continue;
+     visited.add(current);
+     for(const dir of dirs){
+       const tile=neighbor(current,dir);
+       if(tile===null||known.has(tile)||visited.has(tile))continue;
+       pending.push([effort+(avoidDrag?cost(tile):1),tile,[...path,tile]]);
+     }
+   }
+   return [];
+ }
+ host.innerHTML=`&lt;div class=&quot;rv-map&quot;&gt;
+   &lt;div class=&quot;rv-banner&quot;&gt;&lt;span&gt;01 &amp;nbsp; / &amp;nbsp; Meridian Basin&lt;/span&gt;&lt;strong data-rv=&quot;leg&quot;&gt;Find beacon&lt;/strong&gt;&lt;/div&gt;
+   &lt;canvas width=&quot;1560&quot; height=&quot;912&quot; aria-label=&quot;Isometric terrain. Start at the teal base and collect the orange beacon.&quot; role=&quot;img&quot;&gt;&lt;/canvas&gt;
+   &lt;div class=&quot;rv-key&quot;&gt;&lt;span&gt;◆ Base&lt;/span&gt;&lt;span&gt;◉ Beacon&lt;/span&gt;&lt;span&gt;▰ Loose sand · 3 units&lt;/span&gt;&lt;span&gt;▲ Mapped rock&lt;/span&gt;&lt;/div&gt;
+   &lt;div class=&quot;rv-log&quot; role=&quot;status&quot; data-rv=&quot;log&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;div class=&quot;rv-panel&quot;&gt;
+    &lt;div class=&quot;rv-tele&quot;&gt;&lt;div&gt;Steps&lt;strong data-rv=&quot;steps&quot;&gt;0&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;Charge&lt;strong data-rv=&quot;charge&quot;&gt;54&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;Mapped&lt;strong data-rv=&quot;known&quot;&gt;0&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;rv-scan&quot;&gt;&lt;span&gt;Range sensors&lt;/span&gt;&lt;div data-rv=&quot;scan&quot;&gt;&lt;/div&gt;&lt;small&gt;Tiles to rock ▲ or edge ◫. A dash means clear.&lt;/small&gt;&lt;/div&gt;
+    &lt;label&gt;Route plan&lt;select data-rv=&quot;mode&quot;&gt;&lt;option value=&quot;energy&quot;&gt;Use less charge&lt;/option&gt;&lt;option value=&quot;short&quot;&gt;Take fewer steps&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;Sensor range&lt;select data-rv=&quot;range&quot;&gt;&lt;option value=&quot;1&quot;&gt;1 tile&lt;/option&gt;&lt;option value=&quot;3&quot; selected&gt;3 tiles&lt;/option&gt;&lt;option value=&quot;6&quot;&gt;6 tiles&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;Battery&lt;select data-rv=&quot;budget&quot;&gt;&lt;option&gt;42&lt;/option&gt;&lt;option selected&gt;54&lt;/option&gt;&lt;option&gt;72&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;div class=&quot;rv-play&quot;&gt;&lt;button data-rv=&quot;play&quot;&gt;Run mission&lt;/button&gt;&lt;button data-rv=&quot;step&quot;&gt;Step&lt;/button&gt;&lt;button data-rv=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+    &lt;details&gt;&lt;summary&gt;Drive manually&lt;/summary&gt;
+      &lt;p&gt;Pause first. Each move uses the same sensors and battery. Follow the map compass.&lt;/p&gt;
+      &lt;div class=&quot;rv-drive&quot;&gt;&lt;button data-dir=&quot;1&quot;&gt;↗ N&lt;/button&gt;&lt;button data-dir=&quot;0&quot;&gt;↘ E&lt;/button&gt;&lt;button data-dir=&quot;2&quot;&gt;↙ S&lt;/button&gt;&lt;button data-dir=&quot;3&quot;&gt;↖ W&lt;/button&gt;&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;`;
+ const el=name=&gt;host.querySelector(`[data-rv=&quot;${name}&quot;]`);
+ const canvas=host.querySelector(&#x27;canvas&#x27;),context=canvas.getContext(&#x27;2d&#x27;);
+ const reduced=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+ let state,frame,begin,last,from,angle,ray,path,instant;
+ const inputs=()=&gt;({scan:Number(el(&#x27;range&#x27;).value),battery:Number(el(&#x27;budget&#x27;).value),avoidDrag:el(&#x27;mode&#x27;).value===&#x27;energy&#x27;});
+ const finished=()=&gt;[&#x27;Returned&#x27;,&#x27;Low charge&#x27;,&#x27;No route&#x27;].includes(state.status);
+ const readouts={};
+ for(const name of [&#x27;charge&#x27;,&#x27;steps&#x27;,&#x27;known&#x27;,&#x27;log&#x27;,&#x27;leg&#x27;,&#x27;scan&#x27;,&#x27;play&#x27;,&#x27;step&#x27;])readouts[name]=el(name);
+ const mapTile=k=&gt;String.fromCharCode(65+k%cols)+(Math.floor(k/cols)+1);
+ function sense(){
+   const {position,known,settings}=state;
+   ray=dirs.map(dir=&gt;{
+     let pass=[];
+     for(let i=1;i&lt;=settings.scan;i++){
+       const tile=neighbor(position,dir,i);
+       if(tile===null)return {pass,edge:true,distance:i};
+       pass.push(tile);
+       if(rocks.has(tile)){
+         known.add(tile);
+         return {pass,rock:tile,distance:i};
+       }
+     }
+     return {pass,distance:null};
+   });
+   path=plan(position,state.recovered?base:beacon,known,settings.avoidDrag);
+ }
+ function panel(){
+   const s=state,active=s.status===&#x27;Driving&#x27;;
+   readouts.charge.textContent=s.charge+&#x27; / &#x27;+s.settings.battery;
+   readouts.steps.textContent=s.route.length-1;
+   readouts.known.textContent=s.known.size+(s.known.size===1?&#x27; rock&#x27;:&#x27; rocks&#x27;);
+   readouts.scan.innerHTML=ray.map((r,i)=&gt;`&lt;b title=&quot;${r.edge?&#x27;Boundary&#x27;:r.rock!=null?&#x27;Rock&#x27;:&#x27;Clear&#x27;}&quot;&gt;${names[i]} &lt;em&gt;${r.distance??&#x27;—&#x27;}&lt;/em&gt;${r.edge?&#x27; ◫&#x27;:r.rock!=null?&#x27; ▲&#x27;:&#x27;&#x27;}&lt;/b&gt;`).join(&#x27;&#x27;);
+   readouts.play.textContent=active?&#x27;Pause&#x27;:finished()?&#x27;Run again&#x27;:s.route.length===1?&#x27;Run mission&#x27;:&#x27;Resume&#x27;;
+   readouts.step.disabled=active||finished();
+   for(const b of host.querySelectorAll(&#x27;[data-dir]&#x27;))b.disabled=active||finished();
+   readouts.leg.textContent=s.status===&#x27;Returned&#x27;?&#x27;Mission complete&#x27;:finished()?s.status:s.recovered?&#x27;Return to base&#x27;:&#x27;Collect beacon&#x27;;
+   readouts.log.textContent=s.message;
+   canvas.setAttribute(&#x27;aria-label&#x27;,`Rover at ${mapTile(s.position)}. ${s.message} ${s.charge} units left. ${s.known.size} rocks mapped.`);
+ }
+ function halt(){cancelAnimationFrame(frame);frame=null}
+ function reset(){
+   halt();
+   const settings=inputs();
+   state={status:&#x27;Ready&#x27;,position:base,charge:settings.battery,known:new Set(),recovered:false,route:[base],manual:0,changes:0,settings,message:&#x27;Collect the beacon and return. Solid ground costs 1 unit per move.&#x27;};
+   angle=0;from=base;
+   sense();panel();paint(1,0);
+ }
+ function advance(manual=null){
+   const s=state,auto=manual===null,target=auto?path[0]:neighbor(s.position,dirs[manual]);
+   if(finished())return;
+   if(!auto&amp;&amp;(target===null||rocks.has(target))){
+     s.message=`${names[manual]} blocked at ${mapTile(s.position)}. Choose a clear direction.`;
+     panel();return;
+   }
+   from=s.position;
+   if(target==null)s.status=&#x27;No route&#x27;;
+   else if(cost(target)&gt;s.charge)s.status=&#x27;Low charge&#x27;;
+   if(finished()){
+     s.message=s.status===&#x27;No route&#x27;?&#x27;No known route. The rover stopped.&#x27;:&#x27;Battery too low for the next move. Try a different plan or sensor range.&#x27;;
+     panel();return;
+   }
+   angle=dirs.findIndex(d=&gt;neighbor(from,d)===target);
+   const prior=path.slice(1);
+   s.charge-=cost(target);s.position=target;s.route.push(target);
+   if(!auto)s.manual++;
+   if(!s.recovered&amp;&amp;target===beacon){
+     s.recovered=true;s.message=&#x27;Beacon secured. Replanning the return with the updated rock map.&#x27;;
+   }else if(s.recovered&amp;&amp;target===base){
+     s.status=&#x27;Returned&#x27;;s.message=`Beacon recovered in ${s.route.length-1} steps. ${s.charge} charge left. ${s.changes} route changes.`;
+   }else if(!auto||s.status!==&#x27;Driving&#x27;){
+     s.message=`${names[angle]} to ${mapTile(target)}. ${soft.has(target)?&#x27;Sand took 3 units.&#x27;:&#x27;Solid ground took 1 unit.&#x27;}`;
+   }
+   sense();
+   if(auto&amp;&amp;target!==beacon&amp;&amp;prior.some(k=&gt;s.known.has(k))){
+     s.changes++;s.message=`Rock detected from ${mapTile(target)}. Updated the route before moving.`;
+   }
+   panel();
+ }
+ function tick(time){
+   if(!host.isConnected)return halt();
+   if(begin===null)begin=time;
+   if(time-begin&gt;=237){
+     if(finished()){paint(1,time);return halt()}
+     begin=time;advance();
+   }
+   if(time-last&gt;=30||instant){
+     last=time;instant=false;
+     paint(reduced.matches?1:Math.min(1,(time-begin)/210),time);
+   }
+   frame=requestAnimationFrame(tick);
+ }
+ function play(){
+   if(state.status===&#x27;Driving&#x27;){
+    halt();state.status=&#x27;Paused&#x27;;state.message=`Paused at ${mapTile(state.position)}. Step once, steer or resume.`;panel();paint(1,0);return;
+   }
+   if(finished())reset();
+   halt();begin=null;last=0;instant=true;from=state.position;
+   state.status=&#x27;Driving&#x27;;state.message=&#x27;Scanning four directions before each move. The dotted line is the current plan.&#x27;;
+   panel();frame=requestAnimationFrame(tick);
+ }
+ function step(d=null){if(finished())return;halt();state.status=&#x27;Paused&#x27;;advance(d);paint(1,0)}
+ el(&#x27;play&#x27;).onclick=play;
+ el(&#x27;reset&#x27;).onclick=reset;
+ el(&#x27;step&#x27;).onclick=()=&gt;step();
+ for(const b of host.querySelectorAll(&#x27;[data-dir]&#x27;))b.onclick=()=&gt;step(+b.dataset.dir);
+ for(const input of host.querySelectorAll(&#x27;select&#x27;))input.onchange=reset;
+ function result(){
+   const s=state;
+   return {status:s.status,inputs:s.settings,output:{steps:s.route.length-1,remaining:s.charge,rocksMapped:s.known.size,recovered:s.recovered,returned:s.status===&#x27;Returned&#x27;,replans:s.changes,manualSteps:s.manual},
+    telemetry:{route:s.route.slice(),rockMap:Array.from(s.known),lastScan:Object.fromEntries(names.map((name,i)=&gt;[name,ray[i].distance]))}};
+ }
+  // The terrain is static. Only sensors, estimated route and rover move.
+ const ground=document.createElement(&#x27;canvas&#x27;);
+ ground.width=canvas.width;ground.height=canvas.height;
+ let g=ground.getContext(&#x27;2d&#x27;);
+ function drawPath(points,stroke,weight=1,fill=null){
+   g.beginPath();
+   for(const [i,[x,y]] of points.entries())if(!i)g.moveTo(x,y);else g.lineTo(x,y);
+   if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+   if(stroke){g.lineWidth=weight;g.strokeStyle=stroke;g.stroke()}
+ }
+ function disk(x,y,rx,ry,color,edge=null,width=1){
+   g.beginPath();g.ellipse(x,y,rx,ry,0,0,2*Math.PI);g.fillStyle=color;g.fill();
+   if(edge){g.lineWidth=width;g.strokeStyle=edge;g.stroke()}
+ }
+ function word(x,y,label,color=&#x27;#a3bed7&#x27;,size=12){
+   g.fillStyle=color;g.textAlign=&#x27;center&#x27;;g.font=`600 ${size}px ui-monospace, monospace`;g.fillText(label,x,y)
+ }
+ function iso(x,y,z=0){return [319+(x-y)*35,49+(x+y)*19-z]}
+ function point(t){return iso(t%cols,Math.floor(t/cols))}
+ function cell(tile){
+   const [x,y]=point(tile);
+   return [[x,y-19],[x+35,y],[x,y+19],[x-35,y]];
+ }
+ function paintLand(){
+   g.scale(2,2);
+   const sky=g.createRadialGradient(380,145,0,420,210,460);
+   sky.addColorStop(0,&#x27;#23434e&#x27;);sky.addColorStop(.6,&#x27;#0c2337&#x27;);sky.addColorStop(1,&#x27;#060f1e&#x27;);
+   g.fillStyle=sky;g.fillRect(0,0,780,456);
+   let seed=923;
+   const roll=()=&gt;((seed=seed*16807%2147483647)/2147483647);
+   for(let i=0;i&lt;45;i++){
+     drawPath([[-440+i*50,0],[400+i*50,456]],&#x27;#87bfda13&#x27;);
+     drawPath([[i*50,0],[-840+i*50,456]],&#x27;#87bfda13&#x27;);
+   }
+   const edge=[iso(-.5,-.5),iso(11.5,-.5),iso(11.5,7.5),iso(-.5,7.5)];
+   drawPath(edge.map(([x,y])=&gt;[x,y+25]),&#x27;#276684&#x27;,1,&#x27;#020b17&#x27;);
+   for(let h=20;h&gt;=0;h-=2)drawPath(edge.map(([x,y])=&gt;[x,y+h]),h===16?&#x27;#6bd7cc&#x27;:&#x27;#1c3544&#x27;,2,h&gt;=14?&#x27;#0d222e&#x27;:h&gt;=6?&#x27;#334b55&#x27;:&#x27;#537078&#x27;);
+   for(let tile=0;tile&lt;96;tile++){
+     const [x,y]=point(tile),sand=soft.has(tile);
+     const shade=sand?[&#x27;#ab683b&#x27;,&#x27;#b37648&#x27;,&#x27;#c48454&#x27;]:[&#x27;#42616a&#x27;,&#x27;#486870&#x27;,&#x27;#415d66&#x27;,&#x27;#38545f&#x27;];
+     drawPath(cell(tile),&#x27;#8abbb376&#x27;,1,shade[Math.floor(roll()*shade.length)]);
+     for(let i=0;i&lt;22;i++){
+       const u=roll()-.5,v=roll()-.5,px=x+32*(u-v),py=y+17*(u+v);
+       disk(px,py,.7+roll()*1.7,.4+roll()*.5,i%2?&#x27;#0d23292c&#x27;:&#x27;#ffe0ae42&#x27;);
+     }
+     if(sand)for(let i=-1;i&lt;=1;i++){
+       const px=x+i*7,py=y+i*4;
+       drawPath([[px-12,py+5],[px-1,py+1],[px+10,py-6]],&#x27;#ffdeadc7&#x27;,1);
+     }
+   }
+   for(const k of rocks){
+     const [x,y]=point(k),h=11+roll()*14;
+     disk(x+4,y+3,22,10,&#x27;#0a192998&#x27;);
+     const pts=[[x-21,y+1],[x-14,y-8],[x-3,y-h],[x+14,y-h*.62],[x+21,y+4],[x+4,y+12],[x-10,y+9]];
+     const hub=[x-4,y-3];
+     drawPath(pts,&#x27;#152941&#x27;,1,&#x27;#1b2c44&#x27;);
+     const tones=[&#x27;#98adbe&#x27;,&#x27;#bad0d4&#x27;,&#x27;#889aaa&#x27;,&#x27;#354060&#x27;,&#x27;#1c293e&#x27;,&#x27;#384660&#x27;,&#x27;#687a8d&#x27;];
+     pts.forEach((p,i)=&gt;drawPath([p,hub,pts[(i+1)%pts.length]],null,0,tones[i]));
+     disk(x-20,y+7,3,2,&#x27;#1b2734&#x27;);disk(x+18,y-4,4,2,&#x27;#485667&#x27;);
+   }
+   for(let x=0;x&lt;cols;x++)word(...iso(x,-.94),String.fromCharCode(65+x));
+   for(let y=0;y&lt;rows;y++)word(...iso(-1,y),String(y+1));
+   const [x,y]=point(base);
+   drawPath(cell(base),&#x27;#69ffe4&#x27;,2,&#x27;#064850&#x27;);
+   disk(x,y,21,11,&#x27;#163646&#x27;,&#x27;#6affdd&#x27;,2);
+   word(x,y+4,&#x27;H&#x27;,&#x27;#84ffec&#x27;,14);
+   word(684,39,&#x27;N&#x27;,&#x27;#8cf5ea&#x27;,15);word(684,93,&#x27;E&#x27;);word(611,93,&#x27;S&#x27;);word(611,39,&#x27;W&#x27;);
+   disk(648,62,33,25,&#x27;#0c1c2c&#x27;,&#x27;#72b3cf60&#x27;);
+   drawPath([[624,77],[672,47]],&#x27;#68ffdf&#x27;,2);
+   drawPath([[624,47],[672,77]],&#x27;#9ab6c5&#x27;,1);
+   drawPath([[672,47],[652,54],[660,64]],null,0,&#x27;#87fff1&#x27;);
+   word(75,380,&#x27;PLANNED&#x27;,&#x27;#d5edff&#x27;,12);
+   g.setLineDash([4,5]);drawPath([[38,389],[110,389]],&#x27;#d5edff&#x27;,2);g.setLineDash([]);
+   word(75,413,&#x27;TRAVELED&#x27;,&#x27;#66ffe9&#x27;,12);drawPath([[38,422],[110,422]],&#x27;#66ffe9&#x27;,3);
+ }
+ paintLand();
+ g=context;
+ g.scale(2,2);
+ function drawRover(x,y){
+   g.save();g.translate(x,y);
+   disk(0,0,32,20,&#x27;#2ef5de37&#x27;,&#x27;#63f9e4&#x27;,1.6);
+   disk(4,1,26,12,&#x27;#0c2034b5&#x27;);
+   if(angle===1||angle===2)g.scale(-1,1);
+   const sign=angle===0||angle===2?1:-1;
+   const proj=(x,y,z)=&gt;[(x-y)*.91,(x+y)*.47-z];
+   const slab=(x,y,w,d,z,t,colors)=&gt;{
+     const corner=i=&gt;proj(x+(i===1||i===2?w:0),y+(i&gt;1?d:0),z);
+     const top=[0,1,2,3].map(corner),low=top.map(([a,b])=&gt;[a,b+t]);
+     for(let i of [1,2])drawPath([top[i],top[i+1],low[i+1],low[i]],&#x27;#0c2028&#x27;,.8,colors[i]);
+     drawPath(top,&#x27;#142931&#x27;,.6,colors[0]);
+   };
+   const wheel=(x,y)=&gt;{
+     const [a,b]=proj(x,y,6);
+     disk(a,b,6.5,8,&#x27;#0d2029&#x27;,&#x27;#090e13&#x27;,2);disk(a-2,b+1,5,6,&#x27;#111d2b&#x27;,&#x27;#46545d&#x27;,1.1);
+     disk(a-2,b+1,2.7,3.2,&#x27;#ffc272&#x27;,&#x27;#71452b&#x27;);
+   };
+   for(const i of [-15,0,15])wheel(i,-10);
+   slab(-17,-10,34,20,16,8,[&#x27;#fdcf85&#x27;,&#x27;#d68533&#x27;,&#x27;#dba269&#x27;]);
+   slab(-16,-10,32,19,19,4,[&#x27;#f4f9fc&#x27;,&#x27;#d4dfe6&#x27;,&#x27;#8098be&#x27;]);
+   slab(-8,-8,16,15,20,1,[&#x27;#1f4153&#x27;,&#x27;#466b85&#x27;,&#x27;#446281&#x27;]);
+   for(let i=-5;i&lt;=5;i+=5)drawPath([proj(i,-7,20.2),proj(i,6,20.2)],&#x27;#65cbff&#x27;,.8);
+   for(const i of [-15,0,15])wheel(i,12);
+   const [mx,my]=proj(sign*11,0,18);
+   drawPath([[mx,my],[mx,my-16]],&#x27;#101e29&#x27;,5);
+   drawPath([[mx-1,my],[mx-1,my-16]],&#x27;#e7eced&#x27;,2);
+   slab(sign*11-4,-6,8,12,38,7,[&#x27;#ddeaff&#x27;,&#x27;#354863&#x27;,&#x27;#fc9f50&#x27;]);
+   if(sign===1)for(const y of [-3,3])disk(...proj(15,y,34),2,2,&#x27;#7dfcf5&#x27;);
+   if(state.recovered)disk(...proj(-sign*12,0,27),6,6,&#x27;#ffad42&#x27;,&#x27;#ffebad&#x27;,2);
+   g.restore();
+ }
+ function paint(f,time){
+   g.drawImage(ground,0,0,780,456);
+   const s=state,a=point(from),b=point(s.position);
+   const k=f*f*(3-2*f),x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k;
+   const pulse=reduced.matches?0:Math.sin(time/210);
+   if(!s.recovered){
+     const [u,v]=point(beacon);
+     disk(u,v,27+pulse*3,14+pulse,&#x27;#e77d2866&#x27;,&#x27;#ffdb9a&#x27;,2);
+     drawPath([[u,v],[u,v-27]],&#x27;#ffb957&#x27;,4);
+     disk(u,v-29,11,11,&#x27;#f87f36&#x27;,&#x27;#fff5bf&#x27;,2);
+     drawPath([[u-6,v-29],[u+6,v-29]],&#x27;#fff&#x27;,3);drawPath([[u,v-35],[u,v-23]],&#x27;#fff&#x27;,3);
+   }
+   for(const t of s.known){
+     const [u,v]=point(t);
+     drawPath([[u-5,v+4],[u,v-5],[u+5,v+4]],null,0,&#x27;#ff9782&#x27;);
+   }
+   for(const r of ray)for(const t of r.pass)if(!rocks.has(t))drawPath(cell(t),&#x27;#87ffdc7d&#x27;,1,&#x27;#44ffdb45&#x27;);
+   if(path.length&amp;&amp;!finished()){
+     g.setLineDash([4,6]);drawPath([[x,y],...path.map(point)],&#x27;#fff5d9&#x27;,2.5);g.setLineDash([]);
+   }
+   const taken=s.route.slice(0,-1).map(point);
+   if(taken.length){
+     drawPath([...taken,[x,y]],&#x27;#072e37&#x27;,6);drawPath([...taken,[x,y]],&#x27;#6dfff0&#x27;,3);
+     for(const [u,v] of taken)disk(u,v,3,3,&#x27;#c1fff0&#x27;);
+   }
+   drawRover(x,y);
+   word(657,396,&#x27;POSITION&#x27;,&#x27;#849eb9&#x27;,12);
+   word(657,423,mapTile(s.position),&#x27;#aefff4&#x27;,25);
+ }
+ reset();
+ return {run:()=&gt;{reset();play()},result,reset};
+}
+</code></pre>
+   </details>
+   <div class="eng-buttons"><button class="secondary" id="download-source">Download project files</button><a class="quiet" href="/studio">Open Code Studio ↗</a></div>
+   <p class="fine" id="file-status" role="status">Includes a runnable web project and README for your own GitHub repository. You decide what to publish.</p>
+  </section>
+  <section id="measure" class="eng-block">
+   <div class="heading-pair"><div><span class="eyebrow">Measure it &nbsp; / &nbsp; Run A and run B</span>
+   <h2>Change one thing.</h2><p>Change the route plan to “Take fewer steps” while holding the battery at 54. Save the failure. Can your next run get home?</p></div><a href="#run" class="secondary">Back to controls ↑</a></div>
+   <div class="result-pair" id="results"></div>
+   <div id="comparison" aria-live="polite"></div>
+   <div class="eng-buttons"><button id="clear-runs" class="text-link" hidden>Clear saved runs</button></div>
+   <div class="eng-pair eng-lists">
+    <div><h3>Tests to reproduce</h3><ol><li>Use less charge · range 3 · battery 54. Expect a return in 36 steps with 2 charge left and 19 rocks mapped.</li><li>Take fewer steps · range 3 · battery 54. The rover collects the beacon and runs out of charge after 32 steps.</li><li>Reset and try a manual west move from A6. The map edge blocks it and the battery stays full.</li></ol></div>
+    <div><h3>Where the model falls short</h3><ul><li>This grid simulation assumes perfect range measurements and known surface costs. It has no wheel slip, collisions with moving objects or tested hardware.</li><li>The best route on a partial map can be worse than a route chosen with full knowledge. Manual moves can change the result.</li></ul></div>
+   </div>
+  </section>
+  <section id="build" class="eng-block eng-pair">
+   <div><span class="eyebrow">Build it &nbsp; / &nbsp; Hands-on lesson</span><h2>Make your version.</h2>
+    <h3>What you need</h3><ul><li>A browser and a keyboard or touchscreen</li><li>A simulated drive, battery, four range sensors and a 12 × 8 grid</li><li>Optional Python 3 for replay outside the browser</li></ul>
+    <div class="eng-buttons"><a class="quiet" href="/moon-lab">Program a moon rover ↗</a></div></div>
+   <div><h3>Build and test</h3><ol class="steps"><li>Draw the grid on paper. The base is A6, tile 60. The beacon is L3, tile 35. Number tiles from zero in row order. Give each clear tile a cost of 1 and each sand tile a cost of 3.</li><li>Step once. Compare the sensor readings with the coral triangles. Only marked rocks appear in the planner’s map. A ray stops at its first obstacle or the edge.</li><li>Run the 54-unit mission with a three-tile range. Save the result. Choose “Take fewer steps” and repeat without changing the range or battery. Note where it stops.</li><li>Open the Python version and change SCAN or AVOID_DRAG. Predict the outcome, execute the code and compare both routes. Explain what the rover learned on the outward trip.</li></ol></div>
+  </section>
+  <section id="report" class="eng-block eng-pair">
+   <div><span class="eyebrow">Present it &nbsp; / &nbsp; Robotics engineer</span><h2>Prove what changed.</h2>
+    <p>Keep your two runs, your own decisions and any failures together. Credit the starter code and explain your contribution.</p>
+    <h3>Practice the interview</h3><ol><li>Why did the second route use more energy even though it took fewer steps before stopping?</li><li>What would you log to tell the difference between a bad map and a slipping wheel?</li></ol>
+    <a class="quiet" href="/pathway-nvidia">Try a related challenge →</a>
+   </div>
+   <div class="eng-notes">
+    <h3>My build report</h3><p class="fine">Include results, project code and a short explanation. Leave out names and contact details. Notes stay on this page until you download them.</p>
+    <label>What did you change?<textarea id="change" maxlength="1400" rows="2" placeholder="I changed … because I expected …"></textarea></label>
+    <label>What did you measure?<textarea id="evidence" maxlength="1400" rows="2" placeholder="My first run … On the next run …"></textarea></label>
+    <label>What would you try next?<textarea id="next" maxlength="1000" rows="2" placeholder="One limitation I still need to test …"></textarea></label>
+    <div class="eng-buttons"><button class="primary" id="download-report">Download report</button><button class="secondary" id="download-bundle">Project + report</button></div>
+    <p class="fine" id="report-status" role="status"></p>
+   </div>
+  </section>
+  <section class="eng-offer">
+    <div><span class="eyebrow">Aperture coaching</span><h2>Bring your test results.</h2>
+    <p>Use your report in a one-to-one session. Practice explaining a design choice, review the evidence and draft a portfolio entry. The report stays private until you choose to share it.</p></div>
+    <div class="eng-buttons"><a class="primary" href="/book?minutes=60">Book 60 min · $250 ↗</a><a class="secondary" href="/camps?project=robot">Robot delivery camp · $179 →</a></div>
+  </section>
+</main>
+<section class="path-directory" aria-label="Affiliations"><span class="eyebrow">Affiliations</span><div><h3>Companies</h3><div><a href="/pathway-google"><img src="/logos/google.ico" loading="lazy" alt="" width="24" height="24">Google</a><a href="/pathway-microsoft"><img src="/logos/microsoft.ico" loading="lazy" alt="" width="24" height="24">Microsoft</a><a href="/pathway-apple"><img src="/logos/apple.ico" loading="lazy" alt="" width="24" height="24">Apple</a><a href="/pathway-nvidia"><img src="/logos/nvidia.ico" loading="lazy" alt="" width="24" height="24">NVIDIA</a></div></div><div><h3>Universities</h3><div><a href="/pathway-stanford"><img src="/logos/stanford.jpg" loading="lazy" alt="" width="24" height="24">Stanford</a><a href="/pathway-mit"><img src="/logos/mit.png" loading="lazy" alt="" width="24" height="24">MIT</a><a href="/pathway-berkeley"><img src="/logos/berkeley.png" loading="lazy" alt="" width="24" height="24">Berkeley</a><a href="/pathway-harvard"><img src="/logos/harvard.png" loading="lazy" alt="" width="24" height="24">Harvard</a></div></div><p>Aperture creates the exercises. Each organization makes its own hiring or admission decisions.</p></section><footer class="eng-footer"><span>Aperture School of Technology</span><a href="/coaching">Internships</a><a href="/college-prep">College</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="engineering" data-label="Rover Rescue Mission"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>

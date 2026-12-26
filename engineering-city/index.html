@@ -1,0 +1,500 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart City Engineering · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/engineering-city">
+<meta name="description" content="Program a two-road intersection. Test whether reading the queues can cut waiting time without leaving the quieter street stranded.">
+<link rel="icon" href="/images/aperture.svg"><link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="runtime" content="e9630cde449b"><meta name="worker" content="/studio-worker.js?v=5dfa4e373731"><link rel="stylesheet" href="/engineering.css?v=22fb3a6103a8"><link rel="stylesheet" href="/eng-city.css?v=c621c027bac0"><script defer src="/engineering-files.js?v=6fa30eb8f387"></script><script defer src="/eng-city.js?v=d0d55665e3cc"></script><script defer src="/engineering.js?v=46e4cd591133"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head><body>
+<a href="#content" class="skip">Skip to the project</a>
+<header class="eng-head"><a class="wordmark" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+<nav aria-label="Main"><a href="/camps">Camps</a><a href="/studio">Code Studio</a><a href="/passport">Passport</a><a href="/book">Book a review ↗</a></nav></header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details><main id="content" data-lab="city" data-js="/eng-city.js?v=d0d55665e3cc" data-css="/eng-city.css?v=c621c027bac0" data-python="">
+  <nav class="lab-switch" aria-label="Engineering projects"><a href="/engineering">Rover</a><a href="/engineering-satellite">Satellite</a><a href="/engineering-vision">Vision</a><a href="/engineering-city" aria-current="page">Smart city</a></nav>
+  <header class="lab-intro">
+    <div><span class="eyebrow">Aperture / Engineering lab &nbsp; · &nbsp; Embedded control</span>
+     <h1>Smart City Engineering</h1><p>Program a two-road intersection. Test whether reading the queues can cut waiting time without leaving the quieter street stranded.</p></div>
+    <div class="lab-badge">Traffic simulation<br><strong>JavaScript + timing rules</strong></div>
+  </header>
+  <nav class="lab-actions" aria-label="Project tools">
+    <a href="#run">Run it</a><a href="#watch">Watch it</a><a href="#inspect">Inspect it</a>
+    <a href="#measure">Measure it</a><a href="#build">Build it</a><a href="#report">Present it</a>
+  </nav>
+  <section id="run" aria-label="Smart City Engineering interactive lab">
+   <div id="experiment" class="eng-city"><p class="eng-loading">Loading the experiment…</p></div>
+   <div class="lab-record">
+    <div><b id="run-message" role="status">Finish a run to save your first result.</b><small>Only saved results stay in this browser. No photos are saved.</small></div>
+    <div class="eng-buttons"><button id="save-trial" class="primary" disabled>Save run A</button><a href="#measure" class="quiet">Compare runs ↓</a></div>
+   </div>
+   <noscript>Turn on JavaScript to operate the lab. The recording, source and instructions below are available without it.</noscript>
+  </section>
+  <section id="watch" class="eng-block eng-pair">
+    <div><span class="eyebrow">Watch it &nbsp; / &nbsp; Screen recording</span><h2>Can your signal beat the timer?</h2>
+     <p>A sensor rule cleared 12 more cars than the fixed timer during the same two-minute simulation.</p><p class="fine">One uninterrupted browser run at actual speed. Silent, with optional captions. This is a software simulation.</p>
+     <a class="quiet" href="#run">Try it yourself ↑</a></div>
+    <div><video controls playsinline preload="none" width="1280" height="760" aria-label="Smart City Engineering continuous browser demonstration" poster="/eng-city.jpg?v=ecaf901a430c" src="/eng-city.mp4?v=4d73605c8ae7"><track default kind="captions" srclang="en" label="English" src="/eng-city.vtt?v=ed8a38c7dfed"></video>
+    <details><summary>Read the demonstration</summary><p>The controller compares waiting cars on two approaches. Lights change as the queues shift. A fixed timer runs on the same arrivals. Cars enter and leave. The counters show wait times and the number still queued. In 120 simulated seconds, 49 cars cross. The fixed timer clears 37.</p></details></div>
+  </section>
+  <section id="inspect" class="eng-block">
+   <span class="eyebrow">Inspect it &nbsp; / &nbsp; JavaScript + timing rules</span><h2>How the system works</h2>
+   <p>Feedback control adjusts a decision using a measurement. A fixed timer gives you a baseline for testing the value of that feedback.</p>
+   <ol class="eng-flow"><li>Replay the same 120 seconds of arrivals through two controllers.</li><li>Sensors A and B count waiting cars every two seconds.</li><li>After a minimum green, compare the waiting road with the open road. Switch for a large enough lead or an empty road if enabled. Always switch at the limit.</li><li>Hold both lights red for two seconds when changing direction. Each green interval can release one car.</li><li>Compare both queues, completed crossings and accumulated waiting time with a 12-second timer.</li></ol>
+   
+   <details class="eng-source" id="js-source"><summary>View the running JavaScript</summary>
+    <p>These are the instructions the browser uses to run the demonstration above.</p>
+    <a class="quiet" download="city.js" href="/eng-city.js?v=d0d55665e3cc">Download city.js ↓</a>
+    <pre tabindex="0"><code>function mountCity(host) {
+ &#x27;use strict&#x27;;
+ const count=60, tick=2, duration=8400;
+ const defaults={policy:&#x27;adaptive&#x27;, profile:&#x27;commute&#x27;,minimumGreenSeconds:6,maxGreenSeconds:26,threshold:3,emptySwitch:true,sensorB:true};
+ // A and B are one-way approaches. Each model step admits arrivals, reads the
+ // detectors, chooses one signal state, then lets at most one car cross.
+ function demand(name){
+  const buckets=[0,0],initial=name===&#x27;reverse&#x27;?[2,5]:name===&#x27;pulse&#x27;?[3,3]:[5,2];
+  let serial=0;
+  return Array.from({length:count},(_,i)=&gt;{
+   const rates=name===&#x27;commute&#x27;?[62,14]:name===&#x27;reverse&#x27;?[14,62]:
+     i&lt;20?[20,35]:i&lt;40?[36,112]:[68,4];
+   return rates.map((rate,lane)=&gt;{
+    buckets[lane]+=rate;
+    const arrivals=Math.floor(buckets[lane]/100)+(i===0?initial[lane]:0);
+    buckets[lane]%=100;
+    return Array.from({length:arrivals},()=&gt;({id:serial++,time:i*tick}));
+   })
+  });
+ }
+ function simulate(params,arrivals){
+  const queues=[[],[]],served=[0,0],delay=[0,0],peak=[0,0];
+  let lane=0,age=0,changes=0,arrived=0,clearances=0,oldest=0;
+  const frames=[];
+  for(let i=0;i&lt;count;i++){
+   for(let k=0;k&lt;2;k++){
+    queues[k].push(...arrivals[i][k]);arrived+=arrivals[i][k].length;
+    peak[k]=Math.max(peak[k],queues[k].length);
+   }
+   const actual=queues.map(a=&gt;a.length),sensed=[actual[0],params.sensorB?actual[1]:0];
+   const waiting=sensed[1-lane],open=sensed[lane],gap=waiting-open;
+   let reason=&#x27;keep&#x27;;
+   if(params.policy===&#x27;fixed&#x27;){
+    if(age&gt;=12)reason=&#x27;timer&#x27;;
+   }else if(age&gt;=params.maxGreenSeconds)reason=&#x27;cap&#x27;;
+   else if(age&gt;=params.minimumGreenSeconds){
+    if(gap&gt;=params.threshold)reason=&#x27;gap&#x27;;
+    else if(params.emptySwitch&amp;&amp;open===0&amp;&amp;waiting&gt;0)reason=&#x27;empty&#x27;;
+   }
+   const red=reason!==&#x27;keep&#x27;,green=red?-1:lane,approach=lane;
+   const start=queues.map(q=&gt;q.slice()),seconds=i*tick,priorAge=age;
+   let car=null;
+   if(red){
+    // One full step with both directions stopped before admitting the other lane.
+    changes++;clearances+=tick;age=0;lane=1-lane;
+   }else{
+    car=queues[lane].shift()||null;
+    if(car)served[lane]++;
+    age+=tick;
+   }
+   const left=queues.map(q=&gt;q.length);
+   for(let k=0;k&lt;2;k++){
+    delay[k]+=left[k]*tick;
+    if(left[k])oldest=Math.max(oldest,seconds+tick-queues[k][0].time);
+   }
+   const throughput=served[0]+served[1],waitingTotal=left[0]+left[1];
+   const output={elapsedSeconds:seconds+tick,arrivals:arrived,throughput,waiting:waitingTotal,
+    meanDelaySeconds:(delay[0]+delay[1])/arrived,queueSeconds:delay[0]+delay[1],
+    longestWaitSeconds:oldest,served:served.slice(),queues:left,peak:peak.slice(),phaseChanges:changes,clearanceSeconds:clearances};
+   frames.push({seconds,start,sensed,approach,reason,green,car,priorAge,gap,output});
+  }
+  return frames;
+ }
+ const names=[&#x27;East&#x27;,&#x27;South&#x27;],reasons={timer:&#x27;Fixed timer expired&#x27;,cap:&#x27;Green limit reached&#x27;,gap:&#x27;Queue gap reached&#x27;,empty:&#x27;Open road empty&#x27;,keep:&#x27;Keep green&#x27;};
+ const r1=v=&gt;Math.round(v*10)/10,amount=v=&gt;r1(v).toFixed(1),signed=v=&gt;(r1(v)&gt;0?&#x27;+&#x27;:&#x27;&#x27;)+r1(v);
+ host.innerHTML=&#x27;&lt;section class=&quot;ct-console&quot; aria-label=&quot;Smart city engineering experiment&quot;&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-head&quot;&gt;&lt;div&gt;&lt;p class=&quot;ct-kicker&quot;&gt;Traffic control lab&lt;/p&gt;&lt;h2&gt;Can the lights cut the wait?&lt;/h2&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-buttons&quot;&gt;&lt;button type=&quot;button&quot; data-city=&quot;reset&quot;&gt;Reset&lt;/button&gt;&lt;button class=&quot;ct-primary&quot; type=&quot;button&quot; data-city=&quot;run&quot;&gt;Run 120 s&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-desk&quot;&gt;&lt;div class=&quot;ct-visual&quot;&gt;&lt;canvas data-city=&quot;map&quot; width=&quot;1440&quot; height=&quot;810&quot; role=&quot;img&quot; aria-label=&quot;Model intersection. Eastbound traffic enters from the left. Southbound traffic enters from above.&quot;&gt;&lt;/canvas&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-seek&quot;&gt;&lt;label for=&quot;ct-replay&quot;&gt;Replay&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;ct-replay&quot; data-city=&quot;replay&quot; min=&quot;0&quot; max=&quot;60&quot; value=&quot;0&quot; step=&quot;1&quot;&gt;&lt;output data-city=&quot;time&quot; for=&quot;ct-replay&quot;&gt;0 / 120 s&lt;/output&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;section class=&quot;ct-settings&quot; aria-label=&quot;Controller settings&quot;&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-duo&quot;&gt;&lt;label&gt;Controller&lt;select data-city=&quot;policy&quot;&gt;&lt;option value=&quot;adaptive&quot;&gt;Queue rule&lt;/option&gt;&lt;option value=&quot;fixed&quot;&gt;12 s timer&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&#x27;+
+ &#x27;&lt;label&gt;Traffic&lt;select data-city=&quot;profile&quot;&gt;&lt;option value=&quot;commute&quot;&gt;East rush&lt;/option&gt;&lt;option value=&quot;reverse&quot;&gt;South rush&lt;/option&gt;&lt;option value=&quot;pulse&quot;&gt;Arena exit&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;fieldset data-city=&quot;parameters&quot;&gt;&lt;legend&gt;Green time&lt;/legend&gt;&#x27;+
+ &#x27;&lt;label for=&quot;ct-gap&quot;&gt;Queue lead &lt;output data-city=&quot;gapText&quot; for=&quot;ct-gap&quot;&gt;&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;ct-gap&quot; data-city=&quot;gap&quot; type=&quot;range&quot; min=&quot;1&quot; max=&quot;12&quot; step=&quot;1&quot;&gt;&#x27;+
+ &#x27;&lt;label for=&quot;ct-cap&quot;&gt;Green limit &lt;output data-city=&quot;capText&quot; for=&quot;ct-cap&quot;&gt;&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;ct-cap&quot; data-city=&quot;cap&quot; type=&quot;range&quot; min=&quot;12&quot; max=&quot;40&quot; step=&quot;2&quot;&gt;&#x27;+
+ &#x27;&lt;label class=&quot;ct-box&quot;&gt;&lt;input type=&quot;checkbox&quot; data-city=&quot;sensor&quot;&gt;Disconnect sensor B&lt;/label&gt;&lt;/fieldset&gt;&#x27;+
+ &#x27;&lt;p class=&quot;ct-note&quot; data-city=&quot;rule&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ct-signal&quot;&gt;&lt;span data-city=&quot;light&quot;&gt;&lt;/span&gt;&lt;b data-city=&quot;reason&quot;&gt;&lt;/b&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-metrics&quot; aria-label=&quot;Measured results&quot;&gt;&#x27;+
+ [[&#x27;served&#x27;,&#x27;Cars through&#x27;],[&#x27;wait&#x27;,&#x27;Mean wait&#x27;],[&#x27;left&#x27;,&#x27;Still queued&#x27;],[&#x27;worst&#x27;,&#x27;Longest wait&#x27;]].map(([key,label])=&gt;&#x27;&lt;div&gt;&lt;span&gt;&#x27;+label+&#x27;&lt;/span&gt;&lt;strong data-city=&quot;&#x27;+key+&#x27;&quot;&gt;&lt;/strong&gt;&lt;small data-city=&quot;&#x27;+key+&#x27;Diff&quot;&gt;&lt;/small&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+
+ &#x27;&lt;/div&gt;&lt;p data-city=&quot;summary&quot; class=&quot;ct-summary&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&#x27;+
+ &#x27;&lt;section class=&quot;ct-lower&quot;&gt;&lt;div class=&quot;ct-schematic&quot;&gt;&lt;p class=&quot;ct-kicker&quot;&gt;Logical circuit&lt;/p&gt;&lt;h3&gt;Read the queues and switch the lights&lt;/h3&gt;&#x27;+
+ &#x27;&lt;div data-city=&quot;circuit&quot;&gt;&lt;/div&gt;&lt;p data-city=&quot;readout&quot; class=&quot;ct-note&quot;&gt;&lt;/p&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-editor&quot;&gt;&lt;p class=&quot;ct-kicker&quot;&gt;Controller program&lt;/p&gt;&lt;h3&gt;Edit the timing rule&lt;/h3&gt;&#x27;+
+ &#x27;&lt;label for=&quot;ct-code&quot;&gt;Three commands for this simulator&lt;/label&gt;&#x27;+
+ &#x27;&lt;textarea id=&quot;ct-code&quot; data-city=&quot;code&quot; rows=&quot;3&quot; maxlength=&quot;80&quot; autocapitalize=&quot;characters&quot; spellcheck=&quot;false&quot; aria-describedby=&quot;ct-help&quot;&gt;&lt;/textarea&gt;&#x27;+
+ &#x27;&lt;p id=&quot;ct-help&quot; class=&quot;ct-note&quot;&gt;MIN 4–10 and MAX 12–40 use even seconds. GAP 1–12 counts cars. EMPTY SWITCH changes lanes when the green lane clears and the other has a queue. EMPTY WAIT keeps the gap rule.&lt;/p&gt;&#x27;+
+ &#x27;&lt;button type=&quot;button&quot; data-city=&quot;apply&quot;&gt;Apply and run&lt;/button&gt;&lt;p data-city=&quot;error&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&#x27;+
+ &#x27;&lt;section class=&quot;ct-history&quot;&gt;&lt;div class=&quot;ct-head&quot;&gt;&lt;div&gt;&lt;p class=&quot;ct-kicker&quot;&gt;Matched comparison&lt;/p&gt;&lt;h3&gt;How many cars are still waiting?&lt;/h3&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div class=&quot;ct-key&quot;&gt;&lt;span&gt;Selected rule&lt;/span&gt;&lt;span&gt;12 s timer&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&#x27;+
+ &#x27;&lt;div data-city=&quot;plot&quot;&gt;&lt;/div&gt;&lt;p class=&quot;ct-note&quot;&gt;Same synthetic arrivals in both runs. Each green movement serves one car per 2 seconds. Changing direction costs 2 seconds with both lights red. Mean wait is accumulated queue time divided by all arrivals, including cars still waiting. Crossing time is excluded.&lt;/p&gt;&#x27;+
+ &#x27;&lt;details&gt;&lt;summary&gt;Inspect the last six sensor readings&lt;/summary&gt;&lt;div class=&quot;ct-table&quot; data-city=&quot;rows&quot;&gt;&lt;/div&gt;&lt;/details&gt;&lt;/section&gt;&#x27;;
+ const ui=Object.fromEntries([...host.querySelectorAll(&#x27;[data-city]&#x27;)].map(el=&gt;[el.dataset.city,el]));
+ const say=(key,v)=&gt;{const node=ui[key];if(node.textContent!==String(v))node.textContent=String(v)};
+ let params,frames,baseline,level=0,status=&#x27;ready&#x27;,last=-1,handle=0,runStart=0,origin=0,lastPaint=0;
+ const canvas=ui.map,g=canvas.getContext(&#x27;2d&#x27;),back=document.createElement(&#x27;canvas&#x27;);
+ back.width=canvas.width;back.height=canvas.height;
+ const ctx=back.getContext(&#x27;2d&#x27;);
+ ctx.scale(1.5,1.5);g.scale(1.5,1.5);
+ const teal=&#x27;#65ead7&#x27;,gold=&#x27;#ffd391&#x27;,pink=&#x27;#ff938c&#x27;,paper=&#x27;#f3f9ff&#x27;,blue=&#x27;#8dcfff&#x27;,dark=&#x27;#08142a&#x27;,soft=&#x27;#b7cbe1&#x27;;
+ const rect=(c,x,y,w,h,color,r=0,border=null,stroke=1)=&gt;{
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill();
+  if(border){c.strokeStyle=border;c.lineWidth=stroke;c.stroke()}
+ };
+ const dot=(c,x,y,r,color)=&gt;{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+ const line=(c,xy,col,w=2,dash=[])=&gt;{
+  c.beginPath();c.setLineDash(dash);xy.forEach(([x,y],i)=&gt;i?c.lineTo(x,y):c.moveTo(x,y));
+  c.lineJoin=&#x27;round&#x27;;c.lineCap=&#x27;round&#x27;;c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])
+ };
+ const label=(c,x,y,s,size=28,color=paper,align=&#x27;center&#x27;,max=900)=&gt;{
+  c.fillStyle=color;c.font=&#x27;bold &#x27;+size+&#x27;px &quot;DM Sans&quot;,Arial,sans-serif&#x27;;c.textAlign=align;c.textBaseline=&#x27;middle&#x27;;c.fillText(s,x,y,max)
+ };
+ const glow=(c,x,y,r,color)=&gt;{
+  const f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,color);f.addColorStop(1,color.slice(0,7)+&#x27;00&#x27;);dot(c,x,y,r,f)
+ };
+ const slope=(c,x,y,w,h,colors)=&gt;{
+  const l=c.createLinearGradient(x,y,x+w,y+h);colors.forEach((k,i)=&gt;l.addColorStop(i/(colors.length-1),k));return l
+ };
+ const cx=532,cy=292,stopA=cx-83,stopB=cy-83;
+
+ function landscape(){
+  const c=ctx;
+  rect(c,0,0,960,540,slope(c,0,0,900,520,[&#x27;#183957&#x27;,&#x27;#0d233f&#x27;,&#x27;#102542&#x27;]));
+  // A plan view of two one-way approaches. Everything except the live queues,
+  // cars and output LEDs is painted once, including the street grid.
+  for(const x of [0,602])for(const y of [0,362]){
+   const w=x?387:494,h=y?213:259;
+   rect(c,x-30,y-36,w,h,&#x27;#374b61&#x27;,29,&#x27;#a3b1ba&#x27;,3);
+   rect(c,x-13,y-22,w-34,h-28,&#x27;#162e47&#x27;,24,&#x27;#657382&#x27;,2);
+  }
+  function tower(x,y,w,h,tint){
+   rect(c,x+9,y+13,w,h,&#x27;#030e20b8&#x27;,8);
+   rect(c,x+3,y+5,w,h,slope(c,0,y,0,h,[&#x27;#1d3e56&#x27;,&#x27;#132036&#x27;]),7);
+   rect(c,x,y,w,h,slope(c,x,y,w,h,[&#x27;#456786&#x27;,&#x27;#203b57&#x27;,&#x27;#1c2e49&#x27;]),7,&#x27;#6481a2&#x27;,2);
+   rect(c,x+8,y+8,w-16,h-16,&#x27;#152b46&#x27;,5,&#x27;#526e83&#x27;);
+   for(let i=0;i&lt;w-33;i+=15){
+    rect(c,x+15+i,y+1,8,3,tint,1);
+    rect(c,x+16+i,y+h-5,7,3,tint,1)
+   }
+   for(let i=0;i&lt;Math.floor((w-16)/34);i++){
+    const xx=x+16+i*34;
+    rect(c,xx,y+14,25,h-32,&#x27;#273955&#x27;,4,&#x27;#3b5570&#x27;);
+    for(let yy=y+23;yy&lt;y+h-20;yy+=7)line(c,[[xx+4,yy],[xx+21,yy]],&#x27;#152a43&#x27;,2)
+   }
+   for(const xx of [x+5,x+w-5])for(const yy of [y+5,y+h-5])dot(c,xx,yy,2,tint);
+  }
+  function tree(x,y,r=10){
+   dot(c,x+5,y+5,r,&#x27;#03182d&#x27;);dot(c,x,y,r,&#x27;#1b645d&#x27;);dot(c,x-2,y-3,r*.78,&#x27;#287e70&#x27;);dot(c,x-5,y-5,r*.36,&#x27;#4aa981&#x27;)
+  }
+  tower(-20,84,164,97,blue);tower(159,87,101,96,gold);tower(350,-20,85,128,teal);
+  tower(678,-34,130,128,gold);tower(815,2,158,95,blue);
+  tower(96,393,152,154,gold);tower(-27,397,94,155,blue);
+  tower(627,404,115,132,teal);tower(755,382,222,95,gold);
+  for(let i=0;i&lt;9;i++){tree(11+31*i,200,9+i%3);tree(682+31*i,198,9+i%2)}
+  for(let i=0;i&lt;6;i++){tree(16+45*i,372,11);tree(683+28*i,118,10)}
+  for(let i=0;i&lt;4;i++){tree(305+i*37,450,11);tree(303+i*37,491,9)}
+  for(const [x,y] of [[303,112],[355,179],[894,144]]){
+   dot(c,x,y,27,&#x27;#637994&#x27;);dot(c,x,y,23,&#x27;#0b4e6a&#x27;);dot(c,x,y,18,&#x27;#15688b&#x27;);
+   dot(c,x,y,7,&#x27;#90e2ee&#x27;);glow(c,x,y,27,&#x27;#77dfff88&#x27;)
+  }
+  for(let i=0;i&lt;4;i++)line(c,[[827+i*36,397],[827+i*36,462]],&#x27;#977b55&#x27;,3);
+  rect(c,0,cy-60,960,120,&#x27;#121e31&#x27;);rect(c,cx-60,0,120,540,&#x27;#121e31&#x27;);
+  for(const d of [-1,1]){
+   line(c,[[0,cy+50*d],[cx-88,cy+50*d],[cx-50,cy+88*d]],&#x27;#4b657f&#x27;,2);
+   line(c,[[960,cy+50*d],[cx+88,cy+50*d],[cx+50,cy+88*d]],&#x27;#4b657f&#x27;,2);
+   for(const y of [0,540])line(c,[[cx+50*d,y],[cx+50*d,cy+(y?88:-88)]],&#x27;#4b657f&#x27;,2);
+  }
+  for(let y of [-30,30]){
+   line(c,[[0,cy+y],[cx-106,cy+y]],&#x27;#446078&#x27;,2,[19,15]);
+   line(c,[[cx+106,cy+y],[960,cy+y]],&#x27;#446078&#x27;,2,[19,15]);
+   line(c,[[cx+y,0],[cx+y,cy-106]],&#x27;#446078&#x27;,2,[19,15]);
+   line(c,[[cx+y,cy+106],[cx+y,540]],&#x27;#446078&#x27;,2,[19,15]);
+  }
+  for(let x=0;x&lt;8;x++){
+   const off=-42+x*12;
+   for(const sign of [-1,1]){
+    rect(c,cx+56*sign-9,cy+off,18,6,&#x27;#768da1&#x27;,1);
+    rect(c,cx+off,cy+56*sign-9,6,18,&#x27;#768da1&#x27;,1);
+   }
+  }
+  line(c,[[stopA,cy-42],[stopA,cy+42]],paper,5);line(c,[[cx-42,stopB],[cx+42,stopB]],paper,5);
+  for(const x of [699,821,921])line(c,[[x-10,cy-13],[x+2,cy],[x-10,cy+13]],&#x27;#536b83&#x27;,5);
+  for(const y of [436,514])line(c,[[cx-13,y-11],[cx,y+1],[cx+13,y-11]],&#x27;#536b83&#x27;,5);
+  for(const x of [32,131,229,697,802,916])for(const y of [226,359]){
+   glow(c,x,y,28,&#x27;#ffbd5877&#x27;);dot(c,x,y,3.5,gold)
+  }
+  for(const x of [465,599])for(const y of [31,112,412,513]){glow(c,x,y,24,&#x27;#81dbff77&#x27;);dot(c,x,y,3,blue)}
+  // Pavement sensor strips delineate the virtual detector zones.
+  for(let j=0;j&lt;3;j++){
+   rect(c,stopA-63-55*j,cy-21,49,42,&#x27;#1d3845&#x27;,5,&#x27;#236a71&#x27;);
+   rect(c,cx-21,stopB-63-55*j,42,49,&#x27;#1d3845&#x27;,5,&#x27;#236a71&#x27;);
+  }
+ }
+ function vehicle(lane,id,x,active){
+  const y=lane?cx:cy,color=[gold,teal,&#x27;#a5b8ff&#x27;,&#x27;#f2f2e7&#x27;,&#x27;#ff8f79&#x27;,&#x27;#62baf4&#x27;][id%6];
+  g.save();g.translate(lane?y:x,lane?x:y);if(lane)g.rotate(Math.PI/2);
+  if(active){g.fillStyle=&#x27;#ffeeaf1a&#x27;;g.beginPath();g.moveTo(16,-8);g.lineTo(67,-20);g.lineTo(67,20);g.lineTo(16,8);g.fill()}
+  rect(g,-22,-12,47,28,&#x27;#030a18b8&#x27;,6);
+  for(const dx of [-15,12])for(const dy of [-14,10])rect(g,dx,dy,8,5,&#x27;#020c18&#x27;,1);
+  rect(g,-22,-12,45,24,color,7);
+  rect(g,-14,-10,27,20,&#x27;#112a42&#x27;,4);
+  rect(g,-9,-9,15,18,color,3);
+  line(g,[[9,-7],[11,0],[9,7]],&#x27;#507392&#x27;,2);line(g,[[-15,-9],[-11,-9]],&#x27;#7999ad&#x27;);
+  for(const dr of [-8,8]){
+   rect(g,19,dr-2,4,5,&#x27;#fffbc7&#x27;,1);rect(g,-22,dr-2,3,5,&#x27;#e34f5d&#x27;,1)
+  }
+  g.restore()
+ }
+ function led(x,y,lane,lit){
+  const color=lit?teal:pink;
+  glow(g,x,y,65,lit?&#x27;#4dffca44&#x27;:&#x27;#ff84713d&#x27;);
+  rect(g,x-58,y-29,116,58,&#x27;#050e19&#x27;,13,&#x27;#557792&#x27;,2);
+  label(g,x-38,y+1,lane?&#x27;B&#x27;:&#x27;A&#x27;,25,paper);
+  for(const [dx,on,c] of [[-3,!lit,pink],[34,lit,teal]]){
+   if(on)glow(g,x+dx,y,27,c+&#x27;9f&#x27;);
+   dot(g,x+dx,y,14,on?c:&#x27;#293852&#x27;);
+  }
+  line(g,[[x-45,y+29],[x+40,y+29]],color,3)
+ }
+ function draw(){
+  // A frozen frame shows the end of the last completed interval, before the next arrivals.
+  const complete=level===count||(level&gt;0&amp;&amp;status===&#x27;paused&#x27;);
+  const pos=Math.floor(level)-(complete?1:0),t=frames[pos],u=level-pos;
+  g.drawImage(back,0,0,960,540);
+  for(const k of [0,1]){
+   const stop=k?stopB:stopA,departing=!!t.car&amp;&amp;t.green===k,left=t.start[k];
+   for(let i=left.length-1;i&gt;=0;i--){
+    if(departing&amp;&amp;i===0)continue;
+    const x=stop-32-i*55+(departing?55*u:0);
+    if(x&gt;-33)vehicle(k,left[i].id,x,false)
+   }
+   for(let i=Math.max(0,pos-3);i&lt;=pos;i++){
+    if(frames[i].green!==k||!frames[i].car)continue;
+    const x=stop-32+199*(level-i);
+    if(x&lt;(k?585:1000))vehicle(k,frames[i].car.id,x,true)
+   }
+  }
+  led(397,172,0,t.green===0);led(671,169,1,t.green===1);
+  const A=complete?t.output.queues[0]:t.start[0].length,B=complete?t.output.queues[1]:t.start[1].length;
+  for(const [x,name,number,col] of [[17,&#x27;A   EAST&#x27;,A,teal],[617,&#x27;B   SOUTH&#x27;,B,gold]]){
+   rect(g,x,17,326,74,&#x27;#07142af5&#x27;,16,&#x27;#44607d&#x27;,2);
+   label(g,x+20,54,name,32,col,&#x27;left&#x27;);
+   label(g,x+301,54,number+(number===1?&#x27; car&#x27;:&#x27; cars&#x27;),31,paper,&#x27;right&#x27;,121)
+  }
+  if(!params.sensorB){
+   rect(g,615,97,318,42,&#x27;#532738&#x27;,9);
+   label(g,774,118,&#x27;B sensor offline&#x27;,26,&#x27;#ffc9be&#x27;)
+  }
+  const statusLabel=t.green===-1?&#x27;Both stop&#x27;:t.green===0?&#x27;A flows east&#x27;:&#x27;B flows south&#x27;,color=t.green===-1?pink:teal;
+  rect(g,18,444,407,76,&#x27;#07142af5&#x27;,14,&#x27;#3c5979&#x27;,2);dot(g,48,482,8,color);
+  label(g,70,482,statusLabel,30,color,&#x27;left&#x27;);label(g,397,482,Math.round(level*2)+&#x27; s&#x27;,29,paper,&#x27;right&#x27;);
+  const off=Math.max(0,A-8)+Math.max(0,B-4);
+  rect(g,625,456,308,55,&#x27;#07142af5&#x27;,11,&#x27;#405a79&#x27;);
+  label(g,779,484,off?&#x27;+&#x27;+off+&#x27; upstream&#x27;:&#x27;Two one-way roads&#x27;,26,soft);
+  return t
+ }
+
+ function zero(){
+  const f=frames[0];
+  return {elapsedSeconds:0,arrivals:f.start[0].length+f.start[1].length,throughput:0,waiting:f.start[0].length+f.start[1].length,meanDelaySeconds:0,queueSeconds:0,longestWaitSeconds:0,served:[0,0],queues:f.start.map(q=&gt;q.length),peak:f.start.map(q=&gt;q.length),phaseChanges:0,clearanceSeconds:0}
+ }
+ function measured(source=frames){return Math.floor(level)?source[Math.floor(level)-1].output:zero()}
+ function circuit(f){
+  const red= f.green===-1;
+  const lines=(d,color,w=3)=&gt;&#x27;&lt;path d=&quot;&#x27;+d+&#x27;&quot; stroke=&quot;&#x27;+color+&#x27;&quot; stroke-width=&quot;&#x27;+w+&#x27;&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot;/&gt;&#x27;;
+  const text=(x,y,str,c=paper,size=22)=&gt;&#x27;&lt;text x=&quot;&#x27;+x+&#x27;&quot; y=&quot;&#x27;+y+&#x27;&quot; fill=&quot;&#x27;+c+&#x27;&quot; font-size=&quot;&#x27;+size+&#x27;&quot; text-anchor=&quot;middle&quot; font-weight=&quot;680&quot;&gt;&#x27;+str+&#x27;&lt;/text&gt;&#x27;;
+  const chip=(x,y,w,h,c)=&gt;&#x27;&lt;rect x=&quot;&#x27;+x+&#x27;&quot; y=&quot;&#x27;+y+&#x27;&quot; width=&quot;&#x27;+w+&#x27;&quot; height=&quot;&#x27;+h+&#x27;&quot; rx=&quot;10&quot; fill=&quot;#102644&quot; stroke=&quot;&#x27;+c+&#x27;&quot; stroke-width=&quot;2&quot;/&gt;&#x27;;
+  let svg=&#x27;&lt;svg viewBox=&quot;0 0 654 260&quot; role=&quot;img&quot; aria-label=&quot;Detectors feed the timing rule. The rule drives a signal interlock, then two separate outputs.&quot;&gt;&#x27;+
+   lines(&#x27;M128 57H158V94H192M128 199H158V162H192&#x27;,&#x27;#88b7de&#x27;)+
+   lines(&#x27;M332 128H364M488 128H510V57H544M510 128V199H544&#x27;,&#x27;#88b7de&#x27;)+
+   lines(&#x27;M263 42V72&#x27;,gold)+text(263,30,&#x27;2 s clock&#x27;,gold)+chip(192,73,140,111,teal)+
+   text(262,104,params.policy===&#x27;fixed&#x27;?&#x27;Timer&#x27;:&#x27;Gap&#x27;)+
+   text(262,144,params.policy===&#x27;fixed&#x27;?&#x27;12 s&#x27;:signed(f.gap),teal,31)+
+   chip(364,73,124,111,gold)+text(426,110,&#x27;Interlock&#x27;,gold,21)+text(426,148,red?&#x27;STOP&#x27;:f.green?&#x27;B only&#x27;:&#x27;A only&#x27;,red?pink:paper);
+  for(let i=0;i&lt;2;i++){
+   const y=i?199:57,offline=i&amp;&amp;!params.sensorB,col=offline?pink:blue,enabled=f.green===i;
+   svg+=chip(4,y-44,124,88,col)+text(66,y-10,i?&#x27;Sensor B&#x27;:&#x27;Sensor A&#x27;,col,21)+text(66,y+23,offline?&#x27;Off → 0&#x27;:String(f.sensed[i]),paper,25);
+   svg+=chip(544,y-44,106,88,enabled?teal:pink)+text(597,y-10,i?&#x27;B&#x27;:&#x27;A&#x27;)+text(597,y+22,enabled?&#x27;GO&#x27;:&#x27;STOP&#x27;,enabled?teal:pink,22);
+  }
+  ui.circuit.innerHTML=svg+&#x27;&lt;/svg&gt;&#x27;;
+  const note=f.green&lt;0?&#x27;All-red interval. The next lane opens after 2 seconds.&#x27;:params.policy===&#x27;fixed&#x27;?&#x27;The timer ignores both sensors.&#x27;:&#x27;Queue lead = waiting lane minus green lane. The controller reads &#x27;+f.sensed[0]+&#x27; on A and &#x27;+f.sensed[1]+&#x27; on B.&#x27;;
+  say(&#x27;readout&#x27;,&#x27;At &#x27;+f.seconds+&#x27; s, before service. &#x27;+note+&#x27; The counters include upstream cars.&#x27;);
+ }
+ function chart(){
+  const k=Math.floor(level),a=[zero().waiting,...frames.slice(0,k).map(f=&gt;f.output.waiting)],b=[zero().waiting,...baseline.slice(0,k).map(f=&gt;f.output.waiting)];
+  const upper=Math.ceil(Math.max(10,...a,...b)/10)*10;
+  const small=host.clientWidth&lt;560;
+  const x=i=&gt;44+732*i/count,y=v=&gt;167-146*v/upper;
+  let out=&#x27;&lt;svg viewBox=&quot;0 0 804 207&quot; role=&quot;img&quot; aria-label=&quot;Queue comparison after &#x27;+(k*tick)+&#x27; seconds. Selected &#x27;+a[k]+&#x27;, fixed timer &#x27;+b[k]+&#x27;.&quot;&gt;&#x27;;
+  for(let j=0;j&lt;3;j++){
+   const v=j*upper/2;
+   out+=&#x27;&lt;path d=&quot;M44 &#x27;+y(v)+&#x27;H776&quot; stroke=&quot;#344966&quot; stroke-width=&quot;1&quot;/&gt;&lt;text x=&quot;32&quot; y=&quot;&#x27;+(y(v)+6)+&#x27;&quot; fill=&quot;&#x27;+soft+&#x27;&quot; text-anchor=&quot;end&quot; font-size=&quot;&#x27;+(small?25:16)+&#x27;&quot;&gt;&#x27;+v+&#x27;&lt;/text&gt;&#x27;
+  }
+  for(let i=0;i&lt;=4;i+=(small?2:1))out+=&#x27;&lt;text x=&quot;&#x27;+x(15*i)+&#x27;&quot; y=&quot;196&quot; text-anchor=&quot;&#x27;+(i===4?&#x27;end&#x27;:i===0?&#x27;start&#x27;:&#x27;middle&#x27;)+&#x27;&quot; font-size=&quot;&#x27;+(small?25:17)+&#x27;&quot; fill=&quot;&#x27;+soft+&#x27;&quot;&gt;&#x27;+i*30+&#x27; s&lt;/text&gt;&#x27;;
+  for(const [values,color,dash] of [[b,gold,&#x27;8 6&#x27;],[a,teal,&#x27;none&#x27;]]){
+   const pts=values.map((v,i)=&gt;x(i).toFixed(1)+&#x27; &#x27;+y(v).toFixed(1));
+   out+=&#x27;&lt;path d=&quot;M&#x27;+pts.join(&#x27;L&#x27;)+&#x27;&quot; stroke=&quot;&#x27;+color+&#x27;&quot; stroke-dasharray=&quot;&#x27;+dash+&#x27;&quot; stroke-width=&quot;3.5&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;&#x27;;
+   out+=&#x27;&lt;circle cx=&quot;&#x27;+x(k)+&#x27;&quot; cy=&quot;&#x27;+y(values[k])+&#x27;&quot; r=&quot;5&quot; fill=&quot;&#x27;+color+&#x27;&quot;/&gt;&#x27;;
+  }
+  ui.plot.innerHTML=out+&#x27;&lt;/svg&gt;&#x27;;
+  ui.rows.innerHTML=&#x27;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Start&lt;/th&gt;&lt;th&gt;A&lt;/th&gt;&lt;th&gt;B&lt;/th&gt;&lt;th&gt;Light&lt;/th&gt;&lt;th&gt;Cars out&lt;/th&gt;&lt;th&gt;Queue left&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&#x27;+
+    frames.slice(Math.max(0,k-6),k).map(f=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+f.seconds+&#x27; s&lt;/td&gt;&lt;td&gt;&#x27;+f.sensed[0]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+f.sensed[1]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(f.green&lt;0?&#x27;Stop&#x27;:f.green?&#x27;B&#x27;:&#x27;A&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+(f.car?1:0)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+f.output.waiting+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;)+
+    &#x27;&lt;/tbody&gt;&lt;/table&gt;&#x27;;
+ }
+ function render(force=false){
+  const f=draw(),k=Math.floor(level);
+  if(!force&amp;&amp;k===last)return;
+  last=k;ui.replay.value=k;say(&#x27;time&#x27;,k*2+&#x27; / 120 s&#x27;);
+  const obs=measured(),ref=measured(baseline);
+  const cells=[[&#x27;served&#x27;,&#x27;throughput&#x27;,&#x27;&#x27;],[&#x27;wait&#x27;,&#x27;meanDelaySeconds&#x27;,&#x27; s&#x27;],[&#x27;left&#x27;,&#x27;waiting&#x27;,&#x27;&#x27;],[&#x27;worst&#x27;,&#x27;longestWaitSeconds&#x27;,&#x27; s&#x27;]];
+  for(const [key,field,unit] of cells){
+   const v=obs[field],delta=r1(v-ref[field]),good=key===&#x27;served&#x27;?delta&gt;0:delta&lt;0;
+   say(key,(field===&#x27;meanDelaySeconds&#x27;?amount(v):v)+unit);
+   say(key+&#x27;Diff&#x27;,delta===0?&#x27;Same as timer&#x27;:signed(delta)+unit+&#x27; vs timer&#x27;);
+   ui[key+&#x27;Diff&#x27;].className=delta===0?&#x27;&#x27;:good?&#x27;ct-good&#x27;:&#x27;ct-bad&#x27;
+  }
+  ui.map.setAttribute(&#x27;aria-label&#x27;,&#x27;At &#x27;+obs.elapsedSeconds+&#x27; seconds, &#x27;+obs.throughput+&#x27; cars through and &#x27;+obs.waiting+&#x27; waiting. &#x27;+(f.green===-1?&#x27;Both stopped&#x27;:names[f.green]+&#x27; green&#x27;)+&#x27;.&#x27;);
+  say(&#x27;light&#x27;,f.green&lt;0?&#x27;Both red&#x27;:f.green?&#x27;B green&#x27;:&#x27;A green&#x27;);
+  say(&#x27;reason&#x27;,f.green&lt;0?reasons[f.reason]:(f.priorAge+&#x27; s on green&#x27;));
+  ui.light.className=f.green&lt;0?&#x27;ct-bad&#x27;:&#x27;ct-good&#x27;;
+  circuit(f);chart();
+ }
+ function formatRule(){
+  return &#x27;MIN &#x27;+params.minimumGreenSeconds+&#x27; MAX &#x27;+params.maxGreenSeconds+&#x27;\nGAP &#x27;+params.threshold+&#x27;\nEMPTY &#x27;+(params.emptySwitch?&#x27;SWITCH&#x27;:&#x27;WAIT&#x27;)
+ }
+ function controls(){
+  ui.policy.value=params.policy;ui.profile.value=params.profile;
+  ui.gap.value=params.threshold;ui.cap.value=params.maxGreenSeconds;ui.sensor.checked=!params.sensorB;
+  say(&#x27;gapText&#x27;,params.threshold+&#x27; car&#x27;+(params.threshold===1?&#x27;&#x27;:&#x27;s&#x27;));say(&#x27;capText&#x27;,params.maxGreenSeconds+&#x27; s&#x27;);
+  ui.parameters.disabled=params.policy===&#x27;fixed&#x27;;
+  const line=params.policy===&#x27;fixed&#x27;?&#x27;Fixed program. Alternate every 12 green seconds, with 2 seconds of all red.&#x27;:
+   &#x27;After &#x27;+params.minimumGreenSeconds+&#x27; s, switch at a lead of &#x27;+params.threshold+(params.emptySwitch?&#x27; or when the open lane empties and another car waits.&#x27;:&#x27;.&#x27;)+&#x27; Switch by &#x27;+params.maxGreenSeconds+&#x27; s.&#x27;;
+  say(&#x27;rule&#x27;,line);if(ui.code.value!==formatRule())ui.code.value=formatRule();
+  say(&#x27;error&#x27;,&#x27;&#x27;);ui.code.removeAttribute(&#x27;aria-invalid&#x27;)
+ }
+ function stop(){cancelAnimationFrame(handle);handle=0}
+ function state(next){
+  status=next;say(&#x27;run&#x27;,next===&#x27;running&#x27;?&#x27;Pause&#x27;:next===&#x27;paused&#x27;?&#x27;Resume&#x27;:next===&#x27;complete&#x27;?&#x27;Run again&#x27;:&#x27;Run 120 s&#x27;);
+  if(next===&#x27;ready&#x27;)say(&#x27;summary&#x27;,&#x27;Run the same traffic through your controller and a 12 s timer. The replay takes about 8 seconds.&#x27;);
+  if(next===&#x27;running&#x27;)say(&#x27;summary&#x27;,&#x27;Running the same arrivals through both controllers. Pause to inspect any signal change.&#x27;);
+  if(next===&#x27;paused&#x27;)say(&#x27;summary&#x27;,&#x27;Replay paused. Move the slider to inspect a 2 s interval or resume the run.&#x27;);
+  if(next===&#x27;complete&#x27;){
+   const m=measured(),base=measured(baseline);
+   say(&#x27;summary&#x27;,m.arrivals+&#x27; arrivals in 120 s. Your run cleared &#x27;+m.throughput+&#x27; cars with &#x27;+amount(m.meanDelaySeconds)+&#x27; s mean wait. The fixed timer cleared &#x27;+base.throughput+&#x27; with &#x27;+amount(base.meanDelaySeconds)+&#x27; s mean wait. Compare both queues below.&#x27;)
+  }
+ }
+ function load(){
+  stop();level=0;last=-1;
+  const arrivals=demand(params.profile);
+  frames=simulate(params,arrivals);baseline=simulate({...params,policy:&#x27;fixed&#x27;,sensorB:true},arrivals);
+  controls();state(&#x27;ready&#x27;);render(true)
+ }
+ function animate(now){
+  if(status!==&#x27;running&#x27;||!host.isConnected){stop();return}
+  level=Math.min(count,origin+Math.max(0,now-runStart)*count/duration);
+  if(level&gt;=count){
+   stop();level=count;state(&#x27;complete&#x27;);render(true);return
+  }
+  if(now-lastPaint&gt;=32||Math.floor(level)!==last){lastPaint=now;render()}
+  handle=requestAnimationFrame(animate)
+ }
+ function play(from){
+  stop();level=origin=from;lastPaint=runStart=performance.now();
+  state(&#x27;running&#x27;);render(true);handle=requestAnimationFrame(animate)
+ }
+ function run(){play(0)}
+ function reset(){params={...defaults};load()}
+ function result(){
+  const current=measured(),base=measured(baseline);
+  const row=m=&gt;({...m,meanDelaySeconds:r1(m.meanDelaySeconds)});
+  const output={...row(current),baseline:row(base),difference:{throughput:current.throughput-base.throughput,meanDelaySeconds:r1(current.meanDelaySeconds-base.meanDelaySeconds),waiting:current.waiting-base.waiting}};
+  const telemetry={columns:[&#x27;startSeconds&#x27;,&#x27;sensorA&#x27;,&#x27;sensorB&#x27;,&#x27;green&#x27;,&#x27;carsThrough&#x27;,&#x27;queueA&#x27;,&#x27;queueB&#x27;,&#x27;reason&#x27;],
+   rows:frames.slice(0,Math.floor(level)).map(f=&gt;[f.seconds,...f.sensed,f.green&lt;0?&#x27;none&#x27;:f.green?&#x27;B&#x27;:&#x27;A&#x27;,f.car?1:0,...f.output.queues,f.reason])};
+  return JSON.parse(JSON.stringify({status,inputs:{...params,program:params.policy===&#x27;fixed&#x27;?&#x27;FIXED 12&#x27;:formatRule(),intervalSeconds:tick,windowSeconds:120},output,telemetry}))
+ }
+ ui.run.addEventListener(&#x27;click&#x27;,()=&gt;{
+  if(status===&#x27;running&#x27;){stop();level=Math.floor(level);state(&#x27;paused&#x27;);render(true)}
+  else if(status===&#x27;paused&#x27;)play(level);else run()
+ });
+ ui.reset.addEventListener(&#x27;click&#x27;,reset);
+ ui.replay.addEventListener(&#x27;input&#x27;,()=&gt;{stop();level=ui.replay.valueAsNumber;state(level===count?&#x27;complete&#x27;:&#x27;paused&#x27;);render(true)});
+ for(const item of [&#x27;policy&#x27;,&#x27;profile&#x27;,&#x27;gap&#x27;,&#x27;cap&#x27;,&#x27;sensor&#x27;])ui[item].addEventListener(&#x27;input&#x27;,()=&gt;{
+  params={...params,policy:ui.policy.value,profile:ui.profile.value,threshold:ui.gap.valueAsNumber,maxGreenSeconds:ui.cap.valueAsNumber,sensorB:!ui.sensor.checked};
+  if(params.policy===&#x27;fixed&#x27;)params.sensorB=true;
+  load()
+ });
+ ui.apply.addEventListener(&#x27;click&#x27;,()=&gt;{
+  const cmd=ui.code.value.trim().toUpperCase().match(/^MIN[ \t]+(4|6|8|10)[ \t]+MAX[ \t]+(1[2468]|[23][02468]|40)\s+GAP[ \t]+([1-9]|1[012])\s+EMPTY[ \t]+(SWITCH|WAIT)$/);
+  if(!cmd){ui.code.setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);say(&#x27;error&#x27;,&#x27;Rule unchanged. Use MIN 6 MAX 26, GAP 3 and EMPTY SWITCH on separate lines.&#x27;);ui.code.focus();return}
+  params={...params,policy:&#x27;adaptive&#x27;,minimumGreenSeconds:+cmd[1],maxGreenSeconds:+cmd[2],threshold:+cmd[3],emptySwitch:cmd[4]===&#x27;SWITCH&#x27;};
+  load();say(&#x27;error&#x27;,&#x27;Program applied. Testing the same arrival sequence.&#x27;);run();
+  ui.run.scrollIntoView({block:&#x27;nearest&#x27;})
+ });
+ landscape();reset();
+ return {run,reset,result}
+}
+
+</code></pre>
+   </details>
+   <div class="eng-buttons"><button class="secondary" id="download-source">Download project files</button><a class="quiet" href="/studio">Open Code Studio ↗</a></div>
+   <p class="fine" id="file-status" role="status">Includes a runnable web project and README for your own GitHub repository. You decide what to publish.</p>
+  </section>
+  <section id="measure" class="eng-block">
+   <div class="heading-pair"><div><span class="eyebrow">Measure it &nbsp; / &nbsp; Run A and run B</span>
+   <h2>Change one thing.</h2><p>Keep the eastbound rush. Edit the signal rule to clear at least 49 cars while keeping the longest wait below 28 seconds.</p></div><a href="#run" class="secondary">Back to controls ↑</a></div>
+   <div class="result-pair" id="results"></div>
+   <div id="comparison" aria-live="polite"></div>
+   <div class="eng-buttons"><button id="clear-runs" class="text-link" hidden>Clear saved runs</button></div>
+   <div class="eng-pair eng-lists">
+    <div><h3>Tests to reproduce</h3><ol><li>Reset and run East rush. The queue rule clears 49 of 52 cars with 6.0 seconds of mean wait. The timer clears 37 with 21.7 seconds.</li><li>With East rush and both sensors connected, use MIN 4 MAX 16, GAP 1 and EMPTY SWITCH. Expect 49 crossings, 7.9 seconds of mean wait and 10 changes.</li><li>Reset and select South rush. Disconnecting B reduces crossings from 50 to 19 and raises mean wait from 8.8 to 45.1 seconds. The southbound queue ends at 33.</li></ol></div>
+    <div><h3>Where the model falls short</h3><ul><li>This is a browser model with synthetic arrivals and virtual sensors. No hardware is connected.</li><li>Cars travel straight. The model omits turns, pedestrians, yellow lights, lane changes and downstream congestion. It cannot set real traffic signals.</li><li>Mean wait divides queued car-seconds by all arrivals. It includes unfinished waits through the 120-second cutoff and excludes crossing time.</li></ul></div>
+   </div>
+  </section>
+  <section id="build" class="eng-block eng-pair">
+   <div><span class="eyebrow">Build it &nbsp; / &nbsp; Hands-on lesson</span><h2>Make your version.</h2>
+    <h3>What you need</h3><ul><li>Two virtual queue sensors for one-way roads</li><li>Editable timing controller and two interlocked signals</li><li>Three repeatable traffic patterns</li><li>Replay, queue chart and two-second telemetry</li></ul>
+    <div class="eng-buttons"><a class="quiet" href="/build?world=city">Design an accessible street ↗</a></div></div>
+   <div><h3>Build and test</h3><ol class="steps"><li>Run East rush. Pause at a light change and follow the sensor readings through the circuit to the two lamps.</li><li>Move Queue lead by one car. Replay the same traffic and compare the mean and longest waits. Who gained time?</li><li>Edit the three lines to MIN 4 MAX 16, GAP 1 and EMPTY SWITCH. Apply and run. Count how many times both lights go red.</li><li>Reset and choose South rush. Run once, disconnect B and run again. Explain why an empty sensor reading can hide a growing queue.</li></ol></div>
+  </section>
+  <section id="report" class="eng-block eng-pair">
+   <div><span class="eyebrow">Present it &nbsp; / &nbsp; Embedded systems developer</span><h2>Prove what changed.</h2>
+    <p>Keep your two runs, your own decisions and any failures together. Credit the starter code and explain your contribution.</p>
+    <h3>Practice the interview</h3><ol><li>Two rules clear the same number of cars. Which wait measurements would you compare before choosing one?</li><li>If sensor B reports zero while the queue grows, how could a controller detect the fault and respond?</li></ol>
+    <a class="quiet" href="/pathway-berkeley">Try a related challenge →</a>
+   </div>
+   <div class="eng-notes">
+    <h3>My build report</h3><p class="fine">Include results, project code and a short explanation. Leave out names and contact details. Notes stay on this page until you download them.</p>
+    <label>What did you change?<textarea id="change" maxlength="1400" rows="2" placeholder="I changed … because I expected …"></textarea></label>
+    <label>What did you measure?<textarea id="evidence" maxlength="1400" rows="2" placeholder="My first run … On the next run …"></textarea></label>
+    <label>What would you try next?<textarea id="next" maxlength="1000" rows="2" placeholder="One limitation I still need to test …"></textarea></label>
+    <div class="eng-buttons"><button class="primary" id="download-report">Download report</button><button class="secondary" id="download-bundle">Project + report</button></div>
+    <p class="fine" id="report-status" role="status"></p>
+   </div>
+  </section>
+  <section class="eng-offer">
+    <div><span class="eyebrow">Aperture coaching</span><h2>Bring your test results.</h2>
+    <p>Use your report in a one-to-one session. Practice explaining a design choice, review the evidence and draft a portfolio entry. The report stays private until you choose to share it.</p></div>
+    <div class="eng-buttons"><a class="primary" href="/book?minutes=60">Book 60 min · $250 ↗</a><a class="secondary" href="/camps?project=arduino">Electronics engineering camp · $179 →</a></div>
+  </section>
+</main>
+<section class="path-directory" aria-label="Affiliations"><span class="eyebrow">Affiliations</span><div><h3>Companies</h3><div><a href="/pathway-google"><img src="/logos/google.ico" loading="lazy" alt="" width="24" height="24">Google</a><a href="/pathway-microsoft"><img src="/logos/microsoft.ico" loading="lazy" alt="" width="24" height="24">Microsoft</a><a href="/pathway-apple"><img src="/logos/apple.ico" loading="lazy" alt="" width="24" height="24">Apple</a><a href="/pathway-nvidia"><img src="/logos/nvidia.ico" loading="lazy" alt="" width="24" height="24">NVIDIA</a></div></div><div><h3>Universities</h3><div><a href="/pathway-stanford"><img src="/logos/stanford.jpg" loading="lazy" alt="" width="24" height="24">Stanford</a><a href="/pathway-mit"><img src="/logos/mit.png" loading="lazy" alt="" width="24" height="24">MIT</a><a href="/pathway-berkeley"><img src="/logos/berkeley.png" loading="lazy" alt="" width="24" height="24">Berkeley</a><a href="/pathway-harvard"><img src="/logos/harvard.png" loading="lazy" alt="" width="24" height="24">Harvard</a></div></div><p>Aperture creates the exercises. Each organization makes its own hiring or admission decisions.</p></section><footer class="eng-footer"><span>Aperture School of Technology</span><a href="/coaching">Internships</a><a href="/college-prep">College</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="engineering-city" data-label="Smart City Engineering"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>

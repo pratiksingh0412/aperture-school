@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' data:">
+  <title>Reschedule a consultation · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="Request a new time for a booked consultation. Suggest two times that work for you. Your original appointment stays in place until Aperture confirms the change.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="book.css?v=59248c1eec0d">
+  <link rel="stylesheet" href="reschedule.css?v=54fb7c6e32d8">
+  <script src="reschedule.js?v=20261226b" defer></script>
+<script defer src="/unique-links.js"></script></head>
+<body>
+  <a class="skip" href="#main">Skip to request</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Aperture School of Technology home">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#123c32"/>
+          <g fill="#d6f579">
+            <path id="blade" d="M20 4.2A15.8 15.8 0 0 1 33.6 12H16.5Z"/>
+            <use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/>
+            <use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/>
+            <use href="#blade" transform="rotate(300 20 20)"/>
+          </g>
+        </svg>
+        <span>Aperture <small>School of Technology</small></span>
+      </a>
+      <a class="nav-action" href="/book">Book a session <span aria-hidden="true">→</span></a>
+    </nav>
+  </header><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><div id="affiliations" class="atg-strip" aria-label="Programs" role="region"><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="introduction">
+      <div class="kicker">Aperture School of Technology</div>
+      <h1>Request a new time</h1>
+      <p>Suggest two times that work for you. Your original appointment stays in place until the organizer confirms the change.</p>
+    </div>
+    <div class="layout">
+      <section class="panel" aria-label="Private reschedule request">
+        <div id="update" tabindex="-1" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="status-title">Checking the private form…</h2>
+          <p id="status-copy"></p>
+          <p id="receipt" hidden>Request reference <strong id="reference"></strong></p>
+        </div>
+        <noscript><p>Enable JavaScript to open the encrypted form. No request has been sent.</p></noscript>
+        <button type="button" id="retry" hidden>Try again</button>
+        <p class="form-help" id="form-help" hidden>Already have a Google Meet invitation? Contact the organizer listed there. You can also <a href="/contact">check support options</a>. Never send card details.</p>
+        <form id="request" method="post" autocomplete="off" novalidate hidden>
+          <fieldset id="fields" disabled>
+            <legend><span class="number" aria-hidden="true">1</span>Your booking</legend>
+            <label class="adult">
+              <input id="adult" type="checkbox" required>
+              <span>I’m 18 or older and I’m the purchaser or guardian for this booking.</span>
+            </label>
+            <label class="email">Booking email
+              <input id="email" type="email" maxlength="254" required autocomplete="off" autocapitalize="none" spellcheck="false">
+            </label>
+            <fieldset class="session">
+              <legend>Session booked</legend>
+              <div class="pair">
+                <label><input type="radio" name="minutes" value="60" required><span>60 min · $250 USD</span></label>
+                <label><input type="radio" name="minutes" value="90" required><span>90 min · $300 USD</span></label>
+              </div>
+            </fieldset>
+            <div class="pair">
+              <label>Original date<input id="original-date" type="date" required></label>
+              <label>Start time (PT)<input id="original-time" type="time" required></label>
+            </div>
+            <h2><span class="number" aria-hidden="true">2</span>Two alternative times</h2>
+            <p class="hint">Enter your first and second choices in Pacific time. <a href="#hours">Check consultation hours</a>.</p>
+            <div class="pair">
+              <label>First choice date<input id="first-date" type="date" required></label>
+              <label>First time (PT)<input id="first-time" type="time" required></label>
+            </div>
+            <div class="pair">
+              <label>Second choice date<input id="second-date" type="date" required></label>
+              <label>Second time (PT)<input id="second-time" type="time" required></label>
+            </div>
+            <p class="error" id="error" role="alert" hidden></p>
+            <button type="submit" id="submit">Request a time change</button>
+            <p class="privacy">Your browser encrypts your request before sending it for review. No payment is collected here.</p>
+          </fieldset>
+        </form>
+      </section>
+      <aside id="summary" tabindex="-1" aria-labelledby="hours">
+        <div class="kicker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4z"/></svg>
+          Google Meet · Pacific time
+        </div>
+        <h2 id="hours" tabindex="-1">Consultation hours</h2>
+        <dl class="hours">
+          <div><dt>Monday–Friday</dt><dd>4 PM – 7 PM</dd></div>
+          <div><dt>Saturday</dt><dd>9 AM – 1 PM</dd></div>
+        </dl>
+        <p class="explain">Choose times that fit your full session. The organizer will check availability and confirm your request separately.</p>
+        <div class="policy">
+          <h3>Time switches allowed</h3>
+          <p>Rescheduling depends on availability and organizer confirmation. No cancellations or refunds except where required by law.</p>
+          <a href="/#intern">Consultation details</a>
+        </div>
+        <p class="merchant">Your organizer sends Google Meet details separately after payment. APERTURE Learning is the Stripe merchant.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap"><span>Aperture School of Technology</span><a href="/book">Book</a><a href="/contact">Support</a><a href="/privacy">Privacy and terms</a></footer>
+<script defer src="/site-paths.js?v=64d24b95711e" data-route="reschedule" data-label="Change a booking" data-quiet></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

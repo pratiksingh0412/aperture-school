@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winter Coding Camps · From $149 for 3 days | Aperture</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/pricing">
+<meta name="description" content="Choose a live online coding camp for ages 7–17. Six hours with Pratik, a working demo and a test plan. From $149 per learner. Save $10 on a sibling.">
+<link rel="icon" href="/images/aperture.svg">
+<style>
+@font-face{font-family:DM;src:url(/dm-sans.woff2);font-display:swap;font-weight:100 1000}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 DM,Helvetica,sans-serif;color:#151b1b;background:#f3f5f5}
+a{color:#005d48;text-underline-offset:4px}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #268be8;outline-offset:4px}
+header,section,footer,.wrap{width:min(1120px,90%);margin:auto}header,nav,.buttons,footer,.brand{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0;font-size:15px}header a,.btn{text-decoration:none;color:inherit;font-weight:650}.brand{font-size:23px;letter-spacing:-1px;gap:8px}
+.hero{background:linear-gradient(90deg,#080e14 22%,rgba(8,14,20,.94) 38%,transparent 73%),url(/brickworks.webp) right center/65% auto no-repeat,#080e14;color:white}
+.wrap{padding:clamp(45px,5vw,84px) 0}.copy{max-width:52%}small{font-size:14px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}h1,h2,h3,p{margin:0 0 18px}h1,h2,h3{line-height:1.06;letter-spacing:-.05em}h1{font-size:clamp(48px,5vw,76px);margin-top:14px}h2{font-size:clamp(32px,3.3vw,48px)}h3{font-size:25px}.copy p{max-width:450px;font-size:19px}.copy b{display:block;font-size:24px;letter-spacing:-.03em}.copy small{color:#ffde76}.date{font-size:15px;color:#e4e7e9;margin:6px 0 24px}
+.btn{display:inline-block;border:0;background:#ffdd55;color:#111;border-radius:28px;padding:14px 23px;cursor:pointer;font:700 16px DM,sans-serif;text-align:center}.buttons a:not(.btn){color:white}.saving{display:block;text-align:center;padding:18px;background:#cefae1;color:#063928;text-decoration:none}
+section{padding:52px 0;border-bottom:1px solid #ccd4d2;scroll-margin-top:8px}.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+form{background:white;padding:clamp(20px,3vw,36px);border-radius:24px;box-shadow:0 8px 35px #12332309}select,label{display:block;width:100%;font:inherit}label{font-weight:650;margin-bottom:17px}select{font-size:16px;font-weight:450;margin-top:6px;padding:13px 8px;background:white;border:1px solid #8d9997;border-radius:10px;color:inherit}form .btn{width:100%;background:#103b30;color:white}form p,.fine{font-size:15px;color:#465653}.note{margin:14px 0 0}#total{display:block;font-size:23px;letter-spacing:-.03em;font-weight:700;margin:15px 0}
+.coach{display:flex;gap:16px;align-items:center;margin:28px 0}.coach img{border-radius:50%}.coach p{margin:0;font-size:16px}ul{padding-left:20px}li{margin:8px 0}li::marker{color:#017657}
+.days,.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}article{background:white;padding:26px;border-radius:20px}article small{display:block;color:#00624e;margin-bottom:16px}article p:last-child{margin:0}
+details{border-top:1px solid #ccd4d2;padding:18px 0}summary{cursor:pointer;font-size:19px;font-weight:650}details p{margin:12px 0 0;max-width:800px}
+.end{background:#102e25;color:white;text-align:center;padding:55px 5%}.end p{color:#d9f4e6}footer{padding:30px 0}
+@media(max-width:800px){.hero{background:linear-gradient(0deg,#080e14 0%,transparent 26%) center bottom/100% 58vw no-repeat,linear-gradient(#080e14,transparent 25%) center bottom/100% 58vw no-repeat,url(/brickworks-small.webp) center bottom/cover no-repeat #080e14;background-size:100% 58vw,100% 58vw,100% 58vw}.wrap{padding:34px 0 56vw}.copy{max-width:100%}.split,.days,.plans{grid-template-columns:1fr;gap:18px}section{padding:32px 0}nav{gap:14px}nav a:first-child{display:none}.split>*{min-width:0}.buttons{gap:14px;font-size:15px}.copy b{font-size:21px}h1{font-size:44px}header{gap:10px}.brand{font-size:20px}.btn{padding:13px 17px}}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#choose form,.filters label{min-width:0;overflow-wrap:anywhere}
+#choose select{width:100%;min-width:0;text-overflow:ellipsis}
+#projectInfo{border-left:4px solid #157957;background:#eff8f4;border-radius:6px;padding:12px 16px;margin-bottom:16px}
+#projectInfo p,#summary{margin:0 0 8px}
+#projectInfo p:last-child{margin-bottom:0}
+#projectInfo details,form details{margin-top:14px;padding:10px 0 0}
+#projectInfo summary,form summary{font-size:16px;color:#005d48}
+#projectInfo ol{padding-left:20px;font-size:15px}
+#selectionWarning{font-weight:600;color:#843210}
+#selectionWarning:empty,#summary:empty{display:none}
+#summary{color:#063928;font-weight:600}
+#emailText{width:100%;padding:12px;border:1px solid #a1b4af;border-radius:8px;color:inherit;font:16px/1.45 DM,sans-serif;resize:vertical}
+#copy{display:block;padding:8px 14px;min-height:44px;background:#cefae1;color:#063928;border:none;border-radius:24px;font:600 16px DM,sans-serif;cursor:pointer}
+#copyStatus{font-size:15px}
+.skip{position:absolute;top:-120px;background:white;padding:12px;z-index:1}
+.skip:focus{top:10px}
+textarea:focus-visible{outline:3px solid #268be8;outline-offset:4px}
+@media(max-width:800px){#choose form{order:-1}}
+@media(max-width:420px){.filters{display:block}}
+@media(max-width:360px){.coach{align-items:start;flex-direction:column}.copy b{font-size:19px}}
+</style>
+<script defer src="/camps-data.js?v=ca473cf8546e"></script><script defer src="/winter-pricing.js?v=paths1"></script><script defer src="/unique-links.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does tuition include?","acceptedAnswer":{"@type":"Answer","text":"One project and six hours of live instruction, including testing, a demonstration and feedback. Check the project’s equipment requirements before choosing."}},{"@type":"Question","name":"Is my child ready?","acceptedAnswer":{"@type":"Answer","text":"Choose a beginner project for a first coding experience. For an experienced learner, check the level and equipment shown with each project."}},{"@type":"Question","name":"How do we enroll?","acceptedAnswer":{"@type":"Answer","text":"An adult chooses the project and dates, then sends a request. Aperture confirms availability by email and sends payment instructions. A request alone does not reserve a place."}},{"@type":"Question","name":"How does the sibling discount work?","acceptedAnswer":{"@type":"Answer","text":"Select two siblings for the same sessions. Each camp costs $288 for beginner, $348 for intermediate or $388 for advanced for both learners together."}},{"@type":"Question","name":"Can we switch or get a refund?","acceptedAnswer":{"@type":"Answer","text":"Switches depend on availability. No refunds except where required by law."}}]}</script>
+</head>
+<body><a class="skip" href="#choose">Skip to camp selection</a><header><a class="brand" href="/"><img src="/images/aperture.svg" width="34" height="34" alt="">Aperture</a><nav aria-label="Pricing"><a href="/school#instructor">Meet Pratik</a><a href="#sessions">Coaching</a><a href="#faq">FAQ</a></nav></header>
+<main><div class="hero"><div class="wrap"><div class="copy">
+<small>Live online · Ages 7–17</small><h1>Winter Coding Camps</h1>
+<p>Build a real project in three days. Bring home a working demo and explain the decisions that made it work.</p>
+<b>Beginner $149 · Intermediate $179 · Advanced $199</b><div class="date">Limited Pacific-time slots remaining for January</div>
+<div class="buttons"><a class="btn" href="#choose">Choose Your Camp</a><a href="#paths">Compare camp paths →</a><a href="/camps?catalog=all">See All Projects →</a></div>
+</div></div></div>
+<button type="button" style="width:100%;font:inherit;cursor:pointer" class="saving" id="siblings"><strong>Two spots from $288.</strong> Save $10 on the second child →</button>
+<section class="split" id="choose"><div>
+<h2>Included in every camp</h2>
+<ul><li>Six live hours with Pratik on Google Meet, two hours a day for three days</li><li>One working project, from a delivery rover to an AI or energy simulation</li><li>A test plan and practice making decisions under constraints</li><li>A final family demonstration and a recommended next project</li></ul>
+<div class="coach"><img src="/parry.jpg" alt="Pratik Singh" width="78" height="78"><p><strong>Pratik Singh</strong> ran five coding school locations and mentored a district-winning Congressional App Challenge team.</p></div>
+<p class="fine">One parent described a child who still looked forward to coding every week after four years. Another valued the notes sent after each session.</p>
+<a class="fine" href="/school#family-feedback">Read feedback from Pratik’s time at theCoderSchool →</a></div>
+<form action="/contact" method="get" aria-labelledby="requestTitle"><h3 id="requestTitle">Choose dates &amp; project</h3><input type="hidden" name="topic" value="camps">
+<div id="options" hidden>
+<div class="filters">
+<label>Skill level<select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+<label>Start time · PT<select id="period"><option value="">All times</option><option value="am">Morning</option><option value="pm">Afternoon</option><option value="late">5 PM</option></select></label>
+</div>
+<p id="selectionWarning" role="status"></p>
+<label>Project<select id="camp" name="camp" required aria-describedby="outcome"></select></label>
+<div id="projectInfo" hidden><p id="outcome" aria-live="polite"></p><p id="gear"></p>
+<details><summary>See the three-day plan</summary><ol id="plan"></ol><p id="goal"></p></details></div>
+<label>Three-day session · Pacific time<select id="week" name="week" required></select></label>
+<label>Learners<select id="party"><option>One child</option><option>Two siblings</option></select></label>
+<div id="moreCamps"></div><button type="button" id="addCamp" style="padding:12px 16px;border-radius:28px;background:#16382e;color:white;cursor:pointer">+ Add another camp</button><p class="note">Choose a different session for each camp. The learner selection applies to all camps.</p><p id="summary" aria-live="polite"></p><output id="total" aria-live="polite">Choose a project for your total</output><button class="btn" type="submit">Request Your Spot</button>
+<p class="note" id="how">Continue to the adult request form. We confirm your time by email before payment.</p>
+<details id="alternate" hidden><summary>Prefer to email directly?</summary>
+<p>Copy this request into your email app and send it to <strong>aperturelearning@proton.me</strong>. Please leave out student names and school records.</p>
+<label>Request text<textarea id="emailText" readonly rows="5"></textarea></label>
+<button type="button" id="copy">Copy request</button><span role="status" id="copyStatus"></span></details></div>
+<a href="/camps" id="fallback">Choose your camp and dates →</a>
+</form></section>
+<section><h2>Can you show me what changed?</h2>
+<p>A half-finished project is hard to demonstrate. Even a working one can be hard to explain in an interview or competition. Here’s how a camper turns a missed delivery into a story they can tell.</p>
+<div class="days"><article><small>Day 1 · Build</small><h3>Map the route.</h3><p>Program a simulated rover to collect a parcel and reach the doorstep.</p></article><article><small>Day 2 · Test</small><h3>Find the missed turn.</h3><p>Run ten deliveries. Mark where the rover drifts and change one steering command.</p></article><article><small>Day 3 · Demonstrate</small><h3>Show the difference.</h3><p>Replay both routes for your family. Explain which change helped and what you’d try next.</p></article></div></section>
+<section id="paths" hidden style="scroll-margin-top:80px"><h2>Build on the first project.</h2>
+<p>Choose two or three camps at their standard prices. Pick a different session for each. Ages below show the overlap across the full path.</p>
+<label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:20px;height:20px" id="pathFamily">Two siblings · Save $10 per camp</label>
+<div id="pathCards" class="plans" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px"></div></section>
+<section id="membership" style="scroll-margin-top:90px"><h2>Monthly project membership</h2><p><strong>Starting at $349/month</strong></p><p>Choose membership for one project that needs several rounds of testing. Bring a prototype, identify its weakest point and plan the next release. Tell us what your student wants to build, and we’ll outline the project options, schedule and full monthly price before enrollment.</p><a class="btn" href="mailto:aperturelearning@proton.me?subject=Monthly%20project%20membership">Email about membership →</a></section>
+<section id="sessions"><h2>One-on-one support</h2><div class="plans">
+<article><small>$250 · 60 minutes</small><h3>Internship prep</h3><p>Turn a project into a résumé bullet, portfolio outline and practiced answer. Add a mock interview and a second try for $300 total · 90 minutes.</p><a href="/internship-prep">Compare sessions →</a></article>
+<article><small>$250 · 60 minutes</small><h3>College prep</h3><p>Connect a project to your story and prepare your application.</p><a href="/book?minutes=60&amp;focus=college">Book session →</a></article>
+<article><small>Custom pricing</small><h3>Tutoring</h3><p>Get ongoing help with a subject or work through a specific skill gap.</p><a href="/contact?topic=school">Request rates →</a></article></div></section>
+<section id="schools" style="scroll-margin-top:90px"><h2>Schools and districts</h2><a href="/studios#rescue">Try the rescue mission →</a>
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:16px 0"><label>Schools<input id="sites" type="number" required min="1" value="1" style="max-width:130px"></label><label>Learners in total<input id="seats" type="number" required min="1" value="120" style="max-width:130px"></label><output id="rate" style="flex:1 1 240px" aria-live="polite"></output></div>
+<p>Aperture Project Studios gives teachers project briefs, test plans and scoring rubrics so students can build a working system, test its limits and defend their decisions.</p>
+<div class="plans" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+<article><small>Annual school license</small><h3>$4,800 per year</h3><p>One school · Up to 120 learners and 4 educators</p><p>Eight project units, teacher onboarding and quarterly support.</p></article>
+<article><small>Annual district network license</small><h3>$18,000 per year</h3><p>Up to 5 schools · 600 learners and 20 educators total</p><p>Shared assessments, lead teacher training and two sessions to compare scoring across schools.</p></article></div>
+<p><a class="btn" href="mailto:aperturelearning@proton.me?subject=School%20or%20district%20licensing">Discuss a school or district license →</a></p></section>
+<section id="faq"><h2>Before you enroll</h2>
+<details><summary>What does tuition include?</summary><p>One project and six hours of live instruction, including testing, a demonstration and feedback. Check the project’s equipment requirements before choosing.</p></details>
+<details><summary>Is my child ready?</summary><p>Choose a beginner project for a first coding experience. For an experienced learner, check the level and equipment shown with each project. </p></details>
+<details><summary>How do we enroll?</summary><p>An adult chooses the project and dates, then sends a request. Aperture confirms availability by email and sends payment instructions. A request alone does not reserve a place.</p></details>
+<details><summary>How does the sibling discount work?</summary><p>Select two siblings for the same sessions. Each camp costs $288 for beginner, $348 for intermediate or $388 for advanced for both learners together.</p></details>
+<details><summary>Can we switch or get a refund?</summary><p>Switches depend on availability. No refunds except where required by law. </p></details><a href="/contact?topic=camps">Ask about camp placement or changes →</a></section>
+</main>
+<footer><a href="/guides">Project guides</a><a href="/kits">Practice kits</a><a href="/school#sample-report">Sample report</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script defer src="/site-paths.js?v=64d24b95711e" data-route="pricing" data-label="Programs and tuition" data-practices="{&quot;robot&quot;:&quot;Work within limits · Reason about offsets&quot;,&quot;game&quot;:&quot;Choose the right evidence · Track what changes&quot;,&quot;python&quot;:&quot;Count each event once · Track what changes&quot;,&quot;basketball&quot;:&quot;Choose the right evidence&quot;,&quot;blocks&quot;:&quot;Make instructions usable&quot;,&quot;racing&quot;:&quot;Count each event once · Track what changes&quot;,&quot;space&quot;:&quot;Work within limits&quot;,&quot;ai&quot;:&quot;Design a fair test · Check the data · Test alert rules&quot;,&quot;bridge&quot;:&quot;Design a fair test&quot;,&quot;city&quot;:&quot;Find a route · Make instructions usable&quot;,&quot;godot&quot;:&quot;Make instructions usable · Track what changes&quot;,&quot;teams&quot;:&quot;Work within limits · Reason about timing&quot;,&quot;lego-drive&quot;:&quot;Reason about offsets&quot;,&quot;lego-park&quot;:&quot;Design a fair test&quot;,&quot;lego-sound&quot;:&quot;Reason about timing&quot;,&quot;minecraft-rail&quot;:&quot;Find a route&quot;,&quot;minecraft-water&quot;:&quot;Find a route&quot;,&quot;minecraft-code&quot;:&quot;Make things fit&quot;,&quot;concert&quot;:&quot;Reason about timing&quot;,&quot;ocean&quot;:&quot;Check the data&quot;,&quot;replay&quot;:&quot;Count each event once&quot;,&quot;museum&quot;:&quot;Find a route&quot;,&quot;stadium&quot;:&quot;Reason about offsets · Reason about timing&quot;,&quot;weather&quot;:&quot;Check the data · Test alert rules&quot;,&quot;arduino&quot;:&quot;Test alert rules · Track what changes&quot;,&quot;teachable&quot;:&quot;Design a fair test · Choose the right evidence&quot;,&quot;tinkercad&quot;:&quot;Make things fit&quot;,&quot;web&quot;:&quot;Make things fit · Make instructions usable&quot;,&quot;pi&quot;:&quot;Count each event once · Check the data&quot;,&quot;flowise&quot;:&quot;Check the data · Choose the right evidence&quot;,&quot;pixelpad&quot;:&quot;Count each event once · Choose the right evidence&quot;,&quot;jetson&quot;:&quot;Test alert rules&quot;,&quot;spatial&quot;:&quot;Reason about offsets · Choose the right evidence&quot;,&quot;twin&quot;:&quot;Find a route&quot;,&quot;meshy&quot;:&quot;Work within limits&quot;}"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>
