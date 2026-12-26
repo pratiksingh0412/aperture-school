@@ -6,3 +6,6 @@
 /concepts/:id /guides?project=advanced-:id 301
 /challenges /camps 301
 /challenges/:project /camps?project=:project 301
+/legal /terms 301
+/refunds /terms#refunds 301
+/service-terms /terms 301

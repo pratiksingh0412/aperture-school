@@ -18,3 +18,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy . --project-name=aperture-technology-group --branch=main
+      - name: Smoke test
+        run: node scripts/smoke-test.mjs

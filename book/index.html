@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Book a consultation · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="description" content="Choose a time for a 60 or 90 minute internship or college consultation on Google Meet. Review the price, what to bring and the rescheduling policy.">
+<meta name="description" content="Request a time for a 60 or 90 minute internship or college consultation on Google Meet. Review the price, what to bring and the rescheduling policy.">
 <link rel="canonical" href="https://aperture-technology-group.pages.dev/book">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aperture School of Technology">
 <meta property="og:title" content="Book a consultation · Aperture School of Technology">
-<meta property="og:description" content="Choose a time for a 60 or 90 minute internship or college consultation on Google Meet. Review the price, what to bring and the rescheduling policy.">
+<meta property="og:description" content="Request a time for a 60 or 90 minute internship or college consultation on Google Meet. Review the price, what to bring and the rescheduling policy.">
 <meta property="og:url" content="https://aperture-technology-group.pages.dev/book">
 <meta property="og:image" content="https://aperture-technology-group.pages.dev/sessions-intro.jpg">
 <meta property="og:image:alt" content="Book a consultation · Aperture School of Technology">
@@ -88,9 +88,9 @@
               <rect x="4" y="7" width="28" height="25" rx="4"/><path d="M11 4v7m14-7v7M4 15h28M13 23h10"/>
             </svg>
             <div>
-              <h2 id="empty-message">No appointments are available right now.</h2>
-              <p id="alternative">You can still preview the consultation and explore our programs.</p>
-              <div class="explore"><a href="/#intern">Explore consultations</a><a href="/#camps">Browse camps</a></div>
+              <h2 id="empty-message">No times are listed right now.</h2>
+              <p id="alternative">Request a time by email or through our contact form and we’ll reply with the next available openings in Pacific time.</p>
+              <div class="explore"><a id="request-email" href="mailto:aperturelearning@proton.me?subject=Coaching%20session%20request">Email a time request</a><a href="/contact">Contact form</a><a href="/#intern">Explore consultations</a><a href="/#camps">Browse camps</a></div>
             </div>
           </div>
           <noscript><p>Enable JavaScript to check appointment availability.</p></noscript>
@@ -120,16 +120,16 @@
         </div>
         <p class="explain">Your organizer will send Google Meet details separately after payment. APERTURE Learning is the Stripe merchant. The session appears as “Aperture Advisory” at checkout.</p>
         <div class="policy">
-          <h3>Time switches allowed</h3>
-          <p id="terms-copy">Rescheduling depends on availability and organizer confirmation. No cancellations or refunds except where required by law.</p>
+          <h3>Rescheduling and refunds</h3>
+          <p id="terms-copy">Reschedule free up to 24 hours before your session. Cancel at least 24 hours ahead for a full refund; cancellations or no-shows within 24 hours are not refunded. Changes depend on availability and organizer confirmation.</p>
           <a href="/reschedule">Reschedule an existing session</a>
         </div>
         <div id="confirmation" hidden>
-          <label class="agree"><input type="checkbox" id="accept-terms" aria-describedby="terms-copy"><span>I agree to the rescheduling policy.</span></label>
+          <label class="agree"><input type="checkbox" id="accept-terms" aria-describedby="terms-copy"><span>I agree to the rescheduling and refund policy.</span></label>
           <a id="payment-link" role="link" aria-disabled="true" rel="noreferrer noopener">Continue to Stripe <span aria-hidden="true">→</span></a>
           <p id="payment-note" role="status"></p>
         </div>
-        <div class="support-links"><a href="/contact">Ask before paying</a><a href="/privacy">Privacy and terms</a></div>
+        <div class="support-links"><a href="/contact">Ask before paying</a><a href="/privacy">Privacy and terms</a><a href="/terms">Terms</a></div>
       </aside>
     </div>
     <section class="questions" id="questions" aria-labelledby="faq-title">
@@ -141,12 +141,12 @@
       <div>
         <details><summary>Which session should I choose?</summary><p>In 60 minutes ($250), work on a résumé bullet, a portfolio outline and one interview answer. The 90-minute session ($300) adds a mock interview, follow-up questions and a second attempt after feedback.</p></details>
         <details><summary>Who will I meet and what should I bring?</summary><p>Your coach will work with you one-on-one on Google Meet. Bring a project you can explain, a role description and your draft résumé if you have one. Remove private details from examples before sharing them.</p></details>
-        <details><summary>How do payment and the meeting link work?</summary><p>Select a Pacific time at least 24 hours ahead. Pay once through Stripe, where the merchant is APERTURE Learning. The organizer checks your payment and sends your Google Meet invitation separately. Keep your receipt.</p></details>
-        <details><summary>Can I change the time?</summary><p>Yes. The adult who booked can <a href="/reschedule">request two alternative times</a>. Keep the original time until the organizer confirms a replacement. We allow rescheduling only, with no cancellations or refunds except where required by law.</p></details>
+        <details><summary>How do payment and the meeting link work?</summary><p>When times are listed, choose a Pacific time at least 24 hours ahead. If no times are listed, email <a href="mailto:aperturelearning@proton.me?subject=Coaching%20session%20request">aperturelearning@proton.me</a> to request one. Pay once through Stripe, where the merchant is APERTURE Learning. The organizer checks your payment and sends your Google Meet invitation separately. Keep your receipt.</p></details>
+        <details><summary>Can I change the time?</summary><p>Yes. The adult who booked can <a href="/reschedule">request two alternative times</a>. Rescheduling is free up to 24 hours before your session. Cancel at least 24 hours ahead for a full refund; cancellations or no-shows within 24 hours are not refunded. Keep the original time until the organizer confirms a replacement.</p></details>
         <details><summary>Is an internship guaranteed?</summary><p>No. The session is coaching. Employers and schools make their own decisions. You keep the work you prepare during the session.</p></details>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Aperture School of Technology</span><a href="/book">Book</a><a href="/contact">Support</a><a href="/privacy">Privacy and terms</a></footer>
+  <footer class="wrap"><span>Aperture School of Technology</span><a href="/book">Book</a><a href="/contact">Support</a><a href="/privacy">Privacy and terms</a><a href="/terms">Terms</a></footer>
 <script defer src="/site-paths.js?v=64d24b95711e" data-route="book" data-label="Book a consultation" data-quiet></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>

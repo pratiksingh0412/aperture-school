@@ -171,8 +171,14 @@
     shown=slots.filter(s=>s.minutes===minutes);
     list.replaceChildren();
     byId('empty-slots').hidden=shown.length>0;
-    byId('empty-message').textContent=slots.length?'No '+minutes+'-minute appointments are available.':'No appointments are available right now.';
-    byId('alternative').textContent=slots.length?'Select the other session length to see available times.':'You can still preview the consultation and explore our programs.';
+    byId('empty-message').textContent=slots.length?'No '+minutes+'-minute appointments are available.':'No times are listed right now.';
+    byId('alternative').textContent=slots.length?'Select the other session length to see available times.':'Request a time by email or through our contact form and we’ll reply with the next available openings in Pacific time.';
+    const request=byId('request-email');
+    if(request){
+      const subject='Coaching session request';
+      const body='Hi Aperture, I would like to book a '+minutes+'-minute coaching session ($'+rates[minutes]+' USD). Please share your next available times in Pacific time.';
+      request.href='mailto:aperturelearning@proton.me?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    }
     let lastDay='', group;
     for(const [index,slot] of shown.entries()){
       const date=dayLabel.format(slot.from);
