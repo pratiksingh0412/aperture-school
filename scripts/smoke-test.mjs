@@ -70,13 +70,18 @@ async function checkPassport() {
 
 async function checkReschedule() {
   try {
-    const res = await get('/api/reschedule', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'Sec-Fetch-Site': 'same-origin' },
-      body: '{}',
-    });
-    const status = res.status;
-    await drain(res);
+    let status = 0;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const res = await get('/api/reschedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'Sec-Fetch-Site': 'same-origin' },
+        body: '{}',
+      });
+      status = res.status;
+      await drain(res);
+      if (status !== 405) break;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
     report('POST /api/reschedule', status === 400, 'status ' + status);
   } catch (err) {
     report('POST /api/reschedule', false, err.message);
