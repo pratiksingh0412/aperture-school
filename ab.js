@@ -1,0 +1,150 @@
+/* Aperture hero A/B test — zero external services.
+ * Assignment: a random UUID is stored in localStorage and hashed (FNV-1a,
+ * mod 3) to pick one of three hero headlines. The chosen variant is stored so
+ * it stays stable across reloads. Assignment and CTA clicks are logged to
+ * localStorage, logged to the console, and dispatched as `aperture:ab`
+ * CustomEvents. See README.md ("Hero A/B test") for aggregation. */
+(() => {
+  'use strict';
+  if (window.__apertureAB) return;
+
+  const ID_KEY = 'aperture_ab_id_v1';
+  const VARIANT_KEY = 'aperture_ab_variant_v1';
+  const EVENTS_KEY = 'aperture_ab_events_v1';
+  const MAX_EVENTS = 500;
+
+  const VARIANTS = {
+    current: { headline: 'Build it. Test it.<br>Show how it works.' },
+    outcome: { headline: 'Your child ships a working project in 3 days.' },
+    proof: { headline: 'Live camps from $149 — taught by a former coding-school director.' },
+  };
+  const ORDER = ['current', 'outcome', 'proof'];
+
+  // FNV-1a 32-bit hash. UUIDs are uniform, so hash % 3 is uniform too.
+  function hash(text) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function newId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+  }
+
+  function variantFor(id) {
+    return ORDER[hash(id) % ORDER.length];
+  }
+
+  // localStorage can throw (private mode, blocked storage); keep going in memory.
+  function read(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
+  let id = read(ID_KEY);
+  let isNew = false;
+  if (!id) {
+    id = newId();
+    isNew = true;
+    write(ID_KEY, id);
+  }
+
+  let variant = read(VARIANT_KEY);
+  if (!variant || !VARIANTS[variant]) {
+    variant = variantFor(id);
+    write(VARIANT_KEY, variant);
+  }
+
+  function events() {
+    try {
+      const list = JSON.parse(read(EVENTS_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function log(type, extra) {
+    const event = Object.assign({ type: type, variant: variant, id: id, ts: Date.now(), path: location.pathname }, extra || {});
+    const list = events();
+    list.push(event);
+    if (list.length > MAX_EVENTS) list.splice(0, list.length - MAX_EVENTS);
+    write(EVENTS_KEY, JSON.stringify(list));
+    try { console.info('[aperture-ab]', event); } catch (e) { /* console unavailable */ }
+    try { document.dispatchEvent(new CustomEvent('aperture:ab', { detail: event })); } catch (e) { /* CustomEvent unavailable */ }
+    return event;
+  }
+
+  function report() {
+    const rows = {};
+    ORDER.forEach((name) => { rows[name] = { impressions: 0, visitors: 0, clicks: 0, ctr: 0, ctas: {} }; });
+    const seen = {};
+    const list = events();
+    list.forEach((event) => {
+      const row = rows[event.variant];
+      if (!row) return;
+      if (event.type === 'assign') {
+        row.impressions += 1;
+        const key = event.variant + ':' + event.id;
+        if (event.id && !seen[key]) { seen[key] = true; row.visitors += 1; }
+      } else if (event.type === 'cta_click') {
+        row.clicks += 1;
+        const cta = event.cta || 'cta';
+        row.ctas[cta] = (row.ctas[cta] || 0) + 1;
+      }
+    });
+    ORDER.forEach((name) => {
+      const row = rows[name];
+      row.ctr = row.impressions ? Math.round((row.clicks / row.impressions) * 10000) / 10000 : 0;
+    });
+    return { variant: variant, id: id, events: list.length, variants: rows };
+  }
+
+  function apply() {
+    const hero = document.querySelector('#enroll');
+    if (hero) hero.setAttribute('data-ab-variant', variant);
+    const headline = document.querySelector('[data-ab-headline]') || document.querySelector('#enroll .en-story h2');
+    if (headline) headline.innerHTML = VARIANTS[variant].headline;
+  }
+
+  function wireCtas() {
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-ab-cta]') : null;
+      if (!target) return;
+      log('cta_click', { cta: target.getAttribute('data-ab-cta') || 'cta', href: target.getAttribute('href') || '' });
+    }, true);
+  }
+
+  document.documentElement.setAttribute('data-ab-variant', variant);
+  window.__apertureVariant = variant;
+  window.__apertureAB = {
+    variant: variant,
+    id: id,
+    variants: ORDER.slice(),
+    events: events,
+    report: report,
+  };
+
+  function init() {
+    apply();
+    wireCtas();
+    log('assign', { new: isNew });
+  }
+
+  // Swap the headline as soon as the hero markup exists (the script sits right
+  // after the hero), then wire CTAs and log the assignment once the DOM is ready.
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

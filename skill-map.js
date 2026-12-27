@@ -5,7 +5,8 @@ const registry={"engineering-rover":{"title":"Rover Rescue Mission","url":"/engi
 const courses=Object.keys(registry).filter(k=>registry[k].group==='Guided camps');
 const valid=k=>typeof k==='string'&&Object.hasOwn(registry,k);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const guide=k=>'/guides?project='+encodeURIComponent(k);
+const staticGuides=new Set(["robot","game","python","basketball","blocks","racing","space","ai","bridge","city","godot","teams","lego-drive","lego-park","lego-sound","minecraft-rail","minecraft-water","minecraft-code","concert","ocean","replay","museum","stadium","weather","arduino","teachable","tinkercad","web","pi","flowise","pixelpad","jetson","spatial","twin","meshy"]);
+const guide=k=>staticGuides.has(k)?'/guides/'+k:'/guides?project='+encodeURIComponent(k);
 const practice=k=>'/passport?course='+encodeURIComponent(k);
 const planLabels=['Sequence','Schedule','Review'];
 const planKey=k=>'aperture-planning:v1:'+k;
