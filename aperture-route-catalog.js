@@ -232,7 +232,7 @@ var  apertureCatalog = (() => {
         url.searchParams.set('slot',slot.id);
         return `<a href="${url.href}" class="direct-slot">${formatTime.format(slot.from)}</a>`;
       }).join('')}</div>`:'<p>No matching times are listed. Check the booking page for updates.</p>'}
-      <p class="shop-policy">Google Meet · Pay on Stripe after you review the time and terms. Rescheduling is available. No refunds or cancellations except where required by law.</p>
+      <p class="shop-policy">Google Meet · Pay on Stripe after you review the time and terms. Rescheduling is available. Cancel at least 24 hours before your session for a full refund. See our <a href="/terms">Terms of Service</a> for the full refund schedule.</p>
       <div class="shop-end"><a class="button" href="${dst||'book.html?minutes='+item.minutes}">View booking page →</a><a href="#intern">See consultation guide</a></div>`;
   }
   function projectPanel(item,group){

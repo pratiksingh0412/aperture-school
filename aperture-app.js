@@ -274,7 +274,7 @@ function consultationIntro(title, label, description, action = '') {
    <span class="label">${label}</span>
    <h1>${title}</h1>
    <p>${description}</p>
-   <p>Your coach works with you one-on-one on Google Meet. You’ll explain what you did, test your answer against the job description and revise it together. Reschedules are welcome. No cancellations or refunds except where required by law.</p>
+   <p>Your coach works with you one-on-one on Google Meet. You’ll explain what you did, test your answer against the job description and revise it together. Reschedules are welcome. Cancel at least 24 hours before your session for a full refund. See our <a href="/terms">Terms of Service</a> for the full refund schedule.</p>
    <fieldset class="consultation-choice">
     <legend>Choose a session</legend>
     <div class="consultation-prices">
