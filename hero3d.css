@@ -1,0 +1,13 @@
+.hero3d-host{position:relative;overflow:hidden}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;cursor:grab}
+.hero3d-host::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#090e12 20%,#090e12ef 38%,transparent 72%)}
+.hero3d-host .en-story{position:relative;z-index:2}
+.hero3d-host .en-story a,.hero3d-host .en-story button{position:relative;z-index:3}
+.hero3d-on{background:linear-gradient(90deg,#090e12 20%,#090e12ef 38%,transparent 72%),#090e12 !important}
+@media (max-width:759px){
+  #hero3d{inset:auto 0 0 0;height:55vw}
+  .hero3d-host::after{background:linear-gradient(#090e12,transparent 27%) bottom/100% 55vw no-repeat}
+  .hero3d-on{background:linear-gradient(#090e12,transparent 27%) bottom/100% 55vw no-repeat,#090e12 !important}
+}
+
+.en-cards a{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .2s}
