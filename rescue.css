@@ -1,0 +1,28 @@
+#rescue{background:radial-gradient(ellipse at 70% 30%,#123c48,transparent 65%),#09192c;color:#f6faff;border:1px solid #31506a;padding:clamp(14px,3vw,34px);border-radius:26px;margin:20px 0;container-type:inline-size;font:16px/1.45 system-ui,sans-serif}
+#rescue h2{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:4px 0}
+#rescue small{color:#9aefd1;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+#rescue p{color:#d0e2ef;margin:8px 0 12px}
+#rescue .sky{position:relative;height:330px;background:radial-gradient(#92bcce44 .8px,transparent 1px) 0 0/17px 17px;margin:16px 0}
+#rescue .sky svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rescue .station{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:1px solid #496884;background:#11263b;color:white;border-radius:18px;display:grid;justify-items:center;gap:4px;width:19%;padding:10px 3px;line-height:1.2;font-size:14px;font-weight:650;box-shadow:0 7px 22px #0004;text-align:center}
+#rescue .station img,#rescue .station strong{height:62px;width:62px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#1f4460;font-size:30px}
+#rescue .station span{font-size:12px;color:#c4d7e9}
+#rescue .station.lit{background:#124038;border-color:#70ddba}
+#rescue .station:is(:hover,:focus-visible,[aria-pressed=true]){outline:3px solid #ffda77;outline-offset:2px}
+#rescue .dock{padding:18px;border-radius:18px;background:#06111faa;border:1px solid #395267}
+#rescue .dock b{font-size:21px}
+#rescue .dock a,#rescue .dock button{display:inline-block;padding:12px 17px;border-radius:30px;background:#ffda77;color:#162131;font-size:15px;text-decoration:none;font-weight:700;margin:4px 10px 4px 0;border:none}
+#rescue .dock a+a{background:#25425f;color:#fff}
+#rescue label{display:block;margin:12px 0;color:white}
+#rescue input{display:block;width:100%;accent-color:#7ce6c2}
+#rescue meter{display:block;width:100%;height:22px}
+#rescue output{display:block;color:#ffda77;margin-top:8px}
+@container(max-width:700px){
+ #rescue .sky{height:570px}
+ #rescue .station{left:var(--mx);top:var(--my);width:41%;font-size:13px;padding:7px 2px}
+ #rescue .station img,#rescue .station strong{height:40px;width:40px}
+ #rescue .sky svg{transform:matrix(0,1,-1,0,0,0);width:570px;height:100cqw;left:calc(50% - 285px);top:calc(50% - 50cqw)}
+}
+#rescue select{background:#192f46;color:white;border:1px solid #91aabf;padding:10px;border-radius:9px;max-width:100%}
+#rescue #flightLog button{background:#1e3950;color:#fff;font-size:14px;text-align:left}
+#rescue :focus-visible{outline:3px solid #ffd666;outline-offset:3px}

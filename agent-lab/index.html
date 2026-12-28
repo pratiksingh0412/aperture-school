@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>AI Engineering &amp; Agent Development · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="Build, test and explain four agent flows in your browser. Try a tutor, a game character, a research helper and a human approval workflow. Recommended for ages 12 and up.">
+  <link rel="canonical" href="https://aperture-technology-group.pages.dev/agent-lab">
+  <link rel="icon" href="/images/aperture.svg">
+  <link rel="stylesheet" href="/agent-lab.css?v=a45b3c6672e0ab">
+  <script defer src="/agent-lab.js?v=ddb3f506935512"></script>
+<script src="/api/graph/passport.js?v=school-80d17b6e484253"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head>
+<body>
+  <a href="#lab" class="skip">Skip to the flow editor</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img width="40" height="40" alt="" src="/images/aperture.svg"><span>Aperture<small>School of Technology</small></span></a>
+      <nav aria-label="Course links"><a href="/camps?project=flowise">All camps</a><a href="/passport?course=flowise">Passport</a><a href="#transfer">Flowise guide <span aria-hidden="true">↓</span></a></nav>
+    </div>
+  </header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Browser lab <span>•</span> Recommended ages 12+</p>
+          <h1>AI Engineering <i>&amp;</i> <em>Agent Development</em></h1>
+          <p>Fix a broken flow, test it three ways and save the proof. This simulator uses local rules. It runs without an AI model or live Flowise connection.</p>
+        </div>
+        <svg class="art" aria-hidden="true" viewBox="0 0 434 232" fill="none">
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#9cd6fd" opacity=".27"/></pattern>
+            <radialGradient id="bloom"><stop stop-color="#317aaf" stop-opacity=".58"/><stop offset="1" stop-color="#0d1730" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gem" x2=".85" y2="1"><stop stop-color="#fff3cc"/><stop offset=".4" stop-color="#ffcf83"/><stop offset="1" stop-color="#ee8e42"/></linearGradient>
+            <linearGradient id="ribbon" x2="1" y2="0"><stop stop-color="#68eacb"/><stop offset=".48" stop-color="#ffd18c"/><stop offset="1" stop-color="#8ed5ff"/></linearGradient>
+            <path id="line" d="M45 116H104Q118 116 118 102V58Q118 44 132 44H197Q212 44 212 59V172Q212 188 228 188H298Q314 188 314 172V131Q314 116 329 116H400"/>
+          </defs>
+          <ellipse cx="231" cy="109" rx="213" ry="160" fill="url(#bloom)"/>
+          <rect x="8" y="6" width="412" height="220" rx="40" fill="url(#dots)"/>
+          <g stroke="#659ac3" opacity=".55"><circle cx="213" cy="116" r="99" stroke-dasharray="1 5"/><circle cx="213" cy="116" r="51"/><path d="M45 116H93Q119 116 119 142V173Q119 188 136 188H197Q212 188 212 172V59Q212 44 229 44H298Q314 44 314 60V100Q314 116 329 116H400"/></g>
+          <use href="#line" stroke="#ffd085" stroke-width="8" opacity=".09"/><use href="#line" stroke="url(#ribbon)" stroke-width="2"/>
+          <use class="pulse" href="#line" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 91"/>
+          <g fill="#0d203d" stroke="#90b5d7" stroke-width="1.3"><rect x="25" y="96" width="40" height="40" rx="12"/><rect x="379" y="96" width="40" height="40" rx="12"/><rect x="145" y="30" width="28" height="28" rx="8"/><rect x="250" y="174" width="28" height="28" rx="8"/></g>
+          <g stroke="#8affe1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m41 109 10 7-10 7zM392 116l5 5 9-10M155 44h8m-4-4v8M259 186h10m-10 4h6"/></g>
+          <path fill="#111e38" stroke="#f8dba1" d="m213 70 41 23v46l-41 23-41-23V93Z"/>
+          <g stroke="#ffe4ad" stroke-linejoin="round"><path d="m213 82 30 17-30 17-30-17Z" fill="url(#gem)"/><path d="m183 99 30 17v34l-30-17Z" fill="#cb732e"/><path d="m243 99-30 17v34l30-17Z" fill="url(#gem)"/></g>
+          <path d="m183 110 30 17 30-17m-60 12 30 17 30-17" stroke="#ffe3ad" opacity=".85"/>
+          <g fill="#ffe1ac"><circle cx="118" cy="75" r="3"/><circle cx="314" cy="152" r="3"/><circle cx="212" cy="44" r="2.4"/><circle cx="212" cy="188" r="2.4"/></g>
+        </svg>
+      </div>
+    </section>
+    <nav id="projects" class="wrap" aria-label="Choose a project">
+      <a href="/agent-lab?project=tutor" data-project="tutor"><span>01</span>Tutor</a>
+      <a href="/agent-lab?project=character" data-project="character"><span>02</span>Game character</a>
+      <a href="/agent-lab?project=research" data-project="research"><span>03</span>Research</a>
+      <a href="/agent-lab?project=workflow" data-project="workflow"><span>04</span>Workflow</a>
+    </nav>
+    <div class="wrap">
+      <noscript>Enable JavaScript to edit and test the four flows in your browser.</noscript>
+      <section id="lab" aria-labelledby="challenge">
+        <div class="brief">
+          <div><h2 id="challenge" tabindex="-1"></h2><p id="goal"></p></div>
+          <details id="sources"><summary id="source-title"></summary><div id="references"></div></details>
+        </div>
+        <div class="studio">
+          <section class="builder" aria-label="Flow editor">
+            <div class="head"><h3>Edit your flow</h3><button type="button" id="reset">Reset steps</button></div>
+            <p id="instruction">Change a rule or swap the steps, then run all three tests. <a href="#trace-heading">See current results ↓</a></p>
+            <div id="nodes"></div>
+            <button type="button" id="run"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 14 8 3 15Z" fill="currentColor"/></svg>Run 3 tests</button>
+            <p id="edits" role="status"></p>
+          </section>
+          <section class="inspector" aria-labelledby="trace-heading">
+            <div class="head"><h3 id="trace-heading" tabindex="-1">Test results</h3><span id="score" role="status"></span></div>
+            <div id="tests" role="group" aria-label="Inspect a test case"></div>
+            <div id="trace"></div><a id="return-editor" href="#nodes">Edit steps ↑</a>
+          </section>
+        </div>
+      </section>
+      <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+        <div class="head"><h2 id="evidence-title">Compare runs</h2><button id="save" type="button">Save evidence <span aria-hidden="true">↓</span></button></div>
+        <div id="compare"></div>
+        <label for="reflection" id="prompt"></label>
+        <textarea id="reflection" maxlength="360" rows="2" placeholder="Optional · Explain what changed in your own words. Leave out names and contact details." aria-describedby="privacy"></textarea>
+        <p id="privacy">Your flow and note stay in this tab until you leave or reload. Save a text copy for later. <span id="passport-note">Passport can record your test result on this device.</span></p>
+        <p id="download-status" role="status"></p>
+      </section>
+      <section id="transfer" aria-labelledby="transfer-title">
+        <div><p class="kicker">Build with a coach</p><h2 id="transfer-title">Take it into Flowise</h2><p>Use this as a map for a separate Agentflow V2 build. Ask a coach to set up any model or document store using only practice material.</p>
+        <a href="https://docs.flowiseai.com/using-flowise/agentflowv2" target="_blank" rel="noopener noreferrer">Official Agentflow V2 guide ↗</a></div>
+        <ol id="steps"></ol>
+      </section>
+    </div>
+    <dialog id="review" aria-labelledby="review-title" aria-describedby="review-text">
+      <p class="kicker">Local review · Test 3</p><h2 id="review-title">Check the draft</h2>
+      <p id="review-text">Compare the draft with the brief. Only approve the exact change requested. Nothing can be sent from this lab.</p>
+      <div id="draft"></div>
+      <div class="decisions"><button type="button" id="reject" autofocus>Request changes</button><button type="button" id="approve">Approve draft</button></div>
+      <button type="button" id="cancel">Keep waiting</button>
+    </dialog>
+  </main>
+  <footer class="wrap"><a href="/camps?project=flowise">Explore camps →</a><a href="/contact?topic=camps&amp;camp=flowise">Adults can ask about this camp ↗</a></footer>
+<script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="agent-lab" data-label="AI agent lab"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

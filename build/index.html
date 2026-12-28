@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-page="build">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d1c">
+<title>World Studio · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="description" content="Design a world on Earth or in space. Explore 21 wonders, build a city and save a 4K scene. Free to use with no sign-in.">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/build">
+<meta property="og:title" content="World Studio · Aperture School of Technology">
+<meta property="og:description" content="An interactive design studio for cities, nature and space.">
+<meta property="og:image" content="https://aperture-technology-group.pages.dev/mirage.webp">
+<link rel="icon" href="/images/aperture.svg">
+<link rel="stylesheet" href="/world.css?v=57a0682df5fe">
+<script defer src="/earth-engine.js?v=b0f5ba3e0c57"></script>
+<script defer src="/world.js?v=525af4dda0d9"></script>
+<link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head>
+<body>
+<a href="#workspace" class="skip">Skip to the editor</a>
+<header>
+  <nav aria-label="Main">
+    <a class="word" href="/"><img src="/images/aperture.svg" width="37" height="37" alt=""><span>Aperture<small>School of Technology</small></span></a>
+    <div><a href="/play">Play</a><a href="/build" aria-current="page">Build</a><a href="/technology">Learn</a><a href="/kits">Kit store</a></div>
+    <a class="book" href="/book">Book a session ↗</a>
+  </nav>
+</header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details>
+<main>
+  <div class="intro">
+    <h1>World Studio</h1>
+    <div class="intro-actions">
+      <button id="open-project" type="button">Open project</button><input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="share" type="button" aria-haspopup="dialog" class="gold">Save &amp; export <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <nav class="world-picker" aria-label="Choose a workspace">
+    <button data-mode="signal" aria-pressed="false" class="game-mode">The Last Link</button><button data-mode="earth" aria-pressed="false">Earth</button><button data-mode="city" aria-pressed="false">City</button><button data-mode="island" aria-pressed="false">Island</button><button data-mode="space" aria-pressed="false">Space</button><button data-mode="blank" aria-pressed="false">Blank map</button><button data-mode="wonders" aria-pressed="false">21 wonders</button>
+  </nav>
+  <noscript>This studio requires JavaScript. <a href="/kits">Browse the store</a>.</noscript>
+  <div class="workspace" id="workspace">
+    <section class="view" aria-label="World map">
+      <div class="viewport" id="view">
+        <canvas id="render" width="1200" height="780" aria-label="Your world. Use the buttons to rotate and choose map positions with the keyboard." tabindex="0"></canvas>
+        <canvas id="flat" width="1200" height="780" tabindex="0" aria-label="Editable map. Move with arrow keys. Enter places the selected object." hidden></canvas>
+        <div class="view-switch" role="group" aria-label="Change perspective"><button id="perspective" aria-pressed="true">3D</button><button id="plan" aria-pressed="false">Map</button></div>
+        <div class="top-actions">
+          <button type="button" id="light" aria-pressed="false" title="Change lighting">Night</button>
+          <button type="button" id="wide" title="Enlarge view" aria-label="Enlarge view" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+        <div class="compass">
+          <button id="west" aria-label="Rotate left">↶</button><button id="east" aria-label="Rotate right">↷</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="centre" aria-label="Centre view">Reset view</button>
+        </div>
+        <div class="loading" id="progress" role="status">Preparing your world…</div>
+      </div>
+      <div class="footline"><span id="place"></span><span id="cursor"></span></div>
+    </section>
+    <aside id="mission" aria-label="The Last Link challenge" hidden>
+      <div class="eyebrow">The Last Link &nbsp; / &nbsp; Fictional mission</div>
+      <h2 id="episode">A call cuts out.</h2>
+      <p id="drama">“Mom, can you hear me?” The line goes quiet. You have three satellites to reconnect five cities. Try to reach two cities with a single relay.</p>
+      <div class="mission-score"><b id="online">0 of 5 online</b><span id="supply">3 satellites left</span></div>
+      <div class="pins" id="pins" role="group" aria-label="Find a city on the globe"></div>
+      <p id="pulse" role="status" aria-live="polite">Aim between cities. Pick a region below or tap the globe to place a satellite.</p>
+      <div class="switches" id="dest" role="group" aria-label="Place or recall a satellite"></div>
+      <div id="radio" hidden><span class="eyebrow">Incoming call</span><p>“I’m here, sweetheart.”</p></div>
+      <div class="mission-controls"><button id="pull-back">Undo</button><button id="replay-signal">Restart</button><button id="to-studio" class="gold">Keep building →</button></div>
+      <details><summary>How the signal works</summary>
+       <p>This puzzle uses a round Earth and one instant in time. Each satellite is 1,400 km up and can see about 35° in any direction along the surface. A city needs one visible satellite. Rings show the horizon. We assume the relays can talk to one another and ignore terrain and interference.</p>
+       <p>Tap a city name to turn toward it. Tap the satellite’s ground position again to remove it. On a keyboard, use arrows on the globe and press Enter. Save the layout as an editable Earth project anytime.</p>
+      </details>
+    </aside>
+    <aside id="edit" aria-label="Build tools">
+      <div class="eyebrow">Build your world</div>
+      <h2 id="world-name">Earth</h2>
+      <p id="guide">Tap the map to place a pin. Drag to turn the globe.</p>
+      <div class="palette" id="palette" role="group" aria-label="Choose a material"></div>
+      <label for="scale">Height <output id="level"></output></label>
+      <input type="range" id="scale" min="1" max="6" step="1" value="3">
+      <div class="revise"><button id="undo">Undo</button><button id="redo">Redo</button><button id="restore">Start over</button></div>
+    </aside>
+    <aside id="tour" aria-label="Wonders tour" hidden>
+      <div class="collection" role="group" aria-label="Wonder collections"><button data-tour="0">Modern</button><button data-tour="1">Ancient</button><button data-tour="2">Natural</button></div>
+      <div class="panorama"><img id="panorama" alt="" width="780" height="439"><span>Imagined panorama</span></div>
+      <label for="stop"><span id="count"></span><span id="complete"></span></label>
+      <select id="stop" aria-label="Choose a wonder"></select>
+      <h2 id="challenge-title"></h2><p id="challenge"></p>
+      <div id="answers" role="group" aria-label="Select an answer"></div>
+      <p id="answer" role="status"></p>
+      <div class="revise"><button id="add">Build here</button><button id="next" class="gold">Next stop →</button></div>
+    </aside>
+  </div>
+  <p id="notice" role="status">Free to use. Your maps stay in this tab until you save them to a file.</p>
+  <section class="create-more" aria-labelledby="take-it">
+    <div><h2 id="take-it">Where will it go next?</h2><p>Move your scene into a 3D tool. Or use your design as a starting point for a coding game.</p></div>
+    <div><a href="/technology">See tools &amp; costs →</a><a href="/kits">Kits · Free, $29, $49 →</a><a href="/programs#instruction/teams">Workshop · Ask for a quote ↗</a></div>
+  </section>
+  <details><summary>Controls, data and credits</summary>
+    <p>The Last Link is an original fictional rescue mission. Its satellites are for illustration. Use the Map and 3D views to see the same placements. Opening a mission file in the studio restores your Earth layout for free building.</p>
+    <p>Choose a world, then a material. Click or tap to build. Drag to rotate, or use Map to see the whole surface. In either view, focus the canvas and press an arrow key to move one cell, then Enter to place. Switch worlds freely. This tab keeps a separate design for each of the five maps. Save each one before leaving.</p>
+    <p>The Earth grid has 72 columns and 36 rows. Each cell covers five degrees. City, Island and Blank map each use a 24 by 24 grid. Space is an imaginary moon. Map coordinates and pin placements are approximate, and landmarks are there to inspire fictional design projects. The tour uses representative points for regions, traditional sites for ancient monuments and a disputed location for the gardens.</p>
+    <p>Collections from <a href="https://world.new7wonders.com/" target="_blank" rel="noreferrer">New7Wonders of the World ↗</a>, <a href="https://nature.new7wonders.com/" target="_blank" rel="noreferrer">New7Wonders of Nature ↗</a> and <a href="https://www.history.com/articles/seven-wonders-of-the-ancient-world" target="_blank" rel="noreferrer">History’s ancient wonders list ↗</a>. Panoramas combine different places in one illustrated scene.</p>
+    <p>Earth textures from NASA Earth Observatory, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" rel="noreferrer" target="_blank">Blue Marble, July 2004 ↗</a> and <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" rel="noreferrer" target="_blank">Black Marble, 2016 ↗</a>. These are historical images. <a href="/three-license.txt">Three.js licence</a>.</p>
+  </details>
+</main>
+<footer><a href="/">Aperture School of Technology</a><a href="/privacy">Privacy</a><a href="/contact">Private support form</a></footer>
+<dialog id="export" aria-labelledby="dialog-title">
+  <div class="d-head"><h2 id="dialog-title">Save your world</h2><button id="close-dialog" aria-label="Close">×</button></div>
+  <label for="project-name">File name</label><input id="project-name" type="text" maxlength="40" value="My world" autocomplete="off">
+  <button class="file" id="save-data"><strong>Editable project</strong><small>JSON · Reopen here with Open project</small></button>
+  <button class="file" id="poster"><strong>4K artwork</strong><small>PNG · Current view in a 3840 × 2160 frame</small></button>
+  <button class="file" id="save-usd"><strong>3D scene for OpenUSD tools</strong><small>USDA · Your terrain and objects as simple shapes</small></button>
+  <p id="save-status" role="status">Everything is generated on this device. Leave contact details out of the file name.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Replace this map?</h2><p id="warning"></p>
+  <div class="revise"><button id="cancel">Keep editing</button><button id="replace" class="gold">Replace</button></div>
+</dialog>
+<script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="build" data-label="3D World Studio" data-quiet></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Skyline Robotics · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/robotics">
+  <meta name="description" content="Drive a six-wheeled delivery robot across a city rooftop or program a route with its range sensor. Play three free missions in your browser.">
+  <link rel="icon" href="/images/aperture.svg">
+  <link rel="stylesheet" href="/robotics.css?v=f3c5c4ef8e17">
+  <script defer src="/robotics.js?v=529d3cff2f1f"></script>
+<link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head>
+<body>
+  <a class="skip" href="#controls">Skip to robot controls</a>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/images/aperture.svg" width="39" height="39" alt=""><span>Aperture <small>School of Technology</small></span></a>
+      <a class="games" href="/kits">All kits</a>
+      <a class="rover" href="/rover-lab">Rover Lab <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Skyline <em>Robotics</em></h1>
+      <div id="missions" role="group" aria-label="Choose a mission">
+        <span>Missions</span>
+        <button type="button" data-mission="0" aria-label="Mission 1, Night courier" aria-pressed="true">01</button>
+        <button type="button" data-mission="1" aria-label="Mission 2, Twin relay" aria-pressed="false">02</button>
+        <button type="button" data-mission="2" aria-label="Mission 3, Last light" aria-pressed="false">03</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to drive the robot or program a route.</noscript>
+    <div id="game">
+      <section class="viewport" aria-label="Skyline delivery course">
+        <div class="field" id="view">
+          <canvas id="robot-view" width="1440" height="900" role="img" aria-label="Robot on the rooftop course" aria-describedby="board-text"></canvas>
+          <div class="camera" role="group" aria-label="Camera">
+            <button type="button" data-camera="deck" aria-pressed="true">Deck</button>
+            <button type="button" data-camera="pilot" aria-pressed="false">Chase</button>
+            <button type="button" data-camera="map" aria-pressed="false">Map</button>
+          </div>
+          <button type="button" id="expand" title="Expand game" aria-label="Expand game" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          </button>
+          <div id="brief" hidden><span id="ribbon"></span><strong id="score"></strong></div>
+        </div>
+        <dl class="telemetry">
+          <div><dt>Robot</dt><dd id="position">B5</dd></div>
+          <div><dt>Heading</dt><dd id="direction">North</dd></div>
+          <div><dt>Clear ahead</dt><dd id="range">4 tiles</dd></div>
+          <div><dt>Cells</dt><dd id="cells">0 / 1</dd></div>
+          <div><dt>Moves</dt><dd id="moves">0</dd></div>
+        </dl>
+      </section>
+      <section id="controls" aria-labelledby="title" tabindex="-1">
+        <div class="intro">
+          <div class="eyebrow"><span id="mission">Mission 01</span><span aria-hidden="true"> / </span><span id="personal">Target 9 moves</span></div>
+          <h2 id="title">Night courier</h2>
+          <p id="goal">Collect the gold cell at B3. Dock on E1 facing north.</p>
+        </div>
+        <div class="mode" role="group" aria-label="Control mode">
+          <button type="button" id="mode-drive" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M4 11h16m-8 1v9"/></svg>Drive</button>
+          <button type="button" id="mode-code" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code</button>
+        </div>
+        <div id="workbench">
+          <div id="pad" role="group" aria-label="Robot commands">
+            <button type="button" data-action="F" aria-keyshortcuts="ArrowUp w"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg><span>Forward</span><kbd>F</kbd></button>
+            <button type="button" data-action="L" aria-keyshortcuts="ArrowLeft a"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 21v-5a7 7 0 0 0-7-7H3m6-6L3 9l6 6"/></svg><span>Left</span><kbd>L</kbd></button>
+            <button type="button" data-action="R" aria-keyshortcuts="ArrowRight d"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21v-5a7 7 0 0 1 7-7h10m-6-6 6 6-6 6"/></svg><span>Right</span><kbd>R</kbd></button>
+            <button type="button" data-action="B" aria-keyshortcuts="ArrowDown s"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg><span>Reverse</span><kbd>B</kbd></button>
+            <button type="button" data-action="S" aria-describedby="sensor-desc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9a14 14 0 0 1 20 0M5 13a10 10 0 0 1 14 0m-11 4a5.7 5.7 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/></svg><span>Sensor drive</span><kbd>S</kbd></button>
+          </div>
+          <div id="console" hidden>
+            <label for="program">Route <span id="step-count">0 / 60</span></label>
+            <textarea id="program" rows="2" maxlength="160" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="code-guide" placeholder="Tap above or type commands"></textarea>
+            <p id="code-guide">F2 moves two tiles. B reverses. L and R turn 90°. S uses the sensor.</p>
+            <div class="program-actions">
+              <button id="remove" type="button">Undo</button><button id="step" type="button">Step</button><button id="run" type="button">Run</button>
+            </div>
+          </div>
+          <p id="drive-tip">Use the arrow keys or tap the controls. Left and right turn the robot 90°.</p>
+        </div>
+        <div id="result" hidden>
+          <p id="award"></p>
+          <div id="recap" hidden>
+            <div><span id="recap-label">Your drive in code</span><code id="route-source"></code></div>
+            <button type="button" id="try-code">Edit route</button>
+          </div>
+          <button type="button" id="next">Next mission →</button>
+        </div>
+        <div id="status" role="status" aria-atomic="true"></div>
+        <div class="utility">
+          <button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset</button>
+          <button id="replay" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 5l11 7-11 7z"/></svg>Replay</button>
+          <button id="clear" type="button" hidden>Clear code</button>
+          <a href="#how" id="help">How to play</a>
+        </div>
+      </section>
+    </div>
+    <section class="notes" aria-label="Game guide">
+      <details id="how">
+        <summary>How to drive and dock</summary>
+        <p>Each forward or reverse command moves one tile. Left and right turn in place. Drive with the buttons, arrow keys or W, A, S and D. Switch to Map for a north-up view of the roof.</p>
+        <p>Pick up a gold cell by driving onto its tile. Collect every cell, then reach the turquoise landing pad. Turn in place to match the arrow on the pad.</p>
+        <p id="sensor-desc"><b>Sensor drive</b> moves forward to the next cell or dock. It stops before a vent or the edge of the roof. Clear ahead counts the unobstructed tiles in front of the robot.</p>
+        <p id="perspective-tip">Drag the deck to rotate the camera. Tap Deck to restore the original view. Choose Chase for a close-up.</p>
+      </details>
+      <details id="commands">
+        <summary>Programming the robot</summary>
+        <p>Switching modes restarts the drive. Your code stays until you clear it or change missions.</p>
+        <p>Switch to Code and tap a button to add its letter. Type a number after a command to repeat it up to nine times.</p>
+        <p><b>F</b> forward · <b>B</b> reverse · <b>L</b> left · <b>R</b> right · <b>S</b> sensor drive.</p>
+        <p><b>F2 R</b> means two tiles forward, then a right turn. Step runs one command. Run starts at the launch tile and executes the route until docking, a blocked move or the end of the code.</p>
+        <p>After a delivery in Drive, choose Edit route to see up to 60 successful moves as code. A sensor drive becomes one forward move per tile. Can you program a shorter route?</p>
+      </details>
+      <details id="coordinates">
+        <summary>Course coordinates</summary>
+        <p id="board-text"></p>
+        <p id="course-details"></p>
+        <pre id="ascii"></pre>
+        <p>▲ ► ▼ ◄ robot · ◆ cell · # vent · ◎ dock · · empty tile</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/kits">Explore all kits →</a><a href="/rover-lab">Try Rover Lab ↗</a></footer>
+<script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="robotics" data-label="Skyline Robotics" data-quiet></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

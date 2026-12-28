@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curriculum graph · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/graph-engine">
+<meta name="description" content="See how projects, skills and course requirements fit together. Try five sample decisions with fictional data.">
+<link rel="icon" href="/images/aperture.svg">
+<link rel="preload" as="font" type="font/woff2" href="/dm-sans.woff2" crossorigin>
+<style>
+@font-face{font-family:DM;src:url('/dm-sans.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#091321;--panel:#101e32;--edge:#2b4059;--paper:#f4f7fc;--soft:#b4c6dc;--mint:#78ebc5;--gold:#ffda92;--blue:#91c5ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;color:var(--paper);background:linear-gradient(145deg,#142d46,transparent 490px),var(--ink);font:16px/1.48 DM,system-ui,sans-serif}
+button,select{cursor:pointer;color:inherit;font:inherit;min-height:44px;border:1px solid var(--edge);border-radius:11px;background:#172a43;padding:9px 13px}
+select{font-weight:600;max-width:100%;width:100%;text-overflow:ellipsis}
+a{color:var(--blue);text-underline-offset:.23em}
+a:hover{color:var(--paper)}
+button:hover,select:hover{background:#203a56}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-100px;background:var(--ink);padding:8px}
+.skip:focus{top:12px;z-index:1}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.mark,.intro,.stats,.row,.status,.controls,.key,.api,.relation{display:flex;align-items:center;gap:16px}
+header,footer,.intro,.row,.controls{justify-content:space-between}
+header,footer{padding:22px 0;flex-wrap:wrap;font-size:15px}
+header{border-bottom:1px solid var(--edge)}
+.mark{gap:9px;font-size:23px;letter-spacing:-.05em;font-weight:750;color:var(--paper);text-decoration:none}
+header .row{flex-wrap:wrap}
+.status{gap:7px;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.status:before{content:'';display:block;flex:none;width:8px;height:8px;background:var(--gold);border-radius:50%}
+.status[data-store="d1"]:before{background:var(--mint);box-shadow:0 0 10px #78ebc577}
+.status[data-store="bundled"]:before{background:var(--blue)}
+.intro{padding:38px 0 32px;align-items:flex-end}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(36px,4.5vw,56px)}
+.intro p{margin-top:10px}
+p{color:var(--soft)}
+.stats{margin:0;gap:28px}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dt,.caps{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.stats dd{margin:0;font-size:32px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:30px;align-items:start}
+aside{padding:16px 0}
+#views button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;font-size:15px;border:0;background:transparent;color:#d4e2f5;margin-bottom:3px}
+#views button span{font:12px var(--mono);color:var(--soft)}
+#views button:hover{background:var(--panel)}
+#views button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:750}
+#views button[aria-pressed=true] span{color:#57431b}
+#views .caps{margin:0 0 12px 12px}
+#views button+.caps{border-top:1px solid var(--edge);margin-top:18px;padding-top:24px}
+#picker{display:none}
+article{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:22px;overflow:hidden}
+.top,.bottom{padding:26px}
+.controls>div{flex:1}
+.controls label{width:min(45%,330px);min-width:0}
+.controls .caps,#picker .caps{display:block;margin-bottom:6px}
+#mode{color:var(--mint)}
+#mode.demo{color:var(--gold)}
+h2{font-size:clamp(25px,3vw,34px)}
+#explanation{margin-top:14px;max-width:75ch}
+#decision{margin-top:15px;padding:12px 15px;border-radius:10px;background:#203a4d;color:#ecfff7;border-left:4px solid var(--mint)}
+#decision strong{color:var(--mint)}
+#projection,.orbitControls{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 10px 0}
+#projection button[aria-pressed="true"]{color:var(--ink);background:var(--mint);font-weight:650}
+#orbit{width:min(94%,620px);margin:16px auto;text-align:center;overflow-wrap:anywhere}
+#orbitScene{display:block;width:100%;max-width:560px;margin:auto}
+#orbitPick{display:block;margin-top:6px}
+#orbitRelationship{margin-top:12px}
+.orbitControls{padding:0 0 15px}
+.orbitControls input{min-width:0;flex:1;accent-color:var(--mint);min-height:44px}
+#plot{background-color:#091828;background-image:radial-gradient(#22384c 1px,transparent 1px);background-size:18px 18px;border-block:1px solid var(--edge)}
+.tree{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,11%,90px);align-items:center;padding:28px clamp(12px,5%,40px);max-width:840px;min-height:214px;margin:auto}
+.tree[data-layers="1"]{grid-template-columns:minmax(0,300px);justify-content:center}
+.tree[data-layers="3"]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:7%}
+.tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tree>div{display:grid;gap:10px;min-width:0}
+.vertex{padding:13px 16px;color:var(--paper);border-radius:14px;background:#152940;border:1px solid #40566e;border-top:3px solid var(--dot);overflow-wrap:anywhere;text-decoration:none;line-height:1.25;min-width:0}
+.vertex small{display:block;font-size:13px;color:var(--dot);margin-bottom:4px}
+.vertex strong{font-size:16px;letter-spacing:-.01em}
+a.vertex:hover,a.vertex:focus-visible{background:#203851;border-color:var(--dot)}
+a.vertex strong:after{content:' ↗';font-size:12px;color:var(--dot)}
+.pivot .vertex{background:#1c3047;border:2px solid var(--dot)}
+.pivot strong{font-size:19px}
+@media (min-width:941px) and (max-width:1020px),(max-width:720px){
+ .tree[data-layers="3"]{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px;column-gap:10%}
+ .tree[data-layers="3"] .pivot{grid-column:1;grid-row:1/3}
+ .tree[data-layers="3"] .sources,.tree[data-layers="3"] .targets{grid-column:2}
+ .tree[data-layers="3"] .sources{align-self:end}
+ .tree[data-layers="3"] .targets{align-self:start}
+}
+@media (max-width:520px){
+ .tree{padding:22px 10px}
+ .vertex{padding:10px 8px;border-radius:10px;font-size:14px}
+ .vertex strong,.pivot strong{font-size:14px}
+ .vertex small{font-size:12px}
+}
+.key{flex-wrap:wrap;gap:7px 22px;font-size:13px;color:var(--soft);padding:0 24px 15px;justify-content:center}
+.key span:before{display:inline-block;content:'';width:9px;height:9px;background:var(--dot);border-radius:3px;margin-right:6px}
+h3{font-size:20px;letter-spacing:-.02em}
+#caption{font-size:14px;margin:5px 0 16px}
+.relation{border-top:1px solid var(--edge);padding:12px 0;font-size:15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,auto) minmax(0,1fr);overflow-wrap:anywhere}
+.relation span:nth-child(2){color:var(--soft);font-size:14px;text-align:center}
+.relation span:last-child{color:var(--mint);text-align:right}
+.relation.warn span:last-child{color:var(--gold)}
+.api{flex-wrap:wrap;margin-top:18px;font-size:14px}
+details{margin-top:16px;border-top:1px solid var(--edge);padding-top:14px}
+summary{cursor:pointer;color:var(--blue);font-size:15px;min-height:32px}
+pre{margin:12px 0 0;background:#081322;color:#d5e6f7;padding:16px;border-radius:10px;max-height:350px;overflow:auto;font:13px/1.6 var(--mono)}
+#problem,#loading,noscript{display:block;padding:24px}
+#problem button{margin-top:14px}
+footer{margin-top:32px;border-top:1px solid var(--edge);color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:940px){
+ .shell{grid-template-columns:minmax(0,1fr);gap:16px}
+ #views{display:none}#picker{display:block}aside{padding:0}
+ .intro{align-items:start;flex-direction:column;padding:26px 0 18px}
+ .stats dd{font-size:23px}
+}
+@media(max-width:600px){
+ .controls{align-items:stretch;flex-direction:column;gap:12px}
+ .controls label{width:100%}
+ .top,.bottom{padding:18px}
+ .stats{width:100%;justify-content:space-between;gap:8px}
+ .stats dt{font-size:10px}
+ header .row{gap:6px 14px}
+ .relation{font-size:14px;gap:4px;grid-template-columns:1fr}
+ .relation span:nth-child(2),.relation span:last-child{text-align:left}
+ .key{padding-inline:10px}
+ footer{font-size:14px}
+}
+</style>
+<script defer src="/camps-data.js"></script>
+<script defer src="/engine-cytoscape.js"></script>
+<script defer src="/graph-orbit.js?v=1"></script>
+<script defer src="/graph-inspector.js?v=orbit1"></script>
+</head>
+<body>
+<a href="#explore" class="skip">Skip to graph</a>
+<header>
+  <a class="mark" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+  <div class="row"><span id="status" class="status" role="status">Connecting to curriculum</span><a href="/school-map">My learning map ↗</a></div>
+</header>
+<main>
+  <section class="intro" aria-label="Public curriculum overview">
+    <div><h1>Curriculum graph</h1><p>See what a project teaches and what opens next.</p></div>
+    <dl class="stats">
+      <div><dt>Courses</dt><dd id="courses">–</dd></div>
+      <div><dt>Checks</dt><dd id="checks">–</dd></div>
+      <div><dt>Nodes</dt><dd id="nodes">–</dd></div>
+      <div><dt>Links</dt><dd id="links">–</dd></div>
+    </dl>
+  </section>
+  <div class="shell" id="explore" tabindex="-1">
+    <aside aria-label="Graph views">
+      <nav id="views" aria-label="Choose a view"></nav>
+      <label id="picker"><span class="caps">Graph view</span><select id="view"></select></label>
+    </aside>
+    <article aria-label="Selected view" aria-busy="true">
+      <noscript>Enable JavaScript to select a view or <a href="/api/graph">open the public curriculum data</a>.</noscript>
+      <div class="top" id="control" hidden>
+        <div class="controls">
+          <div><span class="caps" id="mode"></span><h2 id="title"></h2></div>
+          <label><span class="caps" id="subject"></span><select id="choice"></select></label>
+        </div>
+        <div aria-live="polite"><p id="explanation"></p><p id="decision" hidden></p></div>
+      </div>
+      <p id="loading" role="status" hidden>Loading curriculum…</p>
+      <div id="problem" role="alert" hidden><p>The curriculum service didn’t return a usable result. No progress was changed.</p><button type="button" id="reload">Try again</button></div>
+      <div id="result" hidden>
+        <div id="plot" role="group" aria-label="Connections. Select a linked node to explore it."><div id="projection" role="group" aria-label="Diagram view" hidden>
+          <button type="button" id="flatMode" aria-pressed="true">Flat map</button>
+          <button type="button" id="orbitMode" aria-pressed="false">3D orbit</button>
+        </div>
+        <div id="drawing"></div>
+        <div id="orbit" hidden>
+          <strong id="orbitHub"></strong>
+          <svg id="orbitScene" viewBox="0 0 640 448" aria-hidden="true" focusable="false"></svg>
+          <div class="orbitControls"><label for="orbitAngle">Rotate</label><input type="range" id="orbitAngle" min="-180" max="180" value="0" step="5" aria-label="Rotate graph in degrees"><button type="button" id="orbitReset">Reset</button></div>
+          <label for="orbitPick">Select a connection to bring it forward</label><select id="orbitPick"></select>
+          <p id="orbitRelationship" role="status"></p>
+        </div><div class="key" id="legend"></div></div>
+        <div class="bottom">
+          <h3 id="evidence"></h3><p id="caption"></p>
+          <div id="rows"></div>
+          <details><summary>View the JSON response</summary><pre id="raw" tabindex="0" aria-label="JSON response"></pre></details>
+          <div class="api"><a id="request" href="/api/graph">Open this API response ↗</a><a href="/graph-core.js">Engine source ↗</a></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+<footer><span>Public curriculum and fictional examples only. No student records.</span><div class="row"><a href="/api/graph/status">Database counters ↗</a><a href="/api/graph">Full graph ↗</a></div></footer>
+<script defer src="/site-paths.js?v=64d24b95711e" data-route="graph-engine" data-label="Curriculum graph" data-quiet></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

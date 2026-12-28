@@ -1,0 +1,31 @@
+.journey{margin:32px auto 55px;font:16px/1.5 "DM Sans",Helvetica,sans-serif;color:#151f21}
+.journey header,.jTools,.jPick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.journey h2,.journey h3,.journey h4{font:700 clamp(28px,4vw,46px)/1.08 "DM Sans",Helvetica,sans-serif;letter-spacing:-.045em;margin:0}
+.journey .jPick{justify-content:flex-start;margin:22px 0}
+.journey button{background:#e6e8e7;border:0;border-radius:30px;padding:11px 16px;font:600 15px "DM Sans",sans-serif;color:#182124;cursor:pointer;margin-right:3px}
+.journey button[aria-pressed=true]{background:#101716;color:#ffe468}
+.jHero{display:grid;grid-template-columns:42% 1fr;background:#101716;color:white;overflow:hidden;border-radius:26px}
+.jHero>div{background:url(/projects.jpg) left center/300% 100%;min-height:295px}
+.jHero[data-key=interview]>div{background-position:center}
+.jHero[data-key=operations]>div{background-position:right}
+.jHero[data-key=launch]>div{background:url(/causeway.webp) center/cover}
+.jHero[data-key=rover]>div{background:url(/brickworks.webp) center/cover}
+.journey .jHero article{padding:clamp(22px,4vw,58px);align-self:center}
+.journey small{font:700 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.1em;color:#14614f}
+.journey .jHero small,.journey .jHero strong{color:#ffe468}
+.journey .jHero h3,.journey .jHero p{margin:16px 0;color:white}
+.journey .jHero p{font-size:20px}
+.jTools{margin:22px 0}
+.jSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.jSteps article,.jSteps>div{padding:20px;border:1px solid #cbd4cf;border-radius:17px;background:white}
+.jSteps article{display:flex;flex-direction:column;position:relative;border-top:5px solid #bbc6c4}
+.jSteps:not(.board)>article+article:before{content:'→';position:absolute;left:-22px;top:40%;border-radius:50%;background:#151f21;color:white;text-align:center;width:28px}
+.jSteps .current{border-top-color:#e6bb00}.jSteps .finished{border-top-color:#007555;background:#edfaf2}
+.journey h4{font-size:23px;margin-top:12px}
+.jSteps article p{flex:1;font-size:16px}
+.jSteps label{display:flex;gap:8px;align-items:center;margin-top:20px;cursor:pointer}
+.jSteps label input{width:20px;height:20px;accent-color:#00684e}
+.jSteps>div{background:#e9eeeb;padding:12px}.jSteps>div article{margin-top:12px}
+.journey footer{margin-top:20px}
+#catalog,#pathways{scroll-margin-top:110px}
+@media(max-width:800px){.jHero,.jSteps{grid-template-columns:1fr}.jHero>div{min-height:0;aspect-ratio:1.45;background-size:300% auto}.jSteps:not(.board)>article+article:before{content:'↓';top:-24px;left:48%}.journey .jPick{gap:6px}.journey button{font-size:14px;padding:10px}}

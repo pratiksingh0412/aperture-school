@@ -1,0 +1,218 @@
+@font-face{font-family:"DM Sans";src:url("/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Instrument;src:url("/serif-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#08152b;--paper:#fbfaf6;--line:#d8d8d0;--quiet:#455369;--gold:#ffdb91;--gilt:#7e5218;--shadow:0 9px 24px -16px #09132835;--radius:22px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,dl,dt,dd,pre{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;font-weight:660;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+a,button,summary{touch-action:manipulation}
+button,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:9px 15px;line-height:1.18;cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;font-weight:660}
+button:disabled{opacity:.52;cursor:default}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}
+button:active:not(:disabled){transform:translateY(1px)}
+button svg{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #006bb1;outline-offset:3px}
+.skip{position:absolute;left:10px;top:-140px;z-index:5;background:white;padding:12px}
+.skip:focus{top:10px}
+.wrap{width:min(93vw,clamp(1170px,90vw,2440px));margin-inline:auto}
+.masthead{border-bottom:1px solid var(--line);background:#fffefd}
+nav,.brand,.rover,.heading,#missions,.camera,.mode,.utility,.intro .eyebrow,.program-actions,summary,footer{display:flex;align-items:center}
+nav{gap:26px;min-height:71px}
+nav a,footer a,.utility a{display:inline-flex;min-height:44px;align-items:center}
+.brand{margin-right:auto;gap:9px;font-size:27px;letter-spacing:-.057em;line-height:1;font-weight:745}
+.brand small{display:block;font-size:9px;text-transform:uppercase;white-space:nowrap;letter-spacing:.061em;line-height:1.5;margin-top:3px}
+.brand:hover{text-decoration:none}
+.rover{padding:9px 18px;gap:12px;border-radius:28px;background:var(--ink);color:#fff;font-size:15px}
+.rover span{color:var(--gold);font-size:17px}
+.heading,#missions,.utility,summary,footer{justify-content:space-between}
+.heading{gap:16px;margin:clamp(20px,2.1vw,36px) 0}
+h1{font-size:clamp(40px,4.2vw,76px);line-height:1.08;font-weight:665;letter-spacing:-.061em}
+h1 em{font:400 1.1em/.95 Instrument,Georgia,serif;letter-spacing:-.031em;color:#79501f}
+#missions{gap:8px;font-size:15px;font-weight:650}
+#missions span{margin-right:7px}
+#missions button{padding-inline:10px;border-radius:50%;font-variant-numeric:tabular-nums}
+#missions [aria-pressed=true],.mode [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff9e8}
+#missions button.done{position:relative;background:#fff2d3;border-color:#c49b61;color:#613e0d}
+#missions button.done:after{position:absolute;content:"✓";font:700 11px/1 system-ui,sans-serif;right:-4px;top:-4px;display:grid;place-items:center;border-radius:50%;color:white;background:#086358;width:16px;height:16px;border:1px solid var(--paper)}
+#missions .done[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+#game{display:grid;grid-template-columns:minmax(0,1.91fr) minmax(370px,1fr);gap:clamp(15px,1.5vw,28px);align-items:stretch}
+.viewport,#controls{min-width:0;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden}
+.viewport{display:flex;flex-direction:column;color:#f5f7ff;background:#07142b}
+.field{position:relative;isolation:isolate;background:#091326;flex:1;min-height:clamp(485px,37vw,1150px);overflow:hidden}
+#robot-view{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+#robot-view:active{cursor:grabbing}
+.camera,#expand{position:absolute;top:15px;color:#fff9e9;background:#081327eb;border:1px solid #f9efdb45;border-radius:15px}
+.camera{left:15px;padding:3px;gap:2px}
+.camera button{font-size:14px;min-height:39px;padding:8px 15px;background:transparent;border:0;color:inherit}
+.camera button[aria-pressed=true]{color:#131c32;background:linear-gradient(115deg,#ffedc4,#f6c36e)}
+#expand{right:15px;width:46px;height:46px;padding:0}
+.viewport :focus-visible{outline-color:var(--gold)}
+#brief{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;max-width:94%;background:#081326f2;color:var(--gold);border:1px solid #f4cb83bb;box-shadow:0 2px 30px #0b152e7a;border-radius:18px;padding:10px 24px;pointer-events:none;text-align:center}
+#brief span{font-size:12px;text-transform:uppercase;font-weight:690;letter-spacing:.09em}
+#brief strong{font-size:22px;letter-spacing:-.025em;line-height:1.25}
+.telemetry{display:grid;grid-template-columns:.8fr 1fr 1.2fr .85fr .8fr;padding:19px 0 21px;border-top:1px solid #ffffff20;background:linear-gradient(120deg,#101f36,#081123)}
+.telemetry div{text-align:center;padding-inline:5px;border-left:1px solid #ffffff21}
+.telemetry div:first-child{border:0}
+.telemetry dt{font-size:14px;color:#c6d3e8;font-weight:500;line-height:1.2;margin-bottom:4px}
+.telemetry dd{font-size:clamp(18px,1.54vw,29px);font-weight:640;letter-spacing:-.025em;line-height:1.2;font-variant-numeric:tabular-nums}
+#range,#cells{color:var(--gold)}
+#controls{padding:clamp(19px,2vw,34px);display:flex;flex-direction:column;gap:15px;background:white;border:1px solid var(--line);justify-content:center}
+.eyebrow{gap:9px;color:var(--gilt);font-size:13px;font-weight:680;letter-spacing:.015em}
+h2{font-size:clamp(26px,2.45vw,43px);font-weight:670;line-height:1.12;letter-spacing:-.047em;margin:6px 0 8px}
+#goal{color:#33435a;text-wrap:pretty}
+.mode{padding:4px;gap:3px;border-radius:15px;background:#eeefed}
+.mode button{flex:1;font-size:15px;background:transparent;border:1px solid transparent}
+.mode button[aria-pressed=true] svg{color:var(--gold)}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pad button{flex-direction:column;gap:5px;color:#10223b;font-size:14px;min-width:0;min-height:68px;padding:9px 5px;border:1px solid #c4cbd2;box-shadow:0 3px 0 #e2e6e9}
+#pad button:hover{border-color:#72849c;background:#eff4fa}
+#pad button.pressed{background:#e6f6ff;box-shadow:0 0 0 2px #367690}
+#pad svg{width:23px;height:23px}
+#pad [data-action=S]{flex-direction:row;grid-column:span 2;color:#674117;border-color:#dbc08b;background:linear-gradient(110deg,#fff6db,#ffda93);box-shadow:0 3px 0 #eedab1}
+kbd{display:none;font:700 13px/1.1 "DM Sans",sans-serif}
+.coding #pad{display:flex;gap:6px;flex-wrap:wrap}
+.coding #pad button{flex:1;flex-direction:row;min-height:46px;gap:3px;padding-inline:4px}
+.coding #pad svg{width:18px;height:18px}
+.coding #pad kbd{display:inline}
+.coding #pad button>span{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#drive-tip,#code-guide{font-size:14px;line-height:1.43;color:var(--quiet);margin-top:13px;text-wrap:pretty}
+#console label{display:flex;justify-content:space-between;margin:13px 0 5px;font-size:14px;font-weight:640}
+#program{display:block;width:100%;padding:10px 12px;line-height:1.38;font-size:16px;resize:vertical;min-height:60px;max-height:160px;border:1px solid #a4afbe;border-radius:11px;background:#f7f9fb;letter-spacing:.04em}
+#program[aria-invalid=true]{border-color:#ae2d1d}
+#program::placeholder{font-size:14px;color:#617084;letter-spacing:0}
+#code-guide{margin:7px 0 10px;font-size:13px}
+.program-actions{gap:7px}
+.program-actions button{flex:1;font-size:15px;min-width:0}
+#run,#next{background:var(--ink);color:var(--gold);border-color:var(--ink);min-height:46px}
+#run{flex:1.45}
+#result{border-top:1px solid var(--line);padding-top:16px}
+#next{margin-top:16px;width:100%}
+#recap{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f5f8;color:#12233a;border-radius:13px;padding:9px 10px 9px 14px}
+#recap>div{min-width:0}
+#recap-label{display:block;color:#475773;font-weight:650;font-size:13px}
+#route-source{display:block;margin-top:3px;font:bold 15px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+#try-code{font-size:14px;flex:none;padding-inline:11px}
+.completed #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#status{background:#f0f4f8;border-radius:13px;color:#28415c;padding:12px 15px;font-size:15px;font-weight:530;line-height:1.4;text-wrap:pretty}
+#status[data-tone=good]{background:#e4f7ef;color:#124c3f}
+#status[data-tone=warn]{background:#fff0d6;color:#6b3d09}
+.utility{gap:4px 11px;border-top:1px solid var(--line);flex-wrap:wrap;padding-top:4px;margin-bottom:-10px}
+.utility button,.utility a{font-size:14px;border:0;gap:6px;background:transparent;padding:6px 0}
+.utility button:hover:not(:disabled){box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.utility svg{width:17px;height:17px}
+#help{color:#614311;text-decoration:underline;margin-left:auto}
+.coding #help{display:none}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:24px 0 32px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;min-height:58px;font-weight:670;font-size:17px;line-height:1.25;gap:10px}
+summary:after{content:"+";color:#815824;font-weight:450;font-size:23px}
+details[open]>summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+details p,pre{color:var(--quiet);font-size:15px;line-height:1.5;margin-bottom:13px}
+pre{background:#edf2f6;font:600 16px/1.56 ui-monospace,monospace;border-radius:12px;padding:12px 15px}
+footer{font-size:15px;padding:15px 0 30px;border-top:1px solid var(--line)}
+#game.expanded,#game:fullscreen{position:fixed;z-index:7;inset:0;width:100%;height:100%;max-width:none;background:var(--ink);padding:10px;overflow:auto;grid-template-columns:minmax(0,1fr) clamp(330px,26vw,560px)}
+.expanded .field,#game:fullscreen .field{min-height:clamp(475px,72vh,2050px)}
+.expanded #help,#game:fullscreen #help{display:none}
+body.locked{overflow:hidden}
+@media(min-width:1650px){
+  .masthead nav{min-height:86px}
+  #controls{gap:21px;font-size:clamp(18px,1.05vw,25px)}
+  #pad button,#drive-tip,#code-guide,#status,.mode button,.utility button,.utility a,.eyebrow,.telemetry dt{font-size:clamp(16px,.95vw,21px)}
+  #pad button{min-height:clamp(70px,4vw,105px)}
+  .camera button,.program-actions button{font-size:18px;min-height:48px}
+  .telemetry{padding-block:25px}
+  .heading{margin-block:34px}
+}
+@media(max-width:1040px){
+  #game{grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr)}
+  #controls{padding:17px;gap:12px}
+  #goal{font-size:15px}
+  .telemetry dt{font-size:12px}
+  .telemetry dd{font-size:17px}
+  .telemetry{padding-block:15px}
+  .field{min-height:450px}
+  .camera{left:11px;top:11px}
+  #expand{top:11px;right:11px}
+  .camera button{padding-inline:12px}
+}
+@media(max-width:835px){
+  .wrap{width:min(680px,94vw)}
+  nav{gap:14px;min-height:61px}
+  .brand{font-size:22px;gap:7px}
+  .brand img{width:32px;height:32px}
+  .brand small{font-size:8px}
+  .heading{gap:12px;margin:16px 0}
+  h1{font-size:clamp(31px,6vw,44px)}
+  #missions span{display:none}
+  #game,#game.expanded,#game:fullscreen{grid-template-columns:minmax(0,1fr);gap:12px}
+  .field,#game.expanded .field,#game:fullscreen .field{min-height:auto;aspect-ratio:1.48}
+  .viewport,#controls{border-radius:17px}
+  .camera{left:8px;top:8px;padding:2px}
+  .camera button{font-size:13px;padding-inline:11px;min-height:38px}
+  #expand{right:8px;top:8px;min-height:44px;width:44px;height:44px}
+  .telemetry{padding-block:12px}
+  #controls{gap:12px}
+  #pad{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #pad button,#pad [data-action=S]{min-height:55px;font-size:13px;gap:4px;padding:6px 0}
+  #pad [data-action=S]{grid-column:auto;flex-direction:column}
+  #pad svg{width:20px;height:20px}
+  #drive-tip{margin-top:11px}
+  .coding.executing #pad,.coding.executing #code-guide,.coding.executing #program,
+  .coding.executing #replay,.coding.executing #clear,.coding.executing #remove,.coding.executing #step{display:none}
+  .coding.executing #console label{margin-block:0 8px}
+  .coding.executing #run:disabled{display:none}
+  .notes{grid-template-columns:1fr;gap:0;margin:18px 0 22px}
+  #status{padding:10px 13px;font-size:14px}
+  #brief{bottom:5%;padding:9px 18px}
+  #brief strong{font-size:18px}
+  #brief span{font-size:11px}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 24px)}
+  .games{display:none}
+  .rover{font-size:13px;padding-inline:12px;gap:6px}
+  h1{font-size:clamp(24px,6.6vw,34px)}
+  #missions{gap:5px}
+  #missions button{min-width:38px;min-height:42px;padding:6px;font-size:14px;border-radius:13px}
+  .heading{margin:12px 0;gap:6px}
+  .field,#game.expanded .field,#game:fullscreen .field{aspect-ratio:1.16}
+  .telemetry{padding-block:10px}
+  .telemetry div{padding-inline:2px}
+  .telemetry dt{font-size:11px}
+  .telemetry dd{font-size:15px}
+  #controls{padding:14px;gap:10px}
+  h2{font-size:23px;margin-block:4px}
+  #goal{font-size:14px}
+  .eyebrow{font-size:12px}
+  #pad button,#pad [data-action=S]{font-size:12px}
+  #pad button[data-action=S] span{font-size:0}
+  #pad button[data-action=S] span:after{content:"Sensor";font-size:12px}
+  .mode button{font-size:14px}
+  #drive-tip{font-size:13px}
+  .utility button,.utility a{font-size:13px}
+  #game.expanded,#game:fullscreen{padding:6px;gap:6px;align-content:start}
+}
+@media(max-width:360px){
+  .brand{font-size:21px;gap:6px}
+  .brand small{font-size:7px}
+  .brand img{width:28px;height:28px}
+  .heading h1{max-width:51%;font-size:24px}
+  #missions button{min-width:36px;min-height:40px}
+  #controls{padding:11px}
+  #pad{gap:4px}
+  #pad button,#pad [data-action=S],#pad button[data-action=S] span:after{font-size:11px}
+  .telemetry dt{font-size:10.5px}
+  .telemetry dd{font-size:14px}
+  .utility{gap:4px 7px}
+  .utility button,.utility a{font-size:12px}
+  footer{font-size:13px}
+}
+@media(max-height:540px) and (min-width:690px) and (max-width:940px){
+  #game.expanded,#game:fullscreen{grid-template-columns:minmax(0,1fr) 320px}
+  #game.expanded .field,#game:fullscreen .field{aspect-ratio:auto;min-height:370px}
+}
+@media print{.mode,#workbench,.utility,.camera,#expand,.intro .eyebrow{display:none}}

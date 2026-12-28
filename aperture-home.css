@@ -1,0 +1,38 @@
+@media(max-width:580px){
+main{padding:12px}
+}
+:root{--green:#123e34;--paper:#f9f7ef;--line:#d6ddcf;--sage:#e4eddb;--gold:#fae6af}
+body{color:#173c31;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header nav,main,footer div{max-width:1240px}
+button,.button{font-weight:620;transition:filter .16s ease,box-shadow .16s ease}
+a{text-underline-offset:3px}
+:root{--green:#123c32;--paper:#f7f8f4;--line:#d6dfd5;--sage:#e8f1de;--lime:#d6f579;--gold:#e4efb7}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--green);background:var(--paper);-webkit-font-smoothing:antialiased}
+body>header{background:var(--paper);color:var(--green);border-bottom:1px solid var(--line)}
+body>header nav,body>main,body>footer>div{max-width:1280px;padding-inline:clamp(17px,4.4vw,68px)}
+h1,h2,h3,.lab-toolbar>strong{font-family:inherit;letter-spacing:-.035em}
+body>footer{margin-top:50px}
+:root{--shop-fg:#123c32;--shop-line:#d6dfd5;--shop-cream:#fafbf7;--shop-leaf:#27634b}
+#product-detail{background:#fff;color:var(--shop-fg);width:min(528px,100%);height:100dvh;max-width:100%;max-height:100dvh;margin:0 0 0 auto;box-sizing:border-box;border:none;padding:0;overscroll-behavior:contain;border-radius:0;box-shadow:-20px 0 42px #0c211626}
+@media(max-width:740px){
+#product-detail{border-radius:18px 18px 0 0;max-height:94dvh;height:auto;margin:auto auto 0;width:100%}
+}
+body>header{position:relative;z-index:3}
+/* The site loads its licensed web font for served pages. Local files use the system typeface. */
+:root{--ap-type:"DM Sans",-apple-system,BlinkMacSystemFont,Arial,sans-serif;--ap-deep:#0a3034;--ap-accent:#d8fa86;--ap-slate:#435f5b}
+body,header nav a.brand,button,input,textarea,select,:is(.delivery,.pace,.pf) :is(button,.button),.create-band .button,.pace :is(input:not([type=checkbox]),textarea,select),.pf-fields input,.pf-fields textarea,.studio-label{font-family:var(--ap-type)}
+/* Customer navigation and clean page entry points. */
+.skip-main{position:fixed;left:16px;top:-120px;padding:12px 18px;background:var(--green);color:white;border:2px solid #d6f579;z-index:2000}
+#app{scroll-margin-block-start:85px}
+@font-face{font-family:'DM Sans';src:url('dm-sans.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
+#app:has(.plain-start){min-height:100svh}
+/* Aperture storefront */
+:root{--ink:#0e2035;--ocean:#066558;--mint:#78f8d9;--porcelain:#f4f7fa;--rule:#d8e2ea}
+body header{border-color:var(--rule)}
+/* Shared color, typography and navigation */
+:root{--green:#0e2035;--paper:#fff;--line:#d9e3ec;--sage:#eef5f9;--lime:#76f8d9;--gold:#e4f4f0;--shop-fg:#0e2035;--shop-line:#d8e2eb;--shop-cream:#f7fafc;--shop-leaf:#15534d}
+body>.skip-main:not(:focus){top:-200px}
+body>footer{background:#09182b;color:#fff;padding-bottom:8px}
+@font-face{font-family:Instrument;src:url(serif-regular.woff2) format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Instrument;src:url(serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+:root{--night:#0b1428;--honey:#ffda93;--aurum:linear-gradient(105deg,#fff1c7 0%,#f9d08a 43%,#e8ae56 97%);--silk:#fbf9f4;--bronze:#795123}

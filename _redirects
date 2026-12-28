@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects for old paths that returned 404. Cloudflare reads this file; it is not served.
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+
+/paths /pathways 301
+/concepts /guides 301
+/concepts/:id /guides?project=advanced-:id 301
+/challenges /camps 301
+/challenges/:project /camps?project=:project 301

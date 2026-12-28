@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a project, follow the requirements, and see how a skill carries into other work. Your practice history stays in this browser.">
+<title>My learning map · Aperture</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/school-map">
+<link rel="icon" href="/images/aperture.svg">
+<style>
+@font-face{font-family:DM;src:url(/dm-sans.woff2);font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#101913;background:#f4f5f2;font:16px/1.52 DM,system-ui,sans-serif}a{color:#075844;text-underline-offset:4px}a:hover{color:#1768e5}
+nav,main,footer{width:min(1120px,91%);margin:auto}nav,footer,.heading,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid #d5d8d3}nav a{text-decoration:none;color:inherit}nav a:first-child{font-size:21px;letter-spacing:-1px;font-weight:750;margin-right:auto;display:flex;gap:9px;align-items:center}
+.heading{padding:36px 0 24px}h1,h2,h3,p{margin:0}h1,h2{line-height:1.05;letter-spacing:-.055em}h1{font-size:clamp(36px,5vw,62px)}h2{font-size:clamp(28px,3.1vw,43px)}h3{font-size:21px;letter-spacing:-.035em}
+.k{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.1em}label{display:grid;gap:5px;max-width:100%;min-width:0}
+select{font:inherit;max-width:100%;min-width:0;width:350px;border:1px solid #afb8ae;background:white;color:inherit;border-radius:10px;padding:10px;font-size:16px}
+.hero,.columns{display:grid;grid-template-columns:1.24fr 1fr;gap:18px}.hero{background:#0f201e;color:white;border-radius:28px;overflow:hidden}.hero>div{padding:clamp(24px,4vw,55px);align-self:center}
+.hero img{width:100%;height:100%;object-fit:cover;max-height:430px}.hero .k{color:#efd481}.hero h2{margin:12px 0 16px;font-size:clamp(32px,4.1vw,58px)}.hero p{color:#d0ded8;font-size:18px}
+.hero .build{font-size:15px;margin-top:17px;color:#fff}.columns{margin:18px 0}.plate{background:white;border-radius:24px;padding:clamp(20px,3vw,35px);min-width:0}.plate>h2{font-size:30px;margin:5px 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 16px}.steps li{position:relative;padding:0 0 20px 46px}.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child):before{position:absolute;content:'';left:16px;top:26px;bottom:0;width:2px;background:#ced7d2}
+.dot{position:absolute;inset:1px auto auto 0;display:grid;place-items:center;background:#e7ece9;border-radius:50%;width:34px;height:34px;font-weight:700}.now .dot{background:#ffdb69}.past .dot{background:#14644b;color:white}
+small,.muted,footer{color:#526259;font-size:14px}.action{display:inline-block;background:#ffdb69;color:#141812;text-decoration:none;padding:13px 21px;border-radius:30px;font-weight:700;margin:16px 0 6px}.action:hover{background:#ffe18a;color:#000}
+ol a,ul a{font-weight:600}ul{padding-left:21px}li{margin:5px 0}.proof{background:#e0eee5}.proof p{margin:12px 0}
+details{padding:13px 0;border-top:1px solid #dce3df;margin-top:15px}summary{cursor:pointer;font-weight:650}
+#skillList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;margin:22px 0 6px}
+#skillList a{display:block;padding:16px;background:#f3f5f3;border-radius:15px;color:inherit;text-decoration:none;border:1px solid transparent}
+#skillList a:hover,#skillList a[aria-current]{border-color:#14644b;background:#e0eee5}
+progress{display:block;width:100%;height:10px;margin:7px 0;accent-color:#166548}footer{margin:30px auto;padding-bottom:32px}
+:focus-visible{outline:3px solid #0982e4;outline-offset:4px}#skill{scroll-margin-top:20px}
+@media(max-width:730px){.hero,.columns{grid-template-columns:minmax(0,1fr)}.hero img{height:188px;grid-row:1}.hero{gap:0}.heading{padding:24px 0 16px}.heading label,select{width:100%}nav{font-size:14px}.plate{border-radius:18px}}
+@media print{nav,footer,select,.action,.hero img,#skillList{display:none}.hero,.columns{display:block}.hero *{color:black!important}.plate{break-inside:avoid}}
+.skip{position:fixed;top:-120px;left:12px;z-index:5;background:#0f201e;color:#fff;padding:12px 16px;border-radius:8px;font-weight:700}.skip:focus{top:10px}
+</style>
+<script defer src="/camps-data.js"></script><script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/school-map.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to learning map</a>
+<nav><a href="/"><img src="/images/aperture.svg" alt="" width="31" height="31">Aperture</a><a href="/guides">Project guides</a><a href="/passport">Passport</a></nav>
+<main id="main" tabindex="-1">
+<div class="heading"><h1>My learning map</h1><label><span class="k">Choose a project</span><select id="goal"></select></label></div>
+<noscript>Enable JavaScript to connect your projects and practice results.</noscript>
+<div id="project"></div>
+<section id="skill" class="plate" hidden><div class="pair"><div><p class="k">Across projects</p><h2 id="skillTitle"></h2></div><label><span class="k">Trace a skill</span><select id="focus"></select></label></div><div id="skillList"></div><p class="muted">A pass shows how you answered one question. Try the same idea in another setting and explain what changed.</p></section>
+<p id="update" role="status" class="muted"></p>
+</main>
+<footer><span>Progress stays in this browser profile. <a href="/privacy">Privacy controls</a></span><a href="/graph-engine">See how the graph works →</a></footer>
+<script defer src="/site-paths.js?v=64d24b95711e" data-route="school-map" data-label="My learning map"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>

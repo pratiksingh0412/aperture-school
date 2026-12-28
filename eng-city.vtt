@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.260
+The controller compares waiting cars on two approaches.
+
+00:00:03.260 --> 00:00:06.290
+Lights change as the queues shift. A fixed timer runs on the same arrivals.
+
+00:00:06.290 --> 00:00:09.500
+Cars enter and leave. The counters show wait times and the number still queued.
+
+00:00:09.500 --> 00:00:11.460
+In 120 simulated seconds, 49 cars cross. The fixed timer clears 37.

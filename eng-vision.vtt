@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.270
+A training box defines the brass color. Both test washers are detected.
+
+00:00:03.270 --> 00:00:06.670
+On the faded scene, one of three washers is missed.
+
+00:00:06.670 --> 00:00:09.200
+The color tolerance rises from 18 to 36. The detector runs again.
+
+00:00:09.200 --> 00:00:11.230
+All three labeled washers now match on this generated image.

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Moon Courier · Robotics lab · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="Program a lunar rover, predict wheel drift and compare three return trials. Bring home a route map and calibration log from this free Aperture simulation.">
+  <link rel="canonical" href="https://aperture-technology-group.pages.dev/moon-lab">
+  <link rel="icon" href="/images/aperture.svg">
+  <link rel="stylesheet" href="/moon-lab.css?v=dcffb1cfc064b0">
+  <script defer src="/moon-lab.js?v=7c25b9a5857a91"></script>
+<script src="/api/graph/passport.js?v=school-80d17b6e484253"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head>
+<body>
+  <a class="skip" href="#program">Jump to commands</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img alt="" src="/images/aperture.svg" width="40" height="40"><span>Aperture<small>School of Technology</small></span></a>
+      <nav aria-label="Course"><a href="/camps?project=lego-drive">Camps</a><a href="/passport?course=lego-drive">Passport ↗</a></nav>
+    </div>
+  </header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details>
+  <main class="wrap">
+    <section class="brief" aria-labelledby="title">
+      <div><p class="kicker">Aperture simulation <span>•</span> Robotics</p><h1 id="title">Moon <em>Courier</em></h1></div>
+      <p>Bring three samples home before the base goes dark. Stop within <strong>2 cm</strong> of each marker and return within <strong>30 seconds</strong>. Repeat three times.</p>
+    </section>
+    <noscript>Enable JavaScript to program and test this rover in your browser.</noscript>
+    <div class="workspace">
+      <section class="world" aria-label="Lunar route and playback">
+        <div class="top">
+          <h2><span class="lamp"></span><span id="phase">Ready at base</span></h2>
+          <div class="switch" role="group" aria-label="Camera">
+            <button type="button" id="iso" aria-pressed="true">3D view</button>
+            <button type="button" id="top" aria-pressed="false">Map</button>
+          </div>
+        </div>
+        <div class="scene">
+          <canvas id="lunar" width="960" height="594" role="img" aria-describedby="route-text" aria-label="Moon rover at base with three fixed sample pads"></canvas>
+          <div id="fallback" hidden>A picture of the route is unavailable. The commands, test results and evidence still work.</div>
+        </div>
+        <div id="route-text" class="legend"><span><i></i>Fixed route</span><span><i></i>Rover track</span><span>42 × 32 cm</span></div>
+        <div class="telemetry" aria-label="Simulation readings">
+          <div><span>Trial</span><strong id="trial">— / 3</strong></div>
+          <div><span>Samples</span><strong id="collected">0 / 3</strong></div>
+          <div><span>Clock</span><strong id="clock">0.0 s</strong></div>
+          <div><span>To base</span><strong id="range">0.0 cm</strong></div>
+        </div>
+        <div class="playback" id="playback" hidden>
+          <button type="button" id="pause">Pause</button>
+          <button type="button" id="fast">Show results</button>
+          <button type="button" id="abort">Stop run</button>
+        </div>
+        <div id="review" hidden>
+          <label for="cursor">Replay <span id="scene-label">trial 1</span></label>
+          <input type="range" id="cursor" step="1" min="0" max="1000" value="1000" aria-label="Inspect the route from departure to return">
+        </div>
+        <p class="clue" id="clue">The wheels slip near the crater on the way to stop 2. Run the starter route to measure the extra distance.</p>
+      </section>
+      <section class="panel" id="program" aria-labelledby="program-title">
+        <div class="row"><h2 id="program-title">Program the rover</h2><button type="button" class="link" id="reset">Reset</button></div>
+        <p>Face stop 1. On each line, turn left first, then drive. The sample pads stay fixed.</p>
+        <fieldset id="commands">
+          <legend class="sr">Turns and distances</legend>
+          <div class="line headings"><span>Stop</span><span>Turn left</span><span>Drive · cm</span></div>
+          <div id="rows"></div>
+          <div class="speed"><label for="speed">Speed</label><input type="range" min="4" max="8" value="6" step="1" id="speed"><output for="speed" id="v">6 cm/s</output></div>
+        </fieldset>
+        <fieldset class="forecast" id="forecast">
+          <legend>Predict the number of successful returns</legend>
+          <div id="choices">
+            <label><input type="radio" name="prediction" value="0"><span>0</span></label>
+            <label><input type="radio" name="prediction" value="1"><span>1</span></label>
+            <label><input type="radio" name="prediction" value="2"><span>2</span></label>
+            <label><input type="radio" name="prediction" value="3"><span>3</span></label>
+          </div>
+        </fieldset>
+        <button type="button" id="run"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 15 15"><path fill="currentColor" d="M2 1 14 7.5 2 14Z"/></svg>Run three trials</button>
+        <p id="note" role="status">Make a prediction first. Your guess never affects your score.</p>
+      </section>
+    </div>
+    <section id="log" aria-labelledby="log-title">
+      <div class="row"><h2 id="log-title" tabindex="-1">Calibration log</h2><button type="button" id="save" disabled>Save route &amp; log ↓</button></div>
+      <p id="verdict" role="status">Each run tests the same program three times with slightly different wheel slip.</p>
+      <div id="report" hidden>
+        <div id="comparison"></div>
+        <p class="table-hint">Distances from each target in centimeters. Choose a trial to inspect the drive.</p>
+        <div id="readings"></div>
+        <div id="feedback"></div>
+        <div class="log-links"><a href="#program">Adjust commands ↑</a><a href="/passport?course=lego-drive">View Passport ↗</a></div>
+      </div>
+    </section>
+    <details id="physics">
+      <summary>How the simulation works</summary>
+      <div class="notes">
+        <div><h3>Measure a move</h3><p>One second of driving at speed 6 covers 6 cm on firm ground. A quarter turn takes half a second. Turns pivot in place.</p></div>
+        <div><h3>Model the slip</h3><p>Crossing the dusty patch on leg 2 adds 4 cm at speed 6. Each speed step changes that by 1 cm. The three trials add −1, 0 and +1 cm to that drift.</p></div>
+        <div><h3>Test the return</h3><p>The rover stops after each command. Measure straight-line error at all four stops, including home. The clock includes turns. Playback is accelerated.</p></div>
+      </div>
+      <p>These are teaching assumptions on a simulated tabletop course. Real motors and terrain vary. No kit, pairing or account is required.</p>
+    </details>
+    <div class="interview"><h2>Explain your test</h2><p>How would you tell a miscalibrated command from wheel slip? Point to the first drifting stop and compare your three return errors.</p></div>
+  </main>
+  <footer class="wrap"><a href="/camps?project=lego-drive">Explore Moon Courier camp →</a><a href="/passport?course=lego-drive">My Passport ↗</a></footer>
+<script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="moon-lab" data-label="Moon Courier"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

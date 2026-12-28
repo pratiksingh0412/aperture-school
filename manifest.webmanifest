@@ -1,0 +1,21 @@
+{
+  "name": "Aperture School of Technology",
+  "short_name": "Aperture",
+  "description": "Live online coding camps, 1:1 coaching and free project labs for ages 7–17.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf5e9",
+  "theme_color": "#183b2e",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Find your program", "short_name": "Find", "url": "/find", "description": "Answer four questions and get a matched program." },
+    { "name": "Coding camps", "short_name": "Camps", "url": "/camps", "description": "Winter coding camps from $149." },
+    { "name": "Code Studio", "short_name": "Studio", "url": "/studio", "description": "Scratch, Python and PixelPAD in the browser." }
+  ]
+}

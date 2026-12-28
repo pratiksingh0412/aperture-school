@@ -1,0 +1,131 @@
+#edition #enroll{background:#eef1f1;color:#121b1a;scroll-margin-top:82px}
+#enroll .en-inner{padding:46px max(5%,(100% - 1120px)/2)}
+#enroll .en-inner:first-child{background:linear-gradient(90deg,#090e12 20%,#090e12ef 38%,transparent 72%),url('/brickworks.webp') right center/66% auto no-repeat,#090e12;color:white;padding-block:clamp(42px,4vw,80px)}
+#enroll .en-story{max-width:52%}
+#edition #enroll :is(h1,h2){color:white;font-size:clamp(38px,4.6vw,68px);line-height:1.02;letter-spacing:-.057em;margin:18px 0}
+#enroll small{color:#ffe383;font-size:15px;font-weight:650}
+#edition #enroll .en-story p{color:#e6eaee;font-size:18px;line-height:1.5;max-width:470px;margin:14px 0}
+#edition #enroll .en-story #season{font-size:15px;margin:6px 0 20px}
+#enroll .en-amount{font-size:19px}#enroll .en-amount b{font-size:30px}#enroll .en-amount span{margin-left:12px;color:#ffe383}
+#enroll :is(.en-actions,.en-strip,.en-links){display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#edition #enroll a{color:#084f3e;font-weight:650;line-height:1.45;text-underline-offset:4px}
+#edition #enroll .en-actions a{color:white}
+#edition #enroll .en-actions a:first-child{padding:14px 20px;border-radius:36px;background:#ffdf52;color:#0b1711}
+#edition #enroll .en-strip{background:#ccf4dc;padding:16px 5%;justify-content:center;font-size:16px}
+#edition #enroll .en-strip a{text-decoration:underline}
+#enroll .en-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+#edition #enroll .en-cards a{display:flex;flex-direction:column;padding:24px;background:#fff;border-radius:20px;color:#303835;font-weight:450;gap:6px;transition:box-shadow .2s}
+#edition #enroll .en-cards a:hover{box-shadow:0 4px 20px #17291d16}
+#enroll .en-cards b{font-size:23px;letter-spacing:-.04em}
+#enroll .en-cards span{font-size:15px;color:#506359}
+#enroll .en-cards strong{color:#00604b;margin-top:auto;padding-top:10px}
+#enroll .en-links{margin-top:14px;font-size:15px}
+#edition #pl-teacher{align-items:start;padding-block:44px;gap:5%}
+#edition #pl-teacher h2{font-size:clamp(34px,4vw,54px);margin-bottom:15px}
+#edition #pl-teacher>div:first-child>img:first-child{float:left;width:104px;height:104px;margin:0 20px 16px 0}
+#edition #pl-teacher h2+p{clear:both}
+#edition #pl-teacher p{margin-block:12px;line-height:1.48}
+#edition #pl-teacher>div+div{background:#f0f5f2;border-radius:24px;padding:24px}
+#edition .pl-intro>.pl-inner{padding-block:45px}
+#edition .pl-intro .pl-mail{overflow-wrap:anywhere}
+@media(max-width:820px){
+#enroll .en-story{max-width:none}
+#enroll .en-inner:first-child{background:linear-gradient(#090e12,transparent 27%) bottom/100% 55vw no-repeat,url('/brickworks-small.webp') center bottom/100% 55vw no-repeat,#090e12;padding:30px 5% 53vw}
+#enroll .en-inner{padding-block:28px}
+#enroll .en-cards{grid-template-columns:1fr;gap:10px}
+#enroll :is(.en-actions,.en-strip,.en-links){gap:10px;font-size:15px}
+#edition #enroll .en-strip{text-align:center}
+#edition #pl-teacher{gap:18px}
+#edition #enroll .en-cards a{padding:17px}
+#edition #enroll .en-story p{font-size:16px}
+#edition #enroll .en-actions a{padding-block:12px}
+}
+#apTry .trTabs,#apTry .trBody{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#apTry button{font:inherit;font-size:15px;border:1px solid #9aa5a3;background:transparent;color:#14231f;padding:10px 16px;border-radius:30px;min-height:44px;cursor:pointer}
+#apTry .trTabs button{text-align:left;border-radius:17px;padding:17px}
+#apTry .trTabs b,#apTry .trTabs span{display:block}
+#apTry .trTabs span{font-size:14px;margin-top:5px}
+#apTry .trTabs [aria-pressed=true]{background:#ffdf72;border-color:#ffdf72}
+#apTry .trBody{margin:16px 0 26px;grid-template-columns:1.1fr 1fr;background:white;border-radius:24px;overflow:hidden}
+#apTry .trArt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,36px);background:radial-gradient(ellipse at top,#24363a,#091015);color:white}
+#apTry .trArt span{color:#93dfba;letter-spacing:.1em;font:600 13px monospace;text-transform:uppercase}
+#apTry svg{display:block;width:100%;height:auto;margin:22px 0}
+#apTry output{font-size:clamp(18px,2vw,26px);font-weight:650;color:#ffe073}
+#apTry .trControls{padding:clamp(18px,3vw,36px);min-width:0}
+#edition #apTry h3{font-size:clamp(23px,2vw,30px);line-height:1.1;letter-spacing:-.035em;margin:0;color:#131919}
+#edition #apTry p,#apTry .trBook{color:#425151;font-size:16px;line-height:1.45;margin:14px 0}
+#apTry label{font-weight:700}
+#apTry input{display:block;width:100%;height:44px;accent-color:#166448;cursor:pointer;margin:0 0 8px}
+#apTry .trBook{border-top:1px solid #d6dddd;padding-top:15px;margin-bottom:0}
+#edition #apTry .trBook a{display:block;width:fit-content;color:white;background:#10533e;border-radius:28px;font-weight:650;padding:13px 18px;margin-top:14px;text-decoration:none}
+#apTry :focus-visible{outline:3px solid #0874cb;outline-offset:3px}
+@media(max-width:760px){#apTry .trBody{grid-template-columns:1fr;gap:0}#apTry .trTabs{gap:5px}#apTry .trTabs button{font-size:14px;padding:10px 6px;text-align:center;overflow-wrap:anywhere}#apTry .trTabs span{font-size:12px}#apTry svg{margin:10px auto;max-width:390px}}
+
+/* Program finder band on the landing page */
+#edition #enroll .en-find{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin:28px 0 8px;padding:26px 28px;border-radius:22px;background:linear-gradient(118deg,#10273e,#183b2e 72%);color:#fff}
+#edition #enroll .en-find>div{min-width:0}
+#edition #enroll .en-find-kicker{font:700 11.5px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#ffda8a;margin:0 0 8px}
+#edition #enroll .en-find h3{font:400 clamp(25px,2.6vw,34px)/1.08 "Instrument",Georgia,serif;letter-spacing:-.02em;margin:0 0 7px;color:#fff;max-width:22ch}
+#edition #enroll .en-find p{max-width:56ch;font-size:15px;line-height:1.5;color:#cfdbe4;margin:0}
+#edition #enroll .en-find a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:999px;background:#f3c56a;color:#1a2b22;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .15s ease,transform .15s ease}
+#edition #enroll .en-find a:hover{background:#ffd98a;transform:translateY(-1px)}
+#edition #enroll .en-find a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:640px){#edition #enroll .en-find{padding:20px;border-radius:18px}#edition #enroll .en-find a{width:100%}}
+@media (prefers-reduced-motion:reduce){#edition #enroll .en-find a{transition:none}#edition #enroll .en-find a:hover{transform:none}}
+
+/* Hero trust line + testimonial (2026-12-26) */
+.en-trust{margin:14px 0 0;font-size:13px;line-height:1.5;color:#b9c4bd;max-width:52ch}
+.en-quote{margin:16px 0 0;padding:12px 16px;border-left:3px solid #ffdf52;background:rgba(255,255,255,.06);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;color:#eef3ef;max-width:52ch}
+.en-quote cite{display:block;margin-top:4px;font-style:normal;font-size:12px;color:#9fb0a6}
+
+/* extracted inline styles (2026-12-26) */
+.coach-portrait{border-radius:25px;object-fit:cover}
+.badge-logo{vertical-align:middle}
+.en-amount-strong{font-size:20px}
+
+/* Student evidence wall (2026-12-26) */
+#student-work{background:#faf5e9;color:#1c3228;margin:0;padding-block:clamp(56px,6vw,88px);border-top:1px solid #e7e0cc}
+#student-work .sw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-bottom:28px}
+#student-work .sw-head h2{margin:8px 0 10px;font-size:clamp(32px,3.4vw,48px);color:#183b2e}
+#student-work .sw-lede{max-width:58ch;color:#4b5c52;font-size:17px;line-height:1.5}
+#student-work .sw-head-link{flex:none;color:#00604b;font-weight:650;font-size:15px;line-height:1.4;padding-bottom:4px}
+#student-work .sw-head-link:hover{color:#183b2e;text-decoration:underline;text-underline-offset:3px}
+#student-work .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+#student-work .sw-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d6d1bd;border-radius:18px;overflow:hidden;margin:0;box-shadow:0 1px 2px rgba(24,59,46,.04);transition:transform .2s ease,box-shadow .2s ease}
+#student-work .sw-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,59,46,.10)}
+#student-work .sw-shot{aspect-ratio:16/9;background:#e4e9d5;overflow:hidden}
+#student-work .sw-shot img{display:block;width:100%;height:100%;object-fit:cover}
+#student-work .sw-body{display:flex;flex-direction:column;gap:5px;flex:1;padding:16px 18px 18px}
+#student-work .sw-project{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#00604b}
+#student-work .sw-name{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:#183b2e}
+#student-work .sw-decision{margin-top:2px;font-size:15px;line-height:1.5;color:#33463b}
+#student-work .sw-loading{grid-column:1/-1;margin:0;padding:28px;text-align:center;color:#5d6f64;font-size:15px}
+#student-work .sw-grid-empty{display:block}
+#student-work .sw-empty{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:720px;margin:0 auto;padding:44px 28px;text-align:center;background:#fff;border:1px dashed #c9bfa3;border-radius:20px}
+#student-work .sw-empty-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:#e4e9d5;color:#183b2e}
+#student-work .sw-empty-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#f8e2ae;color:#183b2e;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#student-work .sw-empty h3{font-size:clamp(22px,2.2vw,28px);font-weight:680;line-height:1.15;letter-spacing:-.03em;color:#183b2e;margin:2px 0 0}
+#student-work .sw-empty p{max-width:52ch;font-size:16px;line-height:1.5;color:#4b5c52}
+#student-work .sw-empty-cta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:12px 20px;border-radius:999px;background:#183b2e;color:#fff;font-size:15px;font-weight:650;line-height:1.2}
+#student-work .sw-empty-cta:hover{background:#24523f;text-decoration:none}
+#student-work .sw-quotes-wrap{margin-top:36px;padding-top:28px;border-top:1px solid #e0d8c2}
+#student-work .sw-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+#student-work .sw-quote{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #d6d1bd;border-left:4px solid #ffdf52;border-radius:0 16px 16px 0;padding:20px 22px}
+#student-work .sw-quote blockquote{margin:0;font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.015em;color:#183b2e}
+#student-work .sw-quote cite{display:block;font-style:normal;font-size:13px;line-height:1.4;color:#5d6f64}
+#student-work .sw-quotes-note{margin-top:12px;font-size:13px;line-height:1.5;color:#5d6f64}
+#student-work .sw-quotes-note a{color:#00604b;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+#student-work .sw-note{margin-top:18px}
+@media(max-width:820px){
+ #student-work .sw-head{align-items:flex-start}
+ #student-work .sw-quotes{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ #student-work{padding-block:44px}
+ #student-work .sw-grid{gap:16px}
+ #student-work .sw-empty{padding:32px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+ #student-work .sw-card{transition:none}
+ #student-work .sw-card:hover{transform:none}
+}

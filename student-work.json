@@ -1,0 +1,66 @@
+{
+  "note": "Illustrative examples. Real student work is published after each camp with family permission.",
+  "students": [
+    {
+      "name": "Maya",
+      "age": 10,
+      "project": "Gravity Studio",
+      "image": "/sample-gravity-studio-1.webp",
+      "imageAlt": "Maya's Gravity Studio game screen showing a courier jumping between city rooftops.",
+      "decision": "Made the first jump shorter after a friend kept overshooting the rooftop."
+    },
+    {
+      "name": "Dev",
+      "age": 12,
+      "project": "Rover Relay",
+      "image": "/sample-rover-relay-1.webp",
+      "imageAlt": "Dev's Rover Relay screen showing a rover moving toward two supply points on a grid.",
+      "decision": "Turned earlier at the same speed and raised deliveries from 6/10 to 9/10."
+    },
+    {
+      "name": "Ivy",
+      "age": 14,
+      "project": "Afterglow Grid",
+      "image": "/sample-afterglow-grid-1.webp",
+      "imageAlt": "Ivy's Afterglow Grid dashboard showing hourly power supply, battery and demand.",
+      "decision": "Kept two hours of battery in reserve instead of spending it all at sunset."
+    },
+    {
+      "name": "Leo",
+      "age": 11,
+      "project": "Orbital Foundry",
+      "image": "/sample-orbital-foundry-1.webp",
+      "imageAlt": "Leo's Orbital Foundry model showing a satellite with solar panels above a planet.",
+      "decision": "Tilted the solar panels toward the sun after the first reading came back low."
+    },
+    {
+      "name": "Nora",
+      "age": 13,
+      "project": "Afterglow Grid",
+      "image": "/sample-afterglow-grid-2.webp",
+      "imageAlt": "Nora's Afterglow Grid dashboard showing a second battery covering the evening peak.",
+      "decision": "Added a second battery so the city could cover the evening peak."
+    },
+    {
+      "name": "Sam",
+      "age": 9,
+      "project": "Gravity Studio",
+      "image": "/sample-gravity-studio-2.webp",
+      "imageAlt": "Sam's Gravity Studio game screen showing a courier landing on a rooftop platform.",
+      "decision": "Lowered the jump height so the courier could land on the moving platform."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A child who spent time watching videos and playing games began designing games of their own.",
+      "source": "Parent review summary · theCoderSchool Pleasanton, 2023"
+    },
+    {
+      "quote": "One family reported that their child still enjoyed coding classes after more than five years.",
+      "source": "Parent review summary · theCoderSchool Pleasanton, 2023"
+    }
+  ],
+  "testimonialsNote": "Anonymous summaries of public theCoderSchool Pleasanton reviews, where Pratik taught. They describe that school's programs and staff.",
+  "testimonialsHref": "/school?from=student-work#family-feedback",
+  "testimonialsLinkText": "Read the review summaries"
+}

@@ -1,0 +1,914 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI &amp; Computer Vision · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="canonical" href="https://aperture-technology-group.pages.dev/engineering-vision">
+<meta name="description" content="Train on a single brass washer, then inspect a different conveyor. Test how fading, look-alikes and touching parts affect what gets counted. You can substitute photos of your own objects.">
+<link rel="icon" href="/images/aperture.svg"><link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="runtime" content="e9630cde449b"><meta name="worker" content="/studio-worker.js?v=5dfa4e373731"><link rel="stylesheet" href="/engineering.css?v=22fb3a6103a8"><link rel="stylesheet" href="/eng-vision.css?v=1b0c88100f29"><script defer src="/engineering-files.js?v=6fa30eb8f387"></script><script defer src="/eng-vision.js?v=7c6eec9ada36"></script><script defer src="/engineering.js?v=46e4cd591133"></script><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><script defer src="/unique-links.js"></script></head><body>
+<a href="#content" class="skip">Skip to the project</a>
+<header class="eng-head"><a class="wordmark" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+<nav aria-label="Main"><a href="/camps">Camps</a><a href="/studio">Code Studio</a><a href="/passport">Passport</a><a href="/book">Book a review ↗</a></nav></header><style>.ap-network{background:#10273e;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 24px;padding:6px 12px;font:600 14px/1.4 system-ui;text-align:left}
+.ap-network>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+.ap-network b{display:block;width:100%;color:#ffda8a;font:700 11px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.ap-network a{display:inline-flex;align-items:center;gap:5px;min-height:32px;font:600 14px/1.4 system-ui;color:#fff;text-decoration:none}
+.ap-network a:hover{text-decoration:underline}
+.ap-network a:focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+.ap-network a img{display:block;width:18px;height:18px;background:white;border-radius:4px;object-fit:contain}
+.ap-network+.ap-paths{border-top:1px solid #385064}
+.ap-network+.ap-paths>summary{padding:7px 4%;min-height:36px;font-size:13px;text-align:center}
+.ap-network b{text-align:center}
+.ap-network>div{gap:0 8px}
+.ap-network a{font-size:13px}
+@media screen and (min-width:1250px){.ap-network{display:grid;grid-template-columns:225px 376px 368px 225px;justify-content:space-evenly;gap:4px}}
+@media(max-width:1249px){.ap-network{display:grid;grid-template-columns:1fr 1fr;gap:2px}.ap-network a img{display:none}.ap-network b{width:auto;font-size:10px;letter-spacing:.03em}.ap-network a{min-height:28px}}
+@media(max-width:898px){.ap-network{grid-template-columns:1fr;padding:4px}.ap-network>div{gap:0 7px}.ap-network a{font-size:12px;min-height:27px}.ap-network>div:not(:first-child) b{font-size:0}.ap-network>div:nth-child(2) b:after{content:'Industry';font-size:10px}.ap-network>div:nth-child(3) b:after{content:'Colleges';font-size:10px}.ap-network>div:nth-child(4) b:after{content:'Government';font-size:10px}}
+@media print{.ap-network{display:none}}
+</style><div class="ap-network" role="region" aria-label="Education partner and opportunity pathways"><div><b>Education partner</b><a href="https://gouspa.org/" target="_blank" rel="noopener noreferrer">US Performance Academy (USPA) ↗</a></div><div><b>Industry pathways</b><a class="target" href="/pathway-google"><img src="/logos/google.ico" width="21" height="21" alt=""><span>Google</span></a><a class="target" href="/pathway-microsoft"><img src="/logos/microsoft.ico" width="21" height="21" alt=""><span>Microsoft</span></a><a class="target" href="/pathway-apple"><img src="/logos/apple.ico" width="21" height="21" alt=""><span>Apple</span></a><a class="target" href="/pathway-nvidia"><img src="/logos/nvidia.ico" width="21" height="21" alt=""><span>NVIDIA</span></a><a href="https://www.amazonfutureengineer.com/" aria-label="Amazon · Future Engineer" target="_blank" rel="noopener noreferrer">Amazon</a></div><div><b>University pathways</b><a class="target" href="/pathway-stanford"><img src="/logos/stanford.jpg" width="21" height="21" alt=""><span>Stanford</span></a><a class="target" href="/pathway-mit"><img src="/logos/mit.png" width="21" height="21" alt=""><span>MIT</span></a><a class="target" href="/pathway-berkeley"><img src="/logos/berkeley.png" width="21" height="21" alt=""><span>Berkeley</span></a><a class="target" href="/pathway-harvard"><img src="/logos/harvard.png" width="21" height="21" alt=""><span>Harvard</span></a><a href="https://sfp.caltech.edu/undergraduate-research/programs/surf" aria-label="Caltech · Summer Undergraduate Research Fellowships" target="_blank" rel="noopener noreferrer">Caltech</a></div><div><b>Government opportunities</b><a href="https://www.nasa.gov/learning-resources/internship-programs/" aria-label="NASA · Internships" target="_blank" rel="noopener noreferrer">NASA</a><a href="https://www.nsf.gov/funding/initiatives/reu/students" aria-label="NSF · Research Experiences for Undergraduates" target="_blank" rel="noopener noreferrer">NSF</a><a href="https://science.osti.gov/wdts/suli" aria-label="DOE · Laboratory internships" target="_blank" rel="noopener noreferrer">DOE</a><a href="https://www.noaa.gov/education/opportunities/students" aria-label="NOAA · Student opportunities" target="_blank" rel="noopener noreferrer">NOAA</a><a href="https://www.training.nih.gov/research-training/pb/sip/" aria-label="NIH · Summer Internship Program" target="_blank" rel="noopener noreferrer">NIH</a></div></div><details class="ap-paths"><summary>More opportunities · USACO, NASA &amp; Congressional App Challenge</summary><div class="atg-strip" role="region" id="affiliations" aria-label="Affiliations" tabindex="-1"><nav class="student-opportunities" aria-label="Student opportunities"><strong>Student opportunities</strong><a href="/partnerships?service=research">Project services</a><a href="https://www.congressionalappchallenge.us/students/" target="_blank" rel="noopener noreferrer">Congressional App Challenge ↗</a><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer" title="USA Computing Olympiad">USACO ↗</a><a href="https://www.nasa.gov/learning-resources/nasa-stem-opportunities-activities/" target="_blank" rel="noopener noreferrer">NASA STEM ↗</a><span class="mentor-credit">Aperture reports that Pratik Singh mentored a first-place Congressional App Challenge team.</span></nav><div class="aff-programs"><a href="/coaching">Internships</a><a href="/college-prep">College Prep</a><a href="/camps">Camps</a><a href="/coding-robotics">Coding</a></div></div></details><main id="content" data-lab="vision" data-js="/eng-vision.js?v=7c6eec9ada36" data-css="/eng-vision.css?v=1b0c88100f29" data-python="/eng-vision.py?v=58a2bc1c1068">
+  <nav class="lab-switch" aria-label="Engineering projects"><a href="/engineering">Rover</a><a href="/engineering-satellite">Satellite</a><a href="/engineering-vision" aria-current="page">Vision</a><a href="/engineering-city">Smart city</a></nav>
+  <header class="lab-intro">
+    <div><span class="eyebrow">Aperture / Engineering lab &nbsp; · &nbsp; Object detection</span>
+     <h1>AI &amp; Computer Vision</h1><p>Train on a single brass washer, then inspect a different conveyor. Test how fading, look-alikes and touching parts affect what gets counted. You can substitute photos of your own objects.</p></div>
+    <div class="lab-badge">Local image processing<br><strong>JavaScript + Python</strong></div>
+  </header>
+  <nav class="lab-actions" aria-label="Project tools">
+    <a href="#run">Run it</a><a href="#watch">Watch it</a><a href="#inspect">Inspect it</a>
+    <a href="#measure">Measure it</a><a href="#build">Build it</a><a href="#report">Present it</a>
+  </nav>
+  <section id="run" aria-label="AI &amp; Computer Vision interactive lab">
+   <div id="experiment" class="eng-vision"><p class="eng-loading">Loading the experiment…</p></div>
+   <div class="lab-record">
+    <div><b id="run-message" role="status">Finish a run to save your first result.</b><small>Only saved results stay in this browser. No photos are saved.</small></div>
+    <div class="eng-buttons"><button id="save-trial" class="primary" disabled>Save run A</button><a href="#measure" class="quiet">Compare runs ↓</a></div>
+   </div>
+   <noscript>Turn on JavaScript to operate the lab. The recording, source and instructions below are available without it.</noscript>
+  </section>
+  <section id="watch" class="eng-block eng-pair">
+    <div><span class="eyebrow">Watch it &nbsp; / &nbsp; Screen recording</span><h2>Which part did the detector miss?</h2>
+     <p>On the faded test scene, raising tolerance from 18 to 36 recovered the missed washer.</p><p class="fine">One uninterrupted browser run at actual speed. Silent, with optional captions. The detector runs on generated examples in this recording.</p>
+     <a class="quiet" href="#run">Try it yourself ↑</a></div>
+    <div><video controls playsinline preload="none" width="1280" height="760" aria-label="AI &amp; Computer Vision continuous browser demonstration" poster="/eng-vision.jpg?v=25a415085955" src="/eng-vision.mp4?v=4aaf3e758fea"><track default kind="captions" srclang="en" label="English" src="/eng-vision.vtt?v=d63181ebd640"></video>
+    <details><summary>Read the demonstration</summary><p>A training box defines the brass color. Both test washers are detected. On the faded scene, one of three washers is missed. The color tolerance rises from 18 to 36. The detector runs again. All three labeled washers now match on this generated image.</p></details></div>
+  </section>
+  <section id="inspect" class="eng-block">
+   <span class="eyebrow">Inspect it &nbsp; / &nbsp; JavaScript + Python</span><h2>How the system works</h2>
+   <p>A detector must find an object and locate it. A wrong box can waste an inspection even if the color is right. One-to-one matching at IoU ≥ 0.50 separates false alarms from missed parts.</p>
+   <ol class="eng-flow"><li>Drag a training box over one object.</li><li>Learn its median RGB proportions.</li><li>Threshold a second frame and group adjacent pixels.</li><li>Compare detected rectangles with independent target boxes.</li></ol>
+   <details class="eng-source" id="python-source" open>
+ <summary>Edit and run Python</summary>
+ <p>Set TOLERANCE to 36 and compare the matches on a generated test image. This separate Python version uses the same method as the web demonstration. Edits here affect the Python run only.</p>
+ <label class="file-line" for="python-code">vision.py</label>
+ <textarea id="python-code" maxlength="48000" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12" wrap="off"># Change 18 to 36 to find the faded washer.
+TOLERANCE = 18
+import sys
+if sys.platform == &quot;emscripten&quot; or len(sys.argv) == 1:
+    sys.argv = [&quot;vision.py&quot;, &quot;--scene&quot;, &quot;faded&quot;, &quot;--tolerance&quot;, str(TOLERANCE)]
+
+&quot;&quot;&quot;Aperture School of Technology | Inspect a conveyor by color.
+
+Python 3.9+ offline replay. The browser uses the same algorithm in JavaScript.
+All supplied scenes are generated examples. Run in an empty folder.
+
+    python3 vision.py
+    python3 vision.py --check
+    python3 vision.py --scene faded --tolerance 36 --save result.ppm
+    python3 vision.py --scene decoy --hole
+    python3 vision.py --train one.ppm --box 40 50 126 148 --test two.ppm
+    python3 vision.py --test two.ppm --target 35 103 139 207 --target 293 99 413 219
+
+For your own pictures use a local image editor to export 480 x 270 binary
+RGB PPM files (P6, 8 bits). Supply --box with --train. Each box is
+left top right bottom, in pixels from the top left, excluding right/bottom.
+On a local test picture, repeat --target for every true object to score it.
+Only --save writes a file. Saved pictures include your test frame and boxes.
+&quot;&quot;&quot;
+import argparse
+import json
+import math
+from pathlib import Path
+
+W, H = 480, 270
+MIN_PIXELS = 180
+
+
+def color(pixel):
+    &quot;&quot;&quot;Divide by total brightness before comparing pixel colors.&quot;&quot;&quot;
+    total = sum(pixel)
+    return tuple(v * 255 // total for v in pixel) if total else (0, 0, 0)
+
+
+def learn(pixels, box):
+    &quot;&quot;&quot;A box mostly filled by the object makes a good training sample.&quot;&quot;&quot;
+    left, top, right, bottom = box
+    sample = [color(pixels[y * W + x])
+              for y in range(top, bottom) for x in range(left, right)]
+    return tuple(sorted(channel)[len(sample) // 2] for channel in zip(*sample))
+
+
+def locate(pixels, model, tolerance, hole=False):
+    &quot;&quot;&quot;Runs without any labels. Group neighbors above, below, left and right.&quot;&quot;&quot;
+    mask = bytearray(W * H)
+    for i, pixel in enumerate(pixels):
+        distance2 = sum((v - ref) ** 2 for v, ref in zip(color(pixel), model))
+        mask[i] = int(distance2 &lt;= tolerance ** 2)
+
+    boxes = []
+    for start in range(len(mask)):
+        if mask[start] != 1:
+            continue
+        queue = [start]
+        mask[start] = 2
+        left, top, right, bottom = W, H, 0, 0
+        for point in queue:  # New neighbors append to this same queue.
+            x, y = point % W, point // W
+            left, right = min(left, x), max(right, x)
+            top, bottom = min(top, y), max(bottom, y)
+            for n in (point - 1 if x else -1,
+                      point + 1 if x + 1 &lt; W else -1, point - W, point + W):
+                if 0 &lt;= n &lt; len(mask) and mask[n] == 1:
+                    mask[n] = 2
+                    queue.append(n)
+        if len(queue) &lt; MIN_PIXELS:
+            continue
+        center = (left + right) // 2 + W * ((top + bottom) // 2)
+        if hole and mask[center]:
+            continue
+        boxes.append((left, top, right + 1, bottom + 1))
+    return boxes
+
+
+def iou(a, b):
+    def area(rect):
+        return (rect[2] - rect[0]) * (rect[3] - rect[1])
+    width = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    height = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    common = width * height
+    return common / (area(a) + area(b) - common)
+
+
+def score(boxes, truth):
+    if truth is None:
+        return {&quot;detections&quot;: len(boxes), &quot;targets&quot;: None, &quot;matched&quot;: None,
+                &quot;falsePositives&quot;: None, &quot;missed&quot;: None, &quot;precision&quot;: None,
+                &quot;recall&quot;: None, &quot;meanIoU&quot;: None}
+    pairs = [(-iou(box, label), i, j) for i, box in enumerate(boxes)
+             for j, label in enumerate(truth)]
+    used_boxes, used_labels, total = set(), set(), 0
+    for negative_overlap, i, j in sorted(pairs):
+        if -negative_overlap &lt; 0.50:
+            break
+        if i in used_boxes or j in used_labels:
+            continue
+        used_boxes.add(i)
+        used_labels.add(j)
+        total += -negative_overlap
+    n = len(used_boxes)
+    return {&quot;detections&quot;: len(boxes), &quot;targets&quot;: len(truth), &quot;matched&quot;: n,
+            &quot;falsePositives&quot;: len(boxes) - n, &quot;missed&quot;: len(truth) - n,
+            &quot;precision&quot;: round(n / len(boxes), 4) if boxes else None,
+            &quot;recall&quot;: round(n / len(truth), 4) if truth else None,
+            &quot;meanIoU&quot;: round(total / n, 4) if n else None}
+
+
+# The renderer is separate from inference. It uses geometry to make target
+# rectangles, never the detector&#x27;s predictions. Only washers are targets.
+SCENES = {
+    &quot;sample&quot;: [(&quot;brass&quot;, 174, 137, 79), (&quot;teal&quot;, 380, 101, 47),
+               (&quot;chrome&quot;, 356, 208, 23)],
+    &quot;line&quot;: [(&quot;brass&quot;, 87, 155, 52), (&quot;teal&quot;, 216, 97, 50),
+             (&quot;brass&quot;, 353, 159, 60), (&quot;chrome&quot;, 375, 57, 19),
+             (&quot;chrome&quot;, 182, 199, 22)],
+    &quot;faded&quot;: [(&quot;brass&quot;, 78, 94, 47), (&quot;brass&quot;, 398, 150, 51),
+              (&quot;faded&quot;, 222, 166, 58), (&quot;teal&quot;, 288, 67, 30)],
+    &quot;decoy&quot;: [(&quot;brass&quot;, 95, 155, 55), (&quot;stamp&quot;, 244, 97, 39),
+              (&quot;brass&quot;, 389, 159, 52), (&quot;teal&quot;, 193, 200, 22)],
+    &quot;paired&quot;: [(&quot;brass&quot;, 181, 136, 59), (&quot;brass&quot;, 299, 136, 59),
+               (&quot;teal&quot;, 69, 75, 28), (&quot;chrome&quot;, 413, 205, 21)]
+}
+MATERIAL = {&quot;brass&quot;: (245, 164, 51), &quot;teal&quot;: (43, 202, 195),
+            &quot;chrome&quot;: (155, 183, 218), &quot;faded&quot;: (209, 135, 85),
+            &quot;stamp&quot;: (245, 164, 51)}
+RAIL = [47, 43, 38, 25, 33, 81, 127, 87, 63, 58, 49, 54, 53, 42, 48,
+        68, 30, 20, 12, 18, 20]
+
+
+def belt(x, y):
+    edge, seam = min(y, H - y - 1), (x + 6) % 120
+    noise = (x * 31 + y * 83 + x * y * 41) % 11 - 5
+    wash = 1 - (x - 150) ** 2 / 180000 - (y - 76) ** 2 / 90000
+    v = 44 + 23 * wash + noise + (4 if (x + y) % 5 == 0 else 0)
+    if seam &lt; 4:
+        v = [12, 15, 36, 86][seam]
+    if edge in (22, H // 2 - 1):
+        v += 7 if seam % 12 &lt; 7 else -4
+    if edge &lt; 30:
+        v *= .50 + edge / 60
+    if edge &lt; 21:
+        v = RAIL[edge] + noise
+        if edge == 5 and 10 &lt; seam &lt; 52:
+            v = 205
+        d = (seam - 72) ** 2 + (edge - 10) ** 2
+        if d &lt; 20:
+            v = 117 if d &gt; 12 else (10 if edge == 10 else 45)
+    if 26 &lt; edge &lt; 32 and (x + y) % 19 &lt; 4:
+        v += 26
+    return int(v * .38), int(v * .73), int(v)
+
+
+def scene(name):
+    pixels = [belt(x, y) for y in range(H) for x in range(W)]
+    labels = []
+    for kind, cx, cy, radius in SCENES[name]:
+        if kind in (&quot;brass&quot;, &quot;faded&quot;):
+            labels.append((cx - radius, cy - radius, cx + radius, cy + radius))
+        square = kind == &quot;stamp&quot;
+
+        def distance(x, y):
+            return max(abs(x), abs(y)) if square else math.sqrt(x * x + y * y)
+
+        for y in range(max(0, cy - radius - 3), min(H, cy + radius + 14)):
+            for x in range(max(0, cx - radius - 3), min(W, cx + radius + 10)):
+                dx, dy = x + .5 - cx, y + .5 - cy
+                d = distance(dx, dy) / radius
+                below = distance(dx - 2, dy - 7) / radius
+                index = y * W + x
+                if below &lt; 1.12 and (square or below &gt; .26):
+                    shade = .28 if below &lt; .96 else .28 + 4 * (below - .96)
+                    pixels[index] = tuple(int(v * shade) for v in pixels[index])
+                if below &lt; 1 and (square or below &gt; .36):
+                    pixels[index] = (23, 34, 48)
+                if d &gt; 1 or (not square and d &lt; .34):
+                    continue
+                angle = math.atan2(dy, dx)
+                facing = math.cos(angle + 2.05)
+                light = (.72 + .15 * math.cos(2 * angle + 1.1)
+                         + .08 * math.sin(5 * angle - .9) + .05 * math.cos(10 * angle))
+                white = 0
+                if d &gt; .93:
+                    light = .65 + .27 * facing
+                if d &gt; .985:
+                    light, white = .77, 31
+                if .87 &lt; d &lt; .89 or .51 &lt; d &lt; .535:
+                    light *= .52
+                if d &lt; .43:
+                    light = .57 - .30 * facing
+                if .45 &lt; d &lt; .48:
+                    white = 22
+                if .57 &lt;= d &lt;= .8:
+                    white = int(20 * max(0, math.cos(2 * angle + 1.05)) ** 5)
+                    if kind == &quot;teal&quot; and math.sin(14 * angle) &gt; .35:
+                        light *= .55
+                    if square and abs(dy) &lt; radius * .13:
+                        light = .48
+                light += ((x * 71 + y * 17 + x * y * 23) % 13 - 6) * .003 + math.sin(d * 135) * .026
+                band = int(255 * light)
+                pixels[index] = tuple(min(255, v * band // 255 + white) for v in MATERIAL[kind])
+    return pixels, labels
+
+
+def read_ppm(path):
+    with path.open(&quot;rb&quot;) as stream:
+        header = []
+        while len(header) &lt; 4:
+            line = stream.readline(1024)
+            if not line:
+                break
+            header.extend(line.split(b&quot;#&quot;, 1)[0].split())
+        if header != [b&quot;P6&quot;, b&quot;480&quot;, b&quot;270&quot;, b&quot;255&quot;]:
+            raise ValueError(&quot;Expected a 480 x 270 binary RGB PPM (P6, max 255).&quot;)
+        data = stream.read(W * H * 3 + 1)
+        if len(data) != W * H * 3:
+            raise ValueError(&quot;Expected exactly one complete RGB frame.&quot;)
+        return list(zip(data[::3], data[1::3], data[2::3]))
+
+
+def save_ppm(path, pixels, boxes):
+    output = pixels.copy()
+    for x0, y0, x1, y1 in boxes:
+        for x in range(x0, x1):
+            output[y0 * W + x] = output[(y1 - 1) * W + x] = (101, 234, 215)
+        for y in range(y0, y1):
+            output[y * W + x0] = output[y * W + x1 - 1] = (101, 234, 215)
+    with path.open(&quot;xb&quot;) as stream:  # Never overwrite an original.
+        stream.write(b&quot;P6\n480 270\n255\n&quot;)
+        stream.write(bytes(v for color_tuple in output for v in color_tuple))
+
+
+def check():
+    pixels, truth = scene(&quot;sample&quot;)
+    model = learn(pixels, truth[0])
+    expected = [
+        (&quot;line&quot;, 18, False, 2, 2, 2, 1),
+        (&quot;faded&quot;, 18, False, 2, 3, 2, 1),
+        (&quot;faded&quot;, 36, False, 3, 3, 3, 1),
+        (&quot;decoy&quot;, 18, False, 3, 2, 2, 1),
+        (&quot;decoy&quot;, 18, True, 2, 2, 2, 1),
+        (&quot;paired&quot;, 18, False, 1, 2, 1, .5),
+    ]
+    for name, tolerance, hole, detected, targets, matched, mean in expected:
+        frame, labels = scene(name)
+        metrics = score(locate(frame, model, tolerance, hole), labels)
+        if (metrics[&quot;detections&quot;], metrics[&quot;targets&quot;], metrics[&quot;matched&quot;], metrics[&quot;meanIoU&quot;]) != (
+                detected, targets, matched, mean):
+            raise AssertionError((name, tolerance, hole, metrics))
+        print(json.dumps({&quot;scene&quot;: name, &quot;tolerance&quot;: tolerance, &quot;checkCenter&quot;: hole,
+                          &quot;output&quot;: metrics}))
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    args.add_argument(&quot;--check&quot;, action=&quot;store_true&quot;, help=&quot;Run six labeled regression tests&quot;)
+    args.add_argument(&quot;--scene&quot;, choices=[&quot;line&quot;, &quot;faded&quot;, &quot;decoy&quot;, &quot;paired&quot;], default=&quot;line&quot;)
+    args.add_argument(&quot;--tolerance&quot;, type=int, default=18)
+    args.add_argument(&quot;--hole&quot;, action=&quot;store_true&quot;, help=&quot;Reject regions with a matching center&quot;)
+    args.add_argument(&quot;--train&quot;, type=Path, help=&quot;Training picture in P6 format&quot;)
+    args.add_argument(&quot;--box&quot;, type=int, nargs=4)
+    args.add_argument(&quot;--test&quot;, type=Path, help=&quot;Test picture in P6 format&quot;)
+    args.add_argument(&quot;--target&quot;, action=&quot;append&quot;, type=int, nargs=4)
+    args.add_argument(&quot;--save&quot;, type=Path, help=&quot;Save a new P6 picture with detected boxes&quot;)
+    options = args.parse_args()
+    if options.check:
+        return check()
+    if not 3 &lt;= options.tolerance &lt;= 74:
+        args.error(&quot;Choose tolerance between 3 and 74.&quot;)
+    if options.train and not options.box:
+        args.error(&quot;Provide the training box with --box.&quot;)
+    if options.target and not options.test:
+        args.error(&quot;Only supply your own labels with --test.&quot;)
+    for x, y, r, b in ([options.box] if options.box else []) + (options.target or []):
+        if not (0 &lt;= x &lt; r &lt;= W and 0 &lt;= y &lt; b &lt;= H):
+            args.error(&quot;A box must fit the frame with positive height and width.&quot;)
+    try:
+        if options.train:
+            training, training_box = read_ppm(options.train), options.box
+        else:
+            training, sample = scene(&quot;sample&quot;)
+            training_box = options.box or sample[0]
+        model = learn(training, training_box)
+        frame, truth = (read_ppm(options.test), options.target) if options.test else scene(options.scene)
+        boxes = locate(frame, model, options.tolerance, options.hole)
+        if options.save:
+            save_ppm(options.save, frame, boxes)
+        print(json.dumps({&quot;colorModel&quot;: model, &quot;boxes&quot;: boxes, &quot;output&quot;: score(boxes, truth)}, indent=2))
+    except (OSError, ValueError) as problem:
+        args.error(str(problem))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+
+</textarea>
+ <div class="eng-buttons"><button id="run-python" class="primary">Run Python</button><button id="restore-python" class="secondary">Restore example</button><button class="text-link" id="save-python">Download .py ↓</button></div>
+ <pre role="status" id="python-output" tabindex="0">First run loads the Code Studio Python runtime on this device.</pre>
+ <p class="fine">Your code runs in a separate worker with no network access. Large programs and long loops may stop early.</p>
+</details>
+
+   <details class="eng-source" id="js-source"><summary>View the running JavaScript</summary>
+    <p>These are the instructions the browser uses to run the demonstration above.</p>
+    <a class="quiet" download="vision.js" href="/eng-vision.js?v=7c6eec9ada36">Download vision.js ↓</a>
+    <pre tabindex="0"><code>// Standalone, offline-friendly computer vision workbench. No camera or storage.
+function mountVision(host) {
+  &#x27;use strict&#x27;;
+  const W = 480, H = 270, MIN = 180, DEFAULT = 18;
+  // The fixtures have independent labels. The detector receives only RGBA pixels.
+  const fixtures = {
+    sample: [[&#x27;brass&#x27;,174,137,79],[&#x27;teal&#x27;,380,101,47],[&#x27;chrome&#x27;,356,208,23]],
+    line: [[&#x27;brass&#x27;,87,155,52],[&#x27;teal&#x27;,216,97,50],[&#x27;brass&#x27;,353,159,60],[&#x27;chrome&#x27;,375,57,19],[&#x27;chrome&#x27;,182,199,22]],
+    faded: [[&#x27;brass&#x27;,78,94,47],[&#x27;brass&#x27;,398,150,51],[&#x27;faded&#x27;,222,166,58],[&#x27;teal&#x27;,288,67,30]],
+    decoy: [[&#x27;brass&#x27;,95,155,55],[&#x27;stamp&#x27;,244,97,39],[&#x27;brass&#x27;,389,159,52],[&#x27;teal&#x27;,193,200,22]],
+    paired: [[&#x27;brass&#x27;,181,136,59],[&#x27;brass&#x27;,299,136,59],[&#x27;teal&#x27;,69,75,28],[&#x27;chrome&#x27;,413,205,21]]
+  };
+  const materials = {brass:[245,164,51],teal:[43,202,195],chrome:[155,183,218],faded:[209,135,85],stamp:[245,164,51]};
+  function scene(id) {
+    const pix = new Uint8ClampedArray(W*H*4), target=[];
+    const put=(x,y,r,g,b)=&gt;{
+      const i=4*(y*W+x);
+      pix[i]=Math.floor(r);pix[i+1]=Math.floor(g);pix[i+2]=Math.floor(b);pix[i+3]=255;
+    };
+    // Machined dark belt, brushed rails and fasteners.
+    for(let y=0;y&lt;H;y++) for(let x=0;x&lt;W;x++){
+      const edge=Math.min(y,H-y-1), seam=(x+6)%120;
+      const noise=((x*31+y*83+x*y*41)%11)-5;
+      const wash=1-(x-150)**2/180000-(y-76)**2/90000;
+      let v=44+23*wash+noise+((x+y)%5===0?4:0);
+      if(seam&lt;4) v=[12,15,36,86][seam];
+      if(edge===22||edge===H/2-1) v+=seam%12&lt;7?7:-4;
+      if(edge&lt;30) v*=.50+edge/60;
+      if(edge&lt;21){
+        v=([47,43,38,25,33,81,127,87,63,58,49,54,53,42,48,68,30,20,12,18,20][edge])+noise;
+        if(edge===5&amp;&amp;seam&gt;10&amp;&amp;seam&lt;52) v=205;
+        const d=(seam-72)**2+(edge-10)**2;
+        if(d&lt;20) v=d&gt;12?117:(edge===10?10:45);
+      }
+      if(edge&gt;26&amp;&amp;edge&lt;32&amp;&amp;(x+y)%19&lt;4) v+=26;
+      put(x,y,v*.38,v*.73,v);
+    }
+    for(const [k,cx,cy,r] of fixtures[id]){
+      if(k===&#x27;brass&#x27;||k===&#x27;faded&#x27;) target.push([cx-r,cy-r,cx+r,cy+r]);
+      const square=k===&#x27;stamp&#x27;, base=materials[k];
+      for(let y=Math.max(0,cy-r-3);y&lt;Math.min(H,cy+r+14);y++){
+        for(let x=Math.max(0,cx-r-3);x&lt;Math.min(W,cx+r+10);x++){
+          const dx=x+.5-cx,dy=y+.5-cy;
+          const dist=(a,b)=&gt;square?Math.max(Math.abs(a),Math.abs(b)):Math.sqrt(a*a+b*b);
+          const d=dist(dx,dy)/r, below=dist(dx-2,dy-7)/r, i=(y*W+x)*4;
+          if(below&lt;1.12&amp;&amp;(square||below&gt;.26)){
+            const a=below&lt;.96?.28:.28+4*(below-.96);
+            put(x,y,pix[i]*a,pix[i+1]*a,pix[i+2]*a);
+          }
+          if(below&lt;1&amp;&amp;(square||below&gt;.36)) put(x,y,23,34,48);
+          if(d&gt;1||(!square&amp;&amp;d&lt;.34)) continue;
+          const angle=Math.atan2(dy,dx),facing=Math.cos(angle+2.05);
+          let light=.72+.15*Math.cos(2*angle+1.1)+.08*Math.sin(5*angle-.9)+.05*Math.cos(10*angle);
+          let white=0;
+          if(d&gt;.93) light=.65+.27*facing;
+          if(d&gt;.985) {light=.77; white=31;}
+          if((d&gt;.87&amp;&amp;d&lt;.89)||(d&gt;.51&amp;&amp;d&lt;.535)) light*=.52;
+          if(d&lt;.43) light=.57-.30*facing;
+          if(d&gt;.45&amp;&amp;d&lt;.48) white=22;
+          if(d&gt;=.57&amp;&amp;d&lt;=.8){
+            white=Math.floor(20*Math.max(0,Math.cos(2*angle+1.05))**5);
+            if(k===&#x27;teal&#x27;&amp;&amp;Math.sin(14*angle)&gt;.35)light*=.55;
+            if(square&amp;&amp;Math.abs(dy)&lt;r*.13)light=.48;
+          }
+          light+=((x*71+y*17+x*y*23)%13-6)*.003+Math.sin(d*135)*.026;
+          const band=Math.floor(255*light);
+          put(x,y,...base.map(n=&gt;n*band/255+white));
+        }
+      }
+    }
+    return {pix,target,area:[0,0,W,H],id};
+  }
+
+  // RGB chromaticity suppresses changes in brightness. Median of the box
+  // tolerates incidental background if the sample is mostly the intended color.
+  function channel(pix,i,c) {
+    const sum=pix[i]+pix[i+1]+pix[i+2];
+    return sum?Math.floor(pix[i+c]*255/sum):0;
+  }
+  function learn(pix,[x0,y0,x1,y1]) {
+    const bins=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)];
+    for(let y=y0;y&lt;y1;y++)for(let x=x0;x&lt;x1;x++){
+      const i=4*(y*W+x);
+      for(let c=0;c&lt;3;c++)bins[c][channel(pix,i,c)]++;
+    }
+    const mid=(x1-x0)*(y1-y0)/2;
+    return bins.map(row=&gt;{
+      let n=0;
+      for(let j=0;j&lt;256;j++){n+=row[j];if(n&gt;mid)return j;}
+      throw Error(&#x27;Choose a larger sample.&#x27;);
+    });
+  }
+  function locate(pix,[x0,y0,x1,y1],model,limit,hollow) {
+    const mask = new Uint8Array(W*H), q=new Int32Array(W*H), boxes=[];
+    for(let y=y0;y&lt;y1;y++)for(let x=x0;x&lt;x1;x++){
+      const idx=y*W+x, i=idx*4;
+      let d=0;
+      for(let c=0;c&lt;3;c++)d+=(channel(pix,i,c)-model[c])**2;
+      if(d&lt;=limit*limit)mask[idx]=1;
+    }
+    function push(j,end){
+      if(mask[j]===1){q[end++]=j;mask[j]=2;}
+      return end;
+    }
+    for(let p=0;p&lt;mask.length;p++){
+      if(mask[p]!==1)continue;
+      let left=W,top=H,right=0,bottom=0,end=push(p,0);
+      for(let j=0;j&lt;end;j++){
+        const t=q[j],x=t%W,y=Math.floor(t/W);
+        left=Math.min(x,left);right=Math.max(x,right);top=Math.min(y,top);bottom=Math.max(y,bottom);
+        if(x&gt;0)end=push(t-1,end);
+        if(x&lt;W-1)end=push(t+1,end);
+        if(y&gt;0)end=push(t-W,end);
+        if(y&lt;H-1)end=push(t+W,end);
+      }
+      if(end&lt;MIN)continue;
+      const center=Math.floor((left+right)/2)+W*Math.floor((top+bottom)/2);
+      if(hollow&amp;&amp;mask[center])continue;
+      boxes.push([left,top,right+1,bottom+1]);
+    }
+    return {boxes,mask};
+  }
+  function overlap(a,b){
+    const area=r=&gt;(r[2]-r[0])*(r[3]-r[1]);
+    const common=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*
+      Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+    return common/(area(a)+area(b)-common);
+  }
+  function measure(boxes,truth){
+    const available=new Set(truth.keys()),pairs=[],hits=new Set();
+    for(const [i,b] of boxes.entries())for(const [j,t] of truth.entries()){
+      const o=overlap(b,t);
+      if(o&gt;=.5)pairs.push({i,j,o});
+    }
+    let total=0;
+    // One detection per label. Ties follow scan order.
+    for(const {i,j,o} of pairs.sort((a,b)=&gt;b.o-a.o||a.i-b.i||a.j-b.j)){
+      if(hits.has(i)||!available.has(j))continue;
+      hits.add(i);available.delete(j);total+=o;
+    }
+    const count=hits.size, round=n=&gt;Number(n.toFixed(4));
+    return {hits,misses:available,stats:{
+      detections:boxes.length,targets:truth.length,matched:count,falsePositives:boxes.length-count,
+      missed:truth.length-count,precision:boxes.length?round(count/boxes.length):null,
+      recall:truth.length?round(count/truth.length):null,meanIoU:count?round(total/count):null
+    }};
+  }
+  // Viewer. The scored frames are never painted with annotations.
+  host.innerHTML=`
+    &lt;div class=&quot;ev-tools&quot;&gt;
+      &lt;label class=&quot;ev-select&quot;&gt;&lt;span&gt;Test scene&lt;/span&gt;
+        &lt;select data-v=&quot;case&quot;&gt;
+          &lt;option value=&quot;line&quot;&gt;Packing line&lt;/option&gt;
+          &lt;option value=&quot;faded&quot;&gt;Faded finish&lt;/option&gt;
+          &lt;option value=&quot;decoy&quot;&gt;Look-alike&lt;/option&gt;
+          &lt;option value=&quot;paired&quot;&gt;Touching parts&lt;/option&gt;
+          &lt;option value=&quot;photo&quot; hidden&gt;My test photo&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;ev-range&quot;&gt;&lt;span&gt;Color tolerance &lt;output data-v=&quot;value&quot;&gt;18&lt;/output&gt;&lt;/span&gt;
+        &lt;input data-v=&quot;limit&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;74&quot; step=&quot;1&quot; value=&quot;18&quot;&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;ev-option&quot;&gt;&lt;input data-v=&quot;hollow&quot; type=&quot;checkbox&quot;&gt;Check for a hole&lt;/label&gt;
+      &lt;div class=&quot;ev-go&quot;&gt;
+        &lt;button data-v=&quot;reset&quot; type=&quot;button&quot;&gt;Reset&lt;/button&gt;
+        &lt;button data-v=&quot;run&quot; type=&quot;button&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;▶&lt;/span&gt; Run detector&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ev-frames&quot;&gt;
+      &lt;section class=&quot;ev-frame&quot;&gt;
+        &lt;div class=&quot;ev-title&quot;&gt;
+          &lt;strong&gt;&lt;b&gt;01&lt;/b&gt; Teach a color&lt;/strong&gt;
+          &lt;label class=&quot;ev-pick&quot;&gt;Choose photo&lt;input data-v=&quot;trainFile&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/webp,image/png&quot; aria-label=&quot;Choose local training photo&quot;&gt;&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;canvas data-v=&quot;train&quot; width=&quot;960&quot; height=&quot;540&quot; tabindex=&quot;0&quot; aria-label=&quot;Training frame. Drag a box over a single object. Use arrow keys to move the box and Shift plus arrows to resize.&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;ev-caption&quot;&gt;
+          &lt;span data-v=&quot;sampleNote&quot;&gt;Box one brass washer.&lt;/span&gt;
+          &lt;button data-v=&quot;retrain&quot; type=&quot;button&quot;&gt;Use sample&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;ev-frame&quot;&gt;
+        &lt;div class=&quot;ev-title&quot;&gt;
+          &lt;strong&gt;&lt;b&gt;02&lt;/b&gt; Find matches&lt;/strong&gt;
+          &lt;label class=&quot;ev-pick&quot;&gt;Choose photo&lt;input data-v=&quot;testFile&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/webp,image/png&quot; aria-label=&quot;Choose local test photo&quot;&gt;&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;canvas data-v=&quot;test&quot; width=&quot;960&quot; height=&quot;540&quot; role=&quot;img&quot; aria-label=&quot;Packing line with two brass washers, one blue ring and two steel rings.&quot;&gt;&lt;/canvas&gt;
+        &lt;div class=&quot;ev-caption&quot;&gt;
+          &lt;span class=&quot;ev-key&quot;&gt;&lt;span&gt;Reference&lt;/span&gt;&lt;span&gt;Detected&lt;/span&gt;&lt;/span&gt;
+          &lt;label class=&quot;ev-option&quot;&gt;&lt;input data-v=&quot;mask&quot; type=&quot;checkbox&quot;&gt;See mask&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div data-v=&quot;annotations&quot; class=&quot;ev-mark&quot; hidden&gt;
+          &lt;span data-v=&quot;markNote&quot;&gt;Optional. Drag a box around every target for scoring.&lt;/span&gt;
+          &lt;button type=&quot;button&quot; data-v=&quot;label&quot;&gt;Add box&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-v=&quot;undo&quot;&gt;Undo&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ev-report&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+      &lt;div class=&quot;ev-scores&quot;&gt;
+        &lt;div&gt;&lt;span&gt;Detected&lt;/span&gt;&lt;strong data-v=&quot;objects&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Precision&lt;/span&gt;&lt;strong data-v=&quot;p&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Recall&lt;/span&gt;&lt;strong data-v=&quot;r&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Mean IoU&lt;/span&gt;&lt;strong data-v=&quot;iou&quot;&gt;—&lt;/strong&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ev-summary&quot;&gt;
+        &lt;strong data-v=&quot;labelText&quot;&gt;&lt;/strong&gt;
+        &lt;span data-v=&quot;insight&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p data-v=&quot;error&quot; class=&quot;ev-error&quot; role=&quot;alert&quot; hidden&gt;&lt;/p&gt;
+    &lt;div class=&quot;ev-credit&quot;&gt;
+      &lt;span data-v=&quot;source&quot;&gt;Generated scenes · JavaScript runs on your device.&lt;/span&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Photos, controls &amp;amp; scoring&lt;/summary&gt;
+        &lt;div&gt;
+          &lt;p&gt;Use photos of objects only. JPEG, PNG or WebP, up to 8 MB and 20 megapixels. Photos stay in this tab. Reset clears both. The original files stay on your device.&lt;/p&gt;
+          &lt;p&gt;Drag a tight box around an object in the left frame. On a keyboard, focus the image, then use the arrows to move and Shift + arrows to resize. Choose a different test image. For optional scoring, mark every target on your test photo. Use Enter to save a keyboard selection.&lt;/p&gt;
+          &lt;p&gt;Run learns the median color proportions in your box, then searches a separate 480 × 270 frame. Higher tolerance admits more colors. Touching pixels form one region. Regions under 180 pixels drop out. The hole check rejects regions whose middle pixel matches.&lt;/p&gt;
+          &lt;p&gt;Dashed boxes mark targets. A detection counts if intersection divided by union (IoU) is at least 0.50, pairing the strongest overlaps first and using each box once. Precision is the share of detections matched. Recall is the share of targets found. Mean IoU averages matched pairs only. A dash means there is no denominator.&lt;/p&gt;
+          &lt;p&gt;Built-in scores measure brass washer detection in generated scenes. Changing the sample keeps those labels. Your own labels are self-reported. This color model cannot recognize an object by meaning.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;`;
+  const get=k=&gt;host.querySelector(&#x27;[data-v=&quot;&#x27;+k+&#x27;&quot;]&#x27;);
+  const say=(k,t)=&gt;{get(k).textContent=t;};
+  const train=get(&#x27;train&#x27;), test=get(&#x27;test&#x27;), selector=get(&#x27;case&#x27;);
+  const context=c=&gt;c.getContext(&#x27;2d&#x27;,{alpha:false});
+  const buffer=document.createElement(&#x27;canvas&#x27;);buffer.width=W;buffer.height=H;
+  const source=context(buffer);
+  const images={}; // Built-in frames only. Local photos are never cached.
+  const loadScene=id=&gt;images[id]||(images[id]=scene(id));
+  const token={train:0,test:0},pending={train:false,test:false};
+  let reference,frame,selection,view,runData=null,playing=0,scan=0,drag=null,mark=null;
+  function inputs(){
+    return {training:reference.id,scene:frame.id,tolerance:Number(get(&#x27;limit&#x27;).value),
+      checkCenter:get(&#x27;hollow&#x27;).checked,reference:frame.id===&#x27;photo&#x27;?(frame.target.length?&#x27;user&#x27;:&#x27;none&#x27;):&#x27;generated&#x27;};
+  }
+  function result(){
+    return {status:pending.train||pending.test?&#x27;loading&#x27;:runData?&#x27;complete&#x27;:&#x27;ready&#x27;,input:inputs(),
+      output:runData?{...runData.stats}:null};
+  }
+  const pct=n=&gt;n==null?&#x27;—&#x27;:(n*100).toFixed(1).replace(/\.0$/,&#x27;&#x27;)+&#x27;%&#x27;;
+  const guides={
+    line:&#x27;Find the two brass washers. Then test the faded finish.&#x27;,
+    faded:&#x27;One washer has faded. Increase tolerance to recover the missed part.&#x27;,
+    decoy:&#x27;One gold part is solid. Try the hole check to reject a false alarm.&#x27;,
+    paired:&#x27;Two washers touch. Can a color mask separate them?&#x27;,
+    photo:&#x27;Choose a distinct training photo and draw a tight box around the object.&#x27;
+  };
+  const descriptions={
+    line:&#x27;Two brass washers, one teal ring and two steel rings on a conveyor.&#x27;,
+    faded:&#x27;Two bright brass washers, one dull brass washer and one teal ring.&#x27;,
+    decoy:&#x27;Two brass washers, a gold square and one small teal ring.&#x27;,
+    paired:&#x27;Two brass washers touch at their outside edges.&#x27;,
+    photo:&#x27;Local test photo. Mark optional targets with Add box and the arrow keys.&#x27;
+  };
+  function report(){
+    const stats=runData?.stats, targets=frame.target.length;
+    say(&#x27;objects&#x27;,String(stats?.detections??&#x27;—&#x27;));
+    say(&#x27;p&#x27;,pct(stats?.precision));say(&#x27;r&#x27;,pct(stats?.recall));
+    say(&#x27;iou&#x27;,stats?.meanIoU==null?&#x27;—&#x27;:stats.meanIoU.toFixed(2));
+    const local=reference.id===&#x27;photo&#x27;||frame.id===&#x27;photo&#x27;;
+    say(&#x27;source&#x27;,(local?&#x27;Local photos stay in this tab&#x27;:&#x27;Generated training and test scenes&#x27;)+&#x27; · Detector runs in JavaScript.&#x27;);
+    const head=stats&amp;&amp;targets?stats.matched+&#x27; of &#x27;+targets+&#x27; matched · &#x27;+stats.falsePositives+&#x27; false · &#x27;+stats.missed+&#x27; missed&#x27;:
+      stats?&#x27;Unlabeled photo · no score&#x27;:(targets?targets+&#x27; reference boxes&#x27;:&#x27;No labels yet&#x27;);
+    say(&#x27;labelText&#x27;,head);
+    let tip=guides[frame.id];
+    if(stats){
+      if(frame.id===&#x27;photo&#x27;)tip=targets?&#x27;Scored against your labels. Box all targets for a fair comparison.&#x27;:&#x27;Mark the targets in your photo to measure accuracy.&#x27;;
+      else if(frame.id===&#x27;paired&#x27;&amp;&amp;stats.meanIoU===.5)tip=&#x27;One box spans two washers. Only one can count. Inspect the mask.&#x27;;
+      else if(stats.missed&gt;0&amp;&amp;frame.id===&#x27;faded&#x27;)tip=&#x27;The dull ring lies outside this color range. Try tolerance 36.&#x27;;
+      else if(stats.falsePositives&gt;0&amp;&amp;frame.id===&#x27;decoy&#x27;)tip=&#x27;The square has the same color. Enable the hole check and run again.&#x27;;
+      else if(stats.missed&gt;0||stats.falsePositives&gt;0)tip=&#x27;Inspect the mask. Try a tighter sample or a different tolerance.&#x27;;
+      else if(frame.id===&#x27;line&#x27;)tip=&#x27;Next test a tougher scene. Choose Faded finish, then run again.&#x27;;
+      else tip=&#x27;All labels matched in this scene. Try the touching parts next.&#x27;;
+    }
+    say(&#x27;insight&#x27;,tip);
+    say(&#x27;sampleNote&#x27;,&#x27;Sample &#x27;+(selection[2]-selection[0])+&#x27; × &#x27;+(selection[3]-selection[1])+&#x27; px · Drag to change&#x27;);
+    get(&#x27;annotations&#x27;).hidden=frame.id!==&#x27;photo&#x27;;
+    get(&#x27;undo&#x27;).disabled=!targets||!!mark;
+    say(&#x27;label&#x27;,mark?&#x27;Save box&#x27;:&#x27;Add box&#x27;);
+    say(&#x27;markNote&#x27;,mark?&#x27;Drag, then save. Escape cancels.&#x27;:&#x27;Mark each target for scoring · &#x27;+targets+&#x27; of 24 boxes&#x27;);
+    get(&#x27;label&#x27;).disabled=targets&gt;=24&amp;&amp;!mark;
+    test.tabIndex=mark?0:-1;
+    test.classList.toggle(&#x27;ev-edit&#x27;,!!mark);
+    test.setAttribute(&#x27;aria-label&#x27;,mark?&#x27;Drag a box. Use arrows to move, Shift plus arrows to resize, Enter to save or Escape to cancel.&#x27;:
+      descriptions[frame.id]+(stats?&#x27; &#x27;+head:&#x27;&#x27;));
+    get(&#x27;run&#x27;).disabled=!!mark||pending.train||pending.test;
+    get(&#x27;mask&#x27;).disabled=!runData;
+  }
+  function paint(canvas,pic,mask){
+    source.putImageData(new ImageData(pic.pix,W,H),0,0);
+    if(mask){
+      const m=source.getImageData(0,0,W,H);
+      for(let i=0;i&lt;mask.length;i++){
+        const j=i*4;
+        m.data[j]=mask[i]?92:7;m.data[j+1]=mask[i]?237:20;m.data[j+2]=mask[i]?204:39;
+      }
+      source.putImageData(m,0,0);
+    }
+    const ctx=context(canvas);ctx.setTransform(2,0,0,2,0,0);ctx.drawImage(buffer,0,0);
+    return ctx;
+  }
+  function box(ctx,[x,y,x1,y1],color,tag=&#x27;&#x27;,dashed=false,inset=0){
+    const w=x1-x,h=y1-y;
+    ctx.save();ctx.lineWidth=1.7;ctx.strokeStyle=color;
+    ctx.shadowColor=&#x27;#041022&#x27;;ctx.shadowBlur=5;
+    if(dashed)ctx.setLineDash([5,4]);
+    ctx.strokeRect(x-inset,y-inset,w+2*inset,h+2*inset);
+    if(tag){
+      ctx.fillStyle=color;ctx.font=&#x27;bold 12px system-ui&#x27;;ctx.setLineDash([]);
+      const width=ctx.measureText(tag).width+12,xx=Math.min(W-width,Math.max(0,x-inset)),yy=y&gt;=22?y-20:y;
+      ctx.fillRect(xx,yy,width,19);ctx.shadowBlur=0;ctx.fillStyle=&#x27;#041629&#x27;;ctx.fillText(tag,xx+6,yy+14);
+    }
+    ctx.restore();
+  }
+  function sample(){
+    const ctx=paint(train,reference);
+    const [x,y,x1,y1]=selection;
+    ctx.fillStyle=&#x27;rgba(3,12,31,.37)&#x27;;ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(x,y,x1-x,y1-y);
+    ctx.fill(&#x27;evenodd&#x27;);
+    box(ctx,selection,&#x27;#ffd391&#x27;,&#x27;Sample&#x27;);
+    ctx.fillStyle=&#x27;#ffeec6&#x27;;
+    for(const a of [x,x1])for(const b of [y,y1])ctx.fillRect(a-2.5,b-2.5,5,5);
+  }
+  function stage(progress=1){
+    const ctx=paint(test,frame,get(&#x27;mask&#x27;).checked&amp;&amp;runData?.mask);
+    if(runData){
+      for(const [i,b] of runData.boxes.entries()){
+        if(b[0]&gt;W*progress)continue;
+        const wrong=frame.target.length&amp;&amp; !runData.hits.has(i);
+        box(ctx,b,wrong?&#x27;#ff9786&#x27;:&#x27;#65ead7&#x27;,wrong?&#x27;False&#x27;:String(i+1).padStart(2,&#x27;0&#x27;));
+      }
+    }
+    for(const [i,b] of frame.target.entries()){
+      const missed=runData?.misses.has(i);
+      box(ctx,b,&#x27;#ffdb96&#x27;,missed&amp;&amp;progress===1?&#x27;Miss&#x27;:&#x27;&#x27;,true,3);
+    }
+    if(mark)box(ctx,mark,&#x27;#ffdb96&#x27;,&#x27;Label&#x27;);
+    if(progress&lt;1){
+      const spot=progress*W,grad=ctx.createLinearGradient(spot-65,0,spot,0);
+      grad.addColorStop(0,&#x27;rgba(70,255,216,0)&#x27;);grad.addColorStop(1,&#x27;rgba(70,255,216,.34)&#x27;);
+      ctx.fillStyle=grad;ctx.fillRect(spot-65,0,65,H);ctx.fillStyle=&#x27;#98ffeb&#x27;;ctx.fillRect(spot,0,2,H);
+    }
+  }
+  function stop(){cancelAnimationFrame(playing);playing=0;}
+  function invalidate(){
+    stop();runData=null;get(&#x27;mask&#x27;).checked=false;
+    say(&#x27;value&#x27;,get(&#x27;limit&#x27;).value);sample();stage();report();
+  }
+  function run(){
+    if(pending.train||pending.test||mark)return result();
+    stop();
+    const model=learn(reference.pix,selection);
+    const {boxes,mask}=locate(frame.pix,frame.area,model,Number(get(&#x27;limit&#x27;).value),get(&#x27;hollow&#x27;).checked);
+    const judged=frame.target.length?measure(boxes,frame.target):
+      {hits:new Set(),misses:new Set(),stats:{detections:boxes.length,targets:null,matched:null,falsePositives:null,missed:null,precision:null,recall:null,meanIoU:null}};
+    runData={...judged,boxes,mask};
+    report();sample();
+    if(matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches||document.hidden)stage();
+    else {
+      scan=performance.now();
+      const tick=now=&gt;{
+        const progress=Math.min(1,Math.max(0,(now-scan)/1050));
+        stage(progress);
+        if(progress&lt;1)playing=requestAnimationFrame(tick);
+        else playing=0;
+      };
+      tick(scan);
+    }
+    return result();
+  }
+  function clearError(){say(&#x27;error&#x27;,&#x27;&#x27;);get(&#x27;error&#x27;).hidden=true;}
+  function newSample(){
+    token.train++;pending.train=false;
+    reference=loadScene(&#x27;sample&#x27;);selection=reference.target[0].slice();
+    get(&#x27;trainFile&#x27;).value=&#x27;&#x27;;drag=null;
+  }
+  function chooseScene(id){
+    token.test++;pending.test=false;
+    frame=loadScene(id);drag=null;mark=null;selector.value=id;
+    selector.querySelector(&#x27;[value=&quot;photo&quot;]&#x27;).hidden=true;
+    get(&#x27;testFile&#x27;).value=&#x27;&#x27;;clearError();invalidate();
+  }
+  function reset(){
+    get(&#x27;limit&#x27;).value=String(DEFAULT);get(&#x27;hollow&#x27;).checked=false;
+    newSample();chooseScene(&#x27;line&#x27;);return result();
+  }
+  function centered([x,y,r,b]){
+    return [Math.floor(x+(r-x)*.32),Math.floor(y+(b-y)*.26),Math.ceil(x+(r-x)*.68),Math.ceil(y+(b-y)*.74)];
+  }
+  async function importPhoto(side){
+    const input=get(side+&#x27;File&#x27;), file=input.files[0];
+    if(!file)return;
+    input.value=&#x27;&#x27;;
+    const turn=++token[side];pending[side]=true;drag=null;clearError();invalidate();
+    let pic;
+    try{
+      if(![&#x27;image/png&#x27;,&#x27;image/jpeg&#x27;,&#x27;image/webp&#x27;].includes(file.type)||file.size&gt;8000000||!file.size)
+        throw Error(&#x27;file&#x27;);
+      const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+      if(!((bytes[0]===255&amp;&amp;bytes[1]===216&amp;&amp;bytes[2]===255)||
+        (bytes[0]===137&amp;&amp;bytes[1]===80&amp;&amp;bytes[2]===78&amp;&amp;bytes[3]===71)||
+        (String.fromCharCode(...bytes.slice(0,4))===&#x27;RIFF&#x27;&amp;&amp;String.fromCharCode(...bytes.slice(8,12))===&#x27;WEBP&#x27;)))throw Error(&#x27;file&#x27;);
+      if(token[side]!==turn)return;
+      pic=await createImageBitmap(file);
+      if(token[side]!==turn)return;
+      if(pic.width*pic.height&gt;20000000||!pic.width||!pic.height)throw Error(&#x27;size&#x27;);
+      const scale=Math.min(W/pic.width,H/pic.height);
+      const w=Math.round(pic.width*scale),h=Math.round(pic.height*scale);
+      if(w&lt;24||h&lt;24)throw Error(&#x27;size&#x27;);
+      const x=Math.floor((W-w)/2),y=Math.floor((H-h)/2);
+      source.fillStyle=&#x27;#071229&#x27;;source.fillRect(0,0,W,H);
+      source.drawImage(pic,0,0,pic.width,pic.height,x,y,w,h);
+      const loaded={id:&#x27;photo&#x27;,area:[x,y,x+w,y+h],pix:source.getImageData(0,0,W,H).data,target:[]};
+      if(side===&#x27;train&#x27;){
+        reference=loaded;selection=centered(loaded.area);
+      }else{
+        frame=loaded;mark=null;
+        selector.querySelector(&#x27;[value=&quot;photo&quot;]&#x27;).hidden=false;selector.value=&#x27;photo&#x27;;
+      }
+    }catch{
+      if(token[side]===turn){
+        say(&#x27;error&#x27;,&#x27;This photo could not open. Choose a JPEG, PNG or WebP under 8 MB and 20 megapixels. Avoid very narrow panoramas. The previous frame is unchanged.&#x27;);
+        get(&#x27;error&#x27;).hidden=false;
+      }
+    }finally{
+      pic?.close();
+      if(token[side]===turn){pending[side]=false;invalidate();}
+    }
+  }
+  function edit(canvas){
+    const isTrain=canvas===train;
+    const area=()=&gt;isTrain?reference.area:frame.area;
+    const current=()=&gt;isTrain?selection:mark;
+    const clamp=(a,v,b)=&gt;Math.min(b,Math.max(a,v));
+    function assign(rect){
+      if(isTrain)selection=rect;
+      else mark=rect;
+    }
+    const point=e=&gt;{
+      const r=canvas.getBoundingClientRect(),[a,b,c,d]=area();
+      return [clamp(a,Math.round(W*(e.clientX-r.left)/r.width),c),clamp(b,Math.round(H*(e.clientY-r.top)/r.height),d)];
+    };
+    function refresh(){if(isTrain)sample();else stage();}
+    function shifted(rect,dx,dy,resize){
+      const [a,b,c,d]=area(),[x,y,r,t]=rect;
+      if(resize)return [x,y,clamp(x+4,r+dx,c),clamp(y+4,t+dy,d)];
+      dx=clamp(a-x,dx,c-r);dy=clamp(b-y,dy,d-t);return [x+dx,y+dy,r+dx,t+dy];
+    }
+    canvas.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
+      if(!current()||e.button!==0||!e.isPrimary||drag)return;
+      canvas.setPointerCapture(e.pointerId);
+      drag={canvas,start:point(e),before:current().slice(),id:e.pointerId};
+      invalidate();
+    });
+    const match=e=&gt;drag?.canvas===canvas&amp;&amp;drag.id===e.pointerId;
+    canvas.addEventListener(&#x27;pointermove&#x27;,e=&gt;{
+      if(!match(e))return;
+      const [x,y]=drag.start,[r,b]=point(e);
+      if(Math.abs(x-r)&lt;4||Math.abs(y-b)&lt;4)return;
+      assign([Math.min(x,r),Math.min(y,b),Math.max(x,r),Math.max(y,b)]);refresh();
+    });
+    canvas.addEventListener(&#x27;pointerup&#x27;,e=&gt;{
+      if(!match(e))return;
+      const [x,y]=drag.start,[r,b]=point(e);
+      if(Math.abs(x-r)&gt;=4&amp;&amp;Math.abs(y-b)&gt;=4)assign([Math.min(x,r),Math.min(y,b),Math.max(x,r),Math.max(y,b)]);
+      else{
+        const [l,t,rr,bb]=drag.before;
+        assign(shifted(drag.before,Math.round(x-(l+rr)/2),Math.round(y-(t+bb)/2),false));
+      }
+      drag=null;invalidate();
+    });
+    for(const name of [&#x27;pointercancel&#x27;,&#x27;lostpointercapture&#x27;])canvas.addEventListener(name,e=&gt;{
+      if(!match(e))return;
+      assign(drag.before);drag=null;invalidate();
+    });
+    canvas.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+      if(!current())return;
+      const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(dir){e.preventDefault();const step=e.altKey?1:4;assign(shifted(current(),dir[0]*step,dir[1]*step,e.shiftKey));invalidate();}
+      if(!isTrain&amp;&amp;e.key===&#x27;Enter&#x27;){e.preventDefault();get(&#x27;label&#x27;).click();}
+      if(!isTrain&amp;&amp;e.key===&#x27;Escape&#x27;){e.preventDefault();mark=null;drag=null;invalidate();get(&#x27;label&#x27;).focus();}
+    });
+  }
+  get(&#x27;reset&#x27;).addEventListener(&#x27;click&#x27;,reset);
+  get(&#x27;run&#x27;).addEventListener(&#x27;click&#x27;,run);
+  get(&#x27;retrain&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{newSample();clearError();invalidate();});
+  get(&#x27;limit&#x27;).addEventListener(&#x27;input&#x27;,invalidate);
+  get(&#x27;hollow&#x27;).addEventListener(&#x27;change&#x27;,invalidate);
+  get(&#x27;mask&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{stop();stage();});
+  for(const side of [&#x27;train&#x27;,&#x27;test&#x27;])get(side+&#x27;File&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;importPhoto(side));
+  selector.addEventListener(&#x27;change&#x27;,()=&gt;{if(selector.value!==&#x27;photo&#x27;)chooseScene(selector.value);});
+  get(&#x27;label&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+    if(frame.id!==&#x27;photo&#x27;)return;
+    if(mark){frame.target.push(mark);mark=null;invalidate();get(&#x27;undo&#x27;).focus();}
+    else{mark=centered(frame.area);invalidate();test.focus();}
+  });
+  get(&#x27;undo&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{frame.target.pop();invalidate();});
+  edit(train);edit(test);reset();
+  return {run,reset,result};
+}
+
+</code></pre>
+   </details>
+   <div class="eng-buttons"><button class="secondary" id="download-source">Download project files</button><a class="quiet" href="/studio">Open Code Studio ↗</a></div>
+   <p class="fine" id="file-status" role="status">Includes a runnable web project and README for your own GitHub repository. You decide what to publish.</p>
+  </section>
+  <section id="measure" class="eng-block">
+   <div class="heading-pair"><div><span class="eyebrow">Measure it &nbsp; / &nbsp; Run A and run B</span>
+   <h2>Change one thing.</h2><p>Use the faded finish scene. Change tolerance without moving the training box. Then test whether the new setting also rejects a solid square.</p></div><a href="#run" class="secondary">Back to controls ↑</a></div>
+   <div class="result-pair" id="results"></div>
+   <div id="comparison" aria-live="polite"></div>
+   <div class="eng-buttons"><button id="clear-runs" class="text-link" hidden>Clear saved runs</button></div>
+   <div class="eng-pair eng-lists">
+    <div><h3>Tests to reproduce</h3><ol><li>Packing line at 18 should find both targets with mean IoU 1.00. In Faded finish, recall should rise from 66.7% to 100% at 36.</li><li>Look-alike at 18 has one false detection. The center check raises precision from 66.7% to 100%.</li><li>On Touching parts at 18 with the hole test off, one merged box covers two washers. Expect 50% recall and mean IoU 0.50.</li></ol></div>
+    <div><h3>Where the model falls short</h3><ul><li>Generated scenes test specific cases. They cannot establish accuracy on real photographs.</li><li>The model learns color proportions. Similar colors can fool it, and touching objects may merge.</li><li>Local photos stay in memory in this tab. No camera, recognition service or image upload is involved. Scores on your photos depend on your own labels.</li><li>Mean intersection over union covers matched pairs only. A dash means the metric is undefined.</li></ul></div>
+   </div>
+  </section>
+  <section id="build" class="eng-block eng-pair">
+   <div><span class="eyebrow">Build it &nbsp; / &nbsp; Hands-on lesson</span><h2>Make your version.</h2>
+    <h3>What you need</h3><ul><li>JavaScript runs locally in the browser. Both canvas images use 480 × 270 analysis frames.</li><li>The color model uses one median per RGB proportion. Tolerance sets the Euclidean distance cutoff.</li><li>Four-connected components need at least 180 matching pixels. The optional hole test checks one center pixel.</li><li>The offline Python 3 script recreates the four generated tests without packages. Run python3 vision.py --check.</li></ul>
+    <div class="eng-buttons"><a class="quiet" href="/frontier?project=jetson">Try the robotics decision lab ↗</a></div></div>
+   <div><h3>Build and test</h3><ol class="steps"><li>Start with Packing line. Leave the sample around one washer and run the detector.</li><li>Switch to Faded finish. Run at 18, inspect the mask, then increase tolerance to 36 and run again.</li><li>Try Look-alike at 18. Turn on Check for a hole to exclude the solid square.</li><li>Reset and choose two object photos, one per frame. Box the object in the first. Mark every target in the second and compare your result with the generated scenes.</li></ol></div>
+  </section>
+  <section id="report" class="eng-block eng-pair">
+   <div><span class="eyebrow">Present it &nbsp; / &nbsp; Computer vision engineer</span><h2>Prove what changed.</h2>
+    <p>Keep your two runs, your own decisions and any failures together. Credit the starter code and explain your contribution.</p>
+    <h3>Practice the interview</h3><ol><li>A factory loses money on both missed parts and false alarms. Which tolerance would you ship, and what new evidence would you collect first?</li><li>Why can mean IoU be perfect while recall is poor? What would separate two washers that touch?</li></ol>
+    <a class="quiet" href="/pathway-google">Try a related challenge →</a>
+   </div>
+   <div class="eng-notes">
+    <h3>My build report</h3><p class="fine">Include results, project code and a short explanation. Leave out names and contact details. Notes stay on this page until you download them.</p>
+    <label>What did you change?<textarea id="change" maxlength="1400" rows="2" placeholder="I changed … because I expected …"></textarea></label>
+    <label>What did you measure?<textarea id="evidence" maxlength="1400" rows="2" placeholder="My first run … On the next run …"></textarea></label>
+    <label>What would you try next?<textarea id="next" maxlength="1000" rows="2" placeholder="One limitation I still need to test …"></textarea></label>
+    <div class="eng-buttons"><button class="primary" id="download-report">Download report</button><button class="secondary" id="download-bundle">Project + report</button></div>
+    <p class="fine" id="report-status" role="status"></p>
+   </div>
+  </section>
+  <section class="eng-offer">
+    <div><span class="eyebrow">Aperture coaching</span><h2>Bring your test results.</h2>
+    <p>Use your report in a one-to-one session. Practice explaining a design choice, review the evidence and draft a portfolio entry. The report stays private until you choose to share it.</p></div>
+    <div class="eng-buttons"><a class="primary" href="/book?minutes=60">Book 60 min · $250 ↗</a><a class="secondary" href="/camps?project=teachable">Machine learning camp · $149 →</a></div>
+  </section>
+</main>
+<section class="path-directory" aria-label="Affiliations"><span class="eyebrow">Affiliations</span><div><h3>Companies</h3><div><a href="/pathway-google"><img src="/logos/google.ico" loading="lazy" alt="" width="24" height="24">Google</a><a href="/pathway-microsoft"><img src="/logos/microsoft.ico" loading="lazy" alt="" width="24" height="24">Microsoft</a><a href="/pathway-apple"><img src="/logos/apple.ico" loading="lazy" alt="" width="24" height="24">Apple</a><a href="/pathway-nvidia"><img src="/logos/nvidia.ico" loading="lazy" alt="" width="24" height="24">NVIDIA</a></div></div><div><h3>Universities</h3><div><a href="/pathway-stanford"><img src="/logos/stanford.jpg" loading="lazy" alt="" width="24" height="24">Stanford</a><a href="/pathway-mit"><img src="/logos/mit.png" loading="lazy" alt="" width="24" height="24">MIT</a><a href="/pathway-berkeley"><img src="/logos/berkeley.png" loading="lazy" alt="" width="24" height="24">Berkeley</a><a href="/pathway-harvard"><img src="/logos/harvard.png" loading="lazy" alt="" width="24" height="24">Harvard</a></div></div><p>Aperture creates the exercises. Each organization makes its own hiring or admission decisions.</p></section><footer class="eng-footer"><span>Aperture School of Technology</span><a href="/coaching">Internships</a><a href="/college-prep">College</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></footer><script defer src="/api/graph/passport.js?v=school-80d17b6e484253"></script><script defer src="/skill-map.js?v=76f07adaf31b"></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="engineering-vision" data-label="AI and computer vision"></script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "852ffcbab64f429ab822f551e23bedea"}'></script><!-- Cloudflare Pages Analytics --></body></html>
