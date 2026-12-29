@@ -17,8 +17,10 @@
     current: { headline: 'Build it. Test it.<br>Show how it works.' },
     outcome: { headline: 'Your child ships a working project in 3 days.' },
     proof: { headline: 'Live camps from $149 — taught by a former coding-school director.' },
+    spark: { headline: 'Turn screen time into code they are proud of.' },
+    future: { headline: 'Code your future today — camps from $149.' },
   };
-  const ORDER = ['current', 'outcome', 'proof'];
+  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future'];
 
   // FNV-1a 32-bit hash. UUIDs are uniform, so hash % 3 is uniform too.
   function hash(text) {
