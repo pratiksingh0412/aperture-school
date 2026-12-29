@@ -1,0 +1,15 @@
+# Wrangler configuration for Cloudflare Pages Functions
+# This configures the /api/subscribe function with D1 binding
+
+name = "aperture-school"
+workers_dev = true
+compatibility_date = "2026-12-29"
+
+# D1 database binding (free tier)
+[d1_databases]
+# The name "DB" matches the reference in the function code
+DB = "aperture-leads-free"
+
+# Pages Functions configuration
+[functions]
+api = "./functions/api/subscribe.js"
