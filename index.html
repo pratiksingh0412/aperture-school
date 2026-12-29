@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-clean><meta charset="utf-8"><script defer src="/unique-links.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/shop.css?v=7"><link rel="stylesheet" href="/enroll.css?v=lab2"><link rel="stylesheet" href="/access.css"><title>Live coding camps from $149 and one-on-one coaching · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f">
+<html lang="en" data-clean><meta charset="utf-8"><script defer src="/unique-links.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/shop.css?v=7"><link rel="stylesheet" href="/enroll.css?v=lab2"><link rel="stylesheet" href="/access.css"><link rel="stylesheet" href="/hero3d.css?v=1"><link rel="stylesheet" href="/lead-capture.css"><title>Live coding camps from $149 and one-on-one coaching · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f">
 <meta name="description" content="Live online coding camps for ages 7–17. Build and test a project in three days with Pratik. Camps from $149 with $10 off for a sibling. Compare dates and coaching options.">
 <link rel="canonical" href="https://aperture-technology-group.pages.dev/">
 <meta property="og:type" content="website">
@@ -61,15 +61,43 @@
 <span class="pl-sr" data-program aria-live="polite"></span>
 <noscript><p class="pl-inner">For other pathways, visit <a href="/school-help">school help</a>, <a href="/internship-prep">internship prep</a>, <a href="/college-prep">college prep</a> or <a href="/project-management">project management</a>. Enable JavaScript for interactive challenges.</p></noscript>
 <section id="enroll" aria-label="Camp tuition and enrollment">
-<div class="en-inner"><div class="en-story"><small>Live online · Ages 7–17 · Three days</small>
-<h2 data-ab-headline>Build it. Test it.<br>Show how it works.</h2>
+<div class="en-inner"><canvas id="hero3d" tabindex="0" role="application" aria-roledescription="3D rover viewport" aria-label="Interactive 3D Aperture rover. Drag to orbit or use arrow keys to steer." aria-describedby="hero3d-cue hero3d-status"></canvas><div class="en-story"><small>Live online · Ages 7–17 · Three days</small>
+<h1 data-ab-headline>Build it. Test it.<br>Show how it works.</h1>
 <p>Code a rover, design a game or teach an AI system when to say “I don’t know.” In six live hours with Pratik, your child builds a demo and learns to explain the decisions behind it.</p>
-<div class="en-amount"><b style="font-size:20px">Beginner $149 · Intermediate $179 · Advanced $199</b></div>
-<p id="season">Limited Pacific-time slots remaining for January</p>
+<div class="en-amount"><b class="en-amount-strong">Beginner $149 · Intermediate $179 · Advanced $199</b></div>
+<p id="season">Pacific time · Availability confirmed by email.</p>
 <div class="en-actions"><a href="/pricing#choose" data-ab-cta="choose-camp">Choose your camp →</a><a href="/camps?catalog=all" data-ab-cta="see-projects">See all 35 projects</a></div>
+<p class="en-trust">Taught live by Pratik “Parry” Singh · B.S. Computer Science · Former manager of theCoderSchool · Mentored a district-winning Congressional App Challenge team</p>
+<blockquote class="en-quote">“The coaches and staff are amazing and patient.” <cite>— Parent at theCoderSchool, July 2023</cite></blockquote>
+</div><div class="hero3d-hud" role="region" aria-label="3D rover mission controls">
+<div class="hero3d-cue" id="hero3d-cue"><span class="hero3d-cue-icon" aria-hidden="true">⇄</span><span data-cue-text>Drag to orbit · Arrow keys to steer</span></div>
+<div class="hero3d-controls">
+<div class="hero3d-missions" role="group" aria-label="Rover missions">
+<button type="button" class="hero3d-btn" data-mission="route" data-href="/rover-lab?mission=route" aria-pressed="false"><span>01</span>Route</button>
+<button type="button" class="hero3d-btn" data-mission="turn" data-href="/rover-lab?mission=turn" aria-pressed="false"><span>02</span>Turn</button>
+<button type="button" class="hero3d-btn" data-mission="deliver" data-href="/rover-lab?mission=deliver" aria-pressed="false"><span>03</span>Deliver</button>
+</div>
+<a class="hero3d-lab" id="hero3d-lab" href="/rover-lab" data-base-href="/rover-lab">Rover Lab <span aria-hidden="true">↗</span></a>
+</div>
+<p class="hero3d-status" id="hero3d-status" role="status" aria-live="polite">Ready · Choose Route, Turn or Deliver to drive the rover.</p>
 </div></div>
 <script src="/ab.js?v=1"></script>
 <div class="en-strip"><a href="/pricing?siblings=2#choose">Two siblings from $288 →</a><span>Request a spot. We confirm dates by email before payment.</span></div>
+<section class="lead-capture lead-capture--hero" id="lead-capture" data-lead-capture aria-label="Free project challenge signup">
+<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-hero">Get the free project challenge</h2><p class="lc-dek" id="lc-dek-hero" data-lc-dek>A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
+<form class="lc-form" action="/api/subscribe" method="post" data-lc-form data-source="home-hero" novalidate>
+<label class="lc-label" for="lc-email-hero">Email address</label>
+<div class="lc-row"><input class="lc-input" id="lc-email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="parent@example.com" required maxlength="254" aria-describedby="lc-consent-hero lc-privacy-hero"><button class="lc-button" type="submit">Send me the challenge</button></div>
+<div class="lc-hp" aria-hidden="true"><label for="lc-website-hero">Website</label><input id="lc-website-hero" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="lc-consent" id="lc-consent-hero">By submitting, you agree to receive the free project challenge and occasional Aperture updates by email. Unsubscribe anytime.</p>
+<p class="lc-privacy" id="lc-privacy-hero">We only use your email to send the challenge and updates. Read our <a href="/privacy">privacy policy</a>.</p>
+<p class="lc-status" data-lc-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<div class="lc-fallback" data-lc-fallback hidden>
+<a class="lc-button lc-fallback-cta" href="/rover-lab" data-action="rover-challenge">Try the Rover Lab challenge <span aria-hidden="true">→</span></a>
+<p class="lc-privacy" id="lc-fallback-note-hero">Open the interactive rover challenge right in your browser — no email signup required.</p>
+</div>
+</section>
 <div class="en-inner en-options"><h2>Choose a three-day camp.</h2>
 <div class="en-cards">
 <a href="/pricing?camp=game#choose"><b>Scratch Arcade</b><span>Beginner · Ages 7–11</span>Make a game a friend can play.<strong>$149 · Choose dates →</strong></a>
@@ -130,7 +158,23 @@
 <a href="/school#family-feedback">View theCoderSchool feedback and sources ›</a></div>
 </div>
 <div id="pl-intro"><div class="pl-inner"><p class="pl-mail"><a href="mailto:aperturelearning@proton.me">aperturelearning@proton.me</a> · <a href="/contact?topic=camps">Ask about a project</a></p></div></div>
-<div class="pl-inner pl-foot" role="contentinfo"><div class="pl-footlinks"><strong>Aperture School of Technology</strong>
+<div class="pl-inner pl-foot" role="contentinfo" aria-label="Site footer">
+<section class="lead-capture lead-capture--footer" id="lead-capture-footer" data-lead-capture aria-label="Free project challenge signup in footer">
+<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-footer">Get the free project challenge</h2><p class="lc-dek" id="lc-dek-footer" data-lc-dek>A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
+<form class="lc-form" action="/api/subscribe" method="post" data-lc-form data-source="home-footer" novalidate>
+<label class="lc-label" for="lc-email-footer">Email address</label>
+<div class="lc-row"><input class="lc-input" id="lc-email-footer" name="email" type="email" inputmode="email" autocomplete="email" placeholder="parent@example.com" required maxlength="254" aria-describedby="lc-consent-footer lc-privacy-footer"><button class="lc-button" type="submit">Send me the challenge</button></div>
+<div class="lc-hp" aria-hidden="true"><label for="lc-website-footer">Website</label><input id="lc-website-footer" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="lc-consent" id="lc-consent-footer">By submitting, you agree to receive the free project challenge and occasional Aperture updates by email. Unsubscribe anytime.</p>
+<p class="lc-privacy" id="lc-privacy-footer">We only use your email to send the challenge and updates. Read our <a href="/privacy">privacy policy</a>.</p>
+<p class="lc-status" data-lc-status role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<div class="lc-fallback" data-lc-fallback hidden>
+<a class="lc-button lc-fallback-cta" href="/rover-lab" data-action="rover-challenge">Try the Rover Lab challenge <span aria-hidden="true">→</span></a>
+<p class="lc-privacy" id="lc-fallback-note-footer">Open the interactive rover challenge right in your browser — no email signup required.</p>
+</div>
+</section>
+<div class="pl-footlinks"><strong>Aperture School of Technology</strong>
 <a href="/school">About</a><a href="/schedule">Schedule</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>
 <details><summary>Explore programs and tools</summary><div class="pl-footlinks">
 <a href="/camps">Coding camps</a><a href="/school-help">Subject practice</a><a href="/coaching">Internship prep</a><a href="/college-prep">College prep</a><a href="/contact?topic=school&amp;path=tests">Test prep</a>
@@ -186,4 +230,4 @@
 
 <script src="/pathways.js?v=school1" defer></script>
 <script src="/pathway-nav.js?v=99d442f4cfca" defer></script>
-<script src="/shop.js?v=school1" defer></script><script src="/future.js" defer></script><script src="/access.js" defer></script><script src="/enroll.js?v=school1" defer></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="index" data-label="Aperture home"></script></html>
+<script src="/shop.js?v=school1" defer></script><script src="/future.js" defer></script><script src="/access.js" defer></script><script src="/enroll.js?v=school1" defer></script><script src="/lead-capture.js" defer></script><script type="module" src="/aperture-3d.js?v=1"></script><script src="/aperture-tilt.js?v=1" defer></script><script defer src="/site-paths.js?v=64d24b95711e" data-route="index" data-label="Aperture home"></script></html>

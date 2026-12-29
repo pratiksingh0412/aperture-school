@@ -1,0 +1,41 @@
+#enroll > .en-inner:first-child,.hero3d-host{position:relative;overflow:hidden}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;cursor:grab}
+#hero3d:focus-visible{outline:3px solid #35e0ff;outline-offset:-3px}
+.hero3d-host::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#090e12 20%,#090e12ef 38%,transparent 72%)}
+.hero3d-host .en-story,#enroll > .en-inner:first-child .en-story{position:relative;z-index:2}
+.hero3d-host .en-story a,.hero3d-host .en-story button{position:relative;z-index:3}
+.hero3d-on{background:linear-gradient(90deg,#090e12 20%,#090e12ef 38%,transparent 72%),#090e12 !important}
+
+/* Interactive 3D rover HUD (missions, drag/keyboard cue, Rover Lab deep-link) */
+.hero3d-hud{position:absolute;right:max(4%,(100% - 1120px)/2);bottom:20px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(440px,45%);pointer-events:none}
+.hero3d-cue{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(9,14,18,.82);border:1px solid rgba(53,224,255,.32);color:#d7f3ff;font:600 12px/1.35 system-ui,-apple-system,sans-serif;letter-spacing:.02em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:auto;transition:border-color .2s ease,background-color .2s ease}
+.hero3d-cue[data-interacted="true"]{border-color:rgba(245,197,24,.5);background:rgba(9,14,18,.88)}
+.hero3d-cue-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:rgba(53,224,255,.18);color:#35e0ff;font-size:11px;line-height:1}
+.hero3d-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding:6px;border-radius:14px;background:rgba(9,14,18,.84);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
+.hero3d-missions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#edition #enroll .hero3d-hud .hero3d-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f3f7fa;font:650 13px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.01em;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+#edition #enroll .hero3d-hud .hero3d-btn span{font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8cc8db;opacity:.9}
+#edition #enroll .hero3d-hud .hero3d-btn:hover{background:rgba(53,224,255,.16);border-color:rgba(53,224,255,.55);color:#fff;transform:translateY(-1px)}
+#edition #enroll .hero3d-hud .hero3d-btn[aria-pressed="true"]{background:#ffdf52;border-color:#ffdf52;color:#091116}
+#edition #enroll .hero3d-hud .hero3d-btn[aria-pressed="true"] span{color:#183b2e;opacity:1}
+#edition #enroll .hero3d-hud .hero3d-btn:focus-visible{outline:2px solid #35e0ff;outline-offset:2px}
+#edition #enroll .hero3d-hud .hero3d-lab{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid rgba(255,223,82,.42);background:rgba(255,223,82,.12);color:#ffdf52;font:650 13px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+#edition #enroll .hero3d-hud .hero3d-lab:hover{background:rgba(255,223,82,.24);border-color:#ffdf52;color:#fff7cf;text-decoration:none}
+#edition #enroll .hero3d-hud .hero3d-lab:focus-visible{outline:2px solid #ffdf52;outline-offset:2px}
+#edition #enroll .hero3d-hud .hero3d-status{margin:0;padding:4px 10px;border-radius:8px;background:rgba(9,14,18,.76);color:#c7d8e0;font:500 12px/1.4 system-ui,-apple-system,sans-serif;text-align:right;max-width:40ch;pointer-events:auto}
+
+@media (max-width:820px){
+  #hero3d{inset:auto 0 0 0;height:55vw}
+  .hero3d-host::after{background:linear-gradient(#090e12,transparent 27%) bottom/100% 55vw no-repeat}
+  .hero3d-on{background:linear-gradient(#090e12,transparent 27%) bottom/100% 55vw no-repeat,#090e12 !important}
+  .hero3d-hud{position:relative;right:auto;bottom:auto;align-items:flex-start;max-width:none;margin-top:16px}
+  .hero3d-controls{justify-content:flex-start;width:100%}
+  #edition #enroll .hero3d-hud .hero3d-status{text-align:left;max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #edition #enroll .hero3d-hud .hero3d-btn,#edition #enroll .hero3d-hud .hero3d-lab,.hero3d-cue{transition:none}
+  #edition #enroll .hero3d-hud .hero3d-btn:hover{transform:none}
+}
+
+.en-cards a{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .2s}
