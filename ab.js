@@ -114,7 +114,7 @@
   function apply() {
     const hero = document.querySelector('#enroll');
     if (hero) hero.setAttribute('data-ab-variant', variant);
-    const headline = document.querySelector('[data-ab-headline]') || document.querySelector('#enroll .en-story h2');
+    const headline = document.querySelector('[data-ab-headline]') || document.querySelector('#enroll .en-story h1, #enroll .en-story h2');
     if (headline) headline.innerHTML = VARIANTS[variant].headline;
   }
 

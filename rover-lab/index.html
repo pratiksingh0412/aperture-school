@@ -1,17 +1,88 @@
 <!doctype html>
-<html lang="en" data-clean><meta charset="utf-8"><script defer src="/unique-links.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Rover simulation lab · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f">
-<meta name="description" content="Inspect a simulated rover delivery in a flat view, in 3D and across time. Replay the test runs and check the evidence behind a result.">
+<html lang="en" data-clean><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Robot Delivery · Rover Lab · Aperture School of Technology</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#183b2e"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="description" content="Fix a missed second turn. Replay both rover paths in 2D or 3D and see how many of ten packages land on target.">
 <link rel="canonical" href="https://aperture-technology-group.pages.dev/rover-lab">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aperture School of Technology">
-<meta property="og:title" content="Rover simulation lab · Aperture School of Technology">
-<meta property="og:description" content="Inspect a simulated rover delivery in a flat view, in 3D and across time. Replay the test runs and check the evidence behind a result.">
+<meta property="og:title" content="Robot Delivery · Rover Lab · Aperture School of Technology">
+<meta property="og:description" content="Fix a missed second turn. Replay both rover paths in 2D or 3D and see how many of ten packages land on target.">
 <meta property="og:url" content="https://aperture-technology-group.pages.dev/rover-lab">
 <meta property="og:image" content="https://aperture-technology-group.pages.dev/method-intro.jpg">
-<meta property="og:image:alt" content="Rover simulation lab · Aperture School of Technology">
+<meta property="og:image:alt" content="Robot Delivery · Rover Lab · Aperture School of Technology">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aperture School of Technology","url":"https://aperture-technology-group.pages.dev/","logo":"https://aperture-technology-group.pages.dev/images/aperture.svg"}</script>
-<style>
+<link rel="icon" href="/images/aperture.svg">
+<link rel="stylesheet" href="/rover-lab/delivery.css" id="delivery-style">
+<body>
+<div id="delivery">
+  <a class="skip" href="#challenge">Skip to the challenge</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="/"><img src="/images/aperture.svg" alt="" width="36" height="36">Aperture</a>
+    <nav class="nav" aria-label="Main"><a href="/">All pathways</a><a href="/camps">Camps</a><a href="/guides">Projects</a><a href="/pricing">Pricing</a></nav>
+    <a class="dates" href="/pricing?camp=robot#choose">Choose dates · $179</a>
+  </div></header>
+  <main class="wrap" id="challenge" tabindex="-1">
+    <div class="intro">
+      <div><div class="eyebrow">Rover Lab &nbsp; / &nbsp; Simulation</div>
+      <h1>Robot Delivery</h1></div>
+      <p>The rover turned too late at corner 2. Change when it turns and try to land <b>9 of 10</b> packages in the green zone.</p>
+    </div>
+    <noscript>Enable JavaScript to drive the rover. You can choose camp dates above without playing.</noscript>
+    <div id="game" hidden>
+      <div class="console">
+        <section class="screen" aria-label="Route replay">
+          <div class="row screen-top">
+            <label>Route <select id="route" aria-label="Route"></select></label>
+            <div class="switch" role="group" aria-label="Map view">
+              <button id="flat" aria-pressed="true">2D</button><button id="depth" aria-pressed="false">3D</button>
+            </div>
+          </div>
+          <div id="map" role="img" aria-describedby="landing"><canvas id="plan" width="1280" height="720"></canvas></div>
+          <label id="camera" hidden>Camera angle <input type="range" id="angle" min="-24" max="24" value="-12"></label>
+          <div id="notice" role="status"></div>
+          <div class="legend"><span>Original</span><span>Your path</span><span>Drop zone</span></div>
+          <div class="row playback"><button id="play">Replay both</button>
+            <input id="time" aria-label="Replay position" type="range" min="0" max="100" value="100">
+            <button id="end">End</button>
+          </div>
+          <div id="landing" aria-live="polite"></div>
+        </section>
+        <section class="settings" aria-labelledby="turn-title">
+          <div class="row"><h2 id="turn-title">Second turn</h2><button id="reset">Reset</button></div>
+          <p>Keep the speed fixed. Move the turn by one tick at a time.</p>
+          <div class="row timing">
+            <button id="earlier" aria-label="Turn one tick earlier">−</button>
+            <strong id="value"></strong>
+            <button id="later" aria-label="Turn one tick later">+</button>
+          </div>
+          <input type="range" aria-labelledby="turn-title" id="turn" min="-3" max="2" value="0">
+          <div class="row ends"><span>Earlier</span><span>Later</span></div>
+          <div id="score" role="status" aria-atomic="true">
+            <div class="scores"><div>Original<strong>6/10</strong></div><div>Your deliveries<strong id="total"></strong></div></div>
+            <strong id="verdict"></strong>
+            <p id="hint"></p>
+          </div>
+        </section>
+      </div>
+      <section class="log" aria-labelledby="log-title">
+        <h2 id="log-title">Ten deliveries</h2>
+        <p>Pick a route to replay it. Both runs use the same ten routes. Each tick moves the rover half a tile.</p>
+        <div id="routes"></div>
+        <details><summary>Compare all package landings</summary>
+          <p>Each route has a fixed delay at the second turn. A delivery counts if the package center lands within one tick of the target center. A negative offset means the rover turned early.</p>
+          <table><thead><tr><th>Route</th><th>Original</th><th>Your path</th></tr></thead><tbody id="log"></tbody></table>
+        </details>
+      </section>
+    </div>
+    <aside><div><b>Robot Delivery camp</b> · Ages 9–14<br>Three days online · 6 live hours</div>
+      <a href="/camps?project=robot">Explore the camp →</a></aside>
+  </main>
+  <footer class="wrap"><a href="/rover-lab?track=hill">Rover Lab · Hill test track</a><a href="/play">More games</a><a href="/contact">Contact and support</a></footer>
+</div>
+<!-- Keep the original site router and hill experiment dormant until explicitly opened. -->
+<template id="hill">
+<script defer src="/unique-links.js"></script>
+<link rel="stylesheet" href="/program-calendar.css?v=e5a7f432003f"><style>
 :root{--green:#183b2e;--paper:#faf5e9;--line:#d6d1bd;--sage:#e4e9d5;--gold:#f8e2ae}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#1c3228;font:16px/1.55 system-ui,sans-serif}header,footer{background:var(--green);color:white}nav,main,footer div{max-width:1180px;margin:auto;padding:18px 26px}nav{display:flex;gap:19px;align-items:center;flex-wrap:wrap}nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.brand{font:bold 29px Georgia;margin-right:auto}h1,h2,h3{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.045em;margin:.25em 0}h2{font-size:32px}h3{font-size:24px;margin:.45em 0}p{max-width:68ch}.hero{padding:28px clamp(18px,5vw,55px);background:var(--sage);border:1px solid var(--line);border-radius:12px;margin:14px 0 24px}.hero p{font-size:19px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:15px}.card,.panel{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:20px}[hidden]{display:none!important}.card{display:flex;flex-direction:column;align-items:flex-start}.card .button{margin-top:auto}.label{display:inline-block;color:var(--green);background:var(--sage);border-radius:5px;padding:3px 9px;font-size:13px;font-weight:650}.button,button{display:inline-block;background:var(--green);color:white;border:1px solid var(--green);border-radius:6px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none}.secondary{background:transparent;color:var(--green)}a{color:var(--green)}:focus-visible{outline:3px solid #aa5c26;outline-offset:3px}input,select{font:inherit;padding:8px 10px;background:white;border:1px solid #7a8375;border-radius:5px;max-width:100%}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}section{margin:20px 0}.alert{background:var(--gold);padding:12px 15px;border-radius:6px}.small{font-size:14px}.draft{border-left:4px solid #91a36e;padding-left:12px}.preview{width:100%;display:block;border-radius:9px;margin-top:16px}dialog{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:10px;width:min(470px,calc(100% - 26px));padding:24px}dialog::backdrop{background:#10291cc0}pre{white-space:pre-wrap;background:var(--sage);padding:12px}footer{margin-top:35px}main{min-height:72vh}
 .offer h2{font-size:clamp(25px,3vw,32px);margin:14px 0}.artifact{width:100%;background:var(--sage);border-radius:7px;padding:14px}.artifact span,.artifact strong{display:block}.artifact span{font-size:13px}.artifact strong{font: bold 21px/1.25 Georgia,serif;margin-top:5px}.offer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto}.trial-table{width:100%;max-width:570px;border-collapse:collapse;text-align:left}.trial-table caption{text-align:left;margin-bottom:8px}.trial-table th,.trial-table td{padding:7px;border-bottom:1px solid var(--line)}.trial-table thead,.trial-table tfoot{background:var(--sage)}header nav{gap:12px;font-size:15px}.project-nav{background:var(--green);color:white;border-radius:8px;justify-content:center}.project-nav [aria-current]{border-bottom:3px solid #edb543}.community h1{font-size:clamp(34px,5vw,62px)}.community .button,.community button{background:#ecb339;color:#143626;border-color:#ecb339;font-weight:bold}.story{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center}.scene{border-radius:12px;aspect-ratio:1.42;background-size:340% auto;background-position:2% 20.9%}.maya{background-position:72.8% 21%}.connected,.offline{aspect-ratio:1.93;background-size:449% auto;background-position:3% 89%}.offline{background-position:33.3% 89%}summary{cursor:pointer}@media(max-width:730px){.story{grid-template-columns:1fr;gap:12px}.project-nav{padding:12px;gap:12px;font-size:14px}}
 </style><link rel="stylesheet" href="aperture-app.css?v=95f74e8d2c65"><link rel="stylesheet" href="/skill-map.css?v=7179dbb87641"><link rel="stylesheet" href="/academic-home.css?v=b1a048e35e04">
@@ -74,4 +145,22 @@
 
 
 <script src="/pathway-nav.js?v=99d442f4cfca" defer></script>
-<script defer src="/site-paths.js?v=64d24b95711e" data-route="rover-lab" data-label="Rover simulation replay"></script></html>
+</template>
+<script type="module">
+  const params = new URLSearchParams(location.search);
+  const openHill = params.get('track') === 'hill'
+    || params.get('section') === 'affiliations'
+    || (location.hash && location.hash !== '#challenge');
+  if (openHill) {
+    document.getElementById('delivery-style').remove();
+    const track = document.importNode(document.getElementById('hill').content, true);
+    for (const script of track.querySelectorAll('script')) script.async = false;
+    document.getElementById('delivery').replaceWith(track);
+  } else {
+    import('/rover-lab/delivery.js');
+    window.addEventListener('hashchange', () => {
+      if (location.hash && location.hash !== '#challenge') location.reload();
+    });
+  }
+</script>
+<script defer src="/site-paths.js?v=64d24b95711e" data-route="rover-lab" data-label="Rover simulation replay" data-quiet></script></html>
