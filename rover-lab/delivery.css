@@ -1,0 +1,121 @@
+@font-face{font-family:DM;src:url(/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3f6f5;color:#122638;font:16px/1.45 DM,system-ui,sans-serif}
+.wrap{width:min(1110px,92%);margin:auto}
+a{color:#005c50;text-underline-offset:4px}
+a,button{font-weight:700}
+button,input,select{font:inherit;cursor:pointer;min-width:0}
+button,select{background:white;color:inherit;font-size:15px;font-weight:700;border:0;border-radius:10px;min-height:42px;padding:8px 14px}
+button:hover:not(:disabled),select:hover{filter:brightness(.92)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #277af0;outline-offset:3px}
+.skip{position:fixed;top:-100px;background:white;padding:12px;z-index:4}
+.skip:focus{top:0}
+html{scroll-padding-top:84px}
+header{background:#0b1b33;position:sticky;top:0;z-index:2;color:#fff}
+.bar,.brand,.nav,.intro,.row,.legend,.scores,aside,footer{display:flex;align-items:center;gap:16px}
+.bar{min-height:72px;font-size:15px}
+.brand,.dates{display:flex;text-decoration:none;align-items:center}
+.brand{color:white;letter-spacing:-1px;font-size:24px;gap:7px;margin-right:auto}
+.nav{gap:20px;flex-wrap:wrap}
+.nav a{color:#dce9f1;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.nav a:hover{color:#fff;text-decoration:underline}
+.nav a:focus-visible,.brand:focus-visible,.dates:focus-visible{outline-color:#ffcf75}
+.dates{color:#0b1b33;background:#ffcf75;padding:12px 21px;border-radius:30px}
+.dates:hover{background:#ffe0a5}
+.intro,.row,aside{justify-content:space-between}
+.intro{margin:34px 0 24px;align-items:end}
+.eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:#066357;font-weight:800}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(36px,5vw,60px);margin-top:6px}
+h2{font-size:26px}
+p{color:#485968}
+.intro p{max-width:430px;font-size:18px;margin-bottom:3px}
+.console{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+.screen,.settings,.log,aside{border-radius:22px;min-width:0}
+.screen{padding:18px 22px;background:#0e2338;color:white;display:flex;flex-direction:column;justify-content:center}
+.screen :focus-visible{outline-color:#ffcf75}
+.screen-top label,.switch{display:flex;align-items:center;gap:8px;font-weight:700}
+.screen button,.screen select{color:white;background:#263e56}
+.screen select{padding:7px}
+.screen option{background:#263e56}
+.switch{background:#061727;padding:3px;border-radius:12px;gap:2px}
+.switch button{background:transparent;min-height:36px}
+.switch button[aria-pressed=true],#play{background:#9af3d8;color:#0e2338}
+#map{margin:10px 0 4px;aspect-ratio:16/9;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px}
+#notice:not(:empty),#camera{font-size:14px;margin:6px 0}
+#camera{display:flex;gap:12px;align-items:center}
+#camera input,#time{flex:1}
+.legend{justify-content:center;flex-wrap:wrap;font-size:14px;gap:6px 22px;margin:5px 0 10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:'';width:22px;border-top:3px dashed #ffae65}
+.legend span:nth-child(2):before{border-top:3px solid #77e5ff}
+.legend span:last-child:before{border:2px solid #81f4ad;background:#226147;width:11px;height:11px;border-radius:3px}
+#play{min-width:120px}
+#landing{font-size:14px;color:#dce9f1;margin-top:9px;text-align:center}
+input[type=range]{width:100%;padding:0;margin:0;min-height:34px;accent-color:#007761}
+.screen input{accent-color:#9af3d8}
+.settings,.log{background:#fff;border:1px solid #d7e0df;padding:clamp(18px,2.5vw,30px)}
+.settings{display:flex;flex-direction:column;justify-content:center}
+#reset{background:#eef2f2;color:#38525c}
+.settings p,.log p{margin:8px 0 15px}
+.timing{margin-top:8px;gap:4px;text-align:center;font-size:19px}
+.timing button{background:#075d53;color:white;min-width:46px;font-size:26px;line-height:1.15}
+#turn{margin-top:8px}
+.ends{font-size:14px;color:#51616b}
+#score{border-top:1px solid #d7e0df;margin-top:22px;padding-top:20px}
+.scores{margin-bottom:18px;font-size:14px;gap:0;font-weight:600}
+.scores div{flex:1}
+.scores strong{display:block;font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.15}
+.scores div:last-child,#verdict{color:#00654e}
+#hint{margin-bottom:0;font-size:15px}
+.log,aside{margin-top:20px}
+#routes{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+#routes button{padding:8px 2px;background:#dbf5e9;color:#005643;border:2px solid transparent}
+#routes button[data-miss]{background:#ffecdc;color:#8d3900}
+#routes button[aria-pressed=true]{border-color:#102538;box-shadow:0 0 0 1px #102538}
+#routes span{display:block;font-size:13px}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:700;color:#005c50}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid #d7e0df}
+aside{background:#e0ede9;padding:20px 26px}
+footer{flex-wrap:wrap;font-size:14px;padding:25px 0 40px}
+@media(max-width:880px){
+  .console{grid-template-columns:1fr}
+  .wrap{max-width:680px}
+  .intro,aside{flex-direction:column;align-items:start;gap:8px}
+  .intro{margin:20px 0 16px}
+  .intro p{max-width:none;font-size:16px}
+  .bar{flex-wrap:wrap;padding:10px 0;row-gap:8px}
+  .nav{order:3;width:100%;gap:14px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}
+  .bar>span{display:none}
+  #routes{grid-template-columns:repeat(5,1fr)}
+  .screen{padding:12px}
+  .console{gap:12px}
+  .settings{display:grid;grid-template-columns:1fr;gap:0}
+  .settings p{margin:4px 0}
+  #score{margin-top:12px;padding-top:12px}
+  .scores{margin-bottom:10px}
+}
+@media(max-width:520px){
+  .wrap{width:94%}
+  .bar{min-height:60px;gap:4px}
+  .brand{font-size:19px;gap:3px}
+  .brand img{width:28px;height:28px}
+  .dates{padding:11px 12px;font-size:14px}
+  .legend{gap:10px;font-size:12px}
+  .legend span:before{width:16px}
+  .row{gap:8px}
+  .screen button{padding-inline:10px}
+  #play{min-width:106px}
+  #landing{font-size:13px}
+  .settings,.log{padding:14px}
+  h2{font-size:23px}
+  .intro{margin:14px 4px}
+  table{font-size:13px}
+}
+@media(max-width:355px){.brand img{display:none}.dates,.legend{font-size:12px}.legend{gap:5px}}

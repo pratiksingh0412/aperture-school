@@ -64,19 +64,30 @@
 <span class="pl-sr" data-program aria-live="polite"></span>
 <noscript><p class="pl-inner">For other pathways, visit <a href="/school-help">school help</a>, <a href="/internship-prep">internship prep</a>, <a href="/college-prep">college prep</a> or <a href="/project-management">project management</a>. Enable JavaScript for interactive challenges.</p></noscript>
 <section id="enroll" aria-label="Camp tuition and enrollment">
-<div class="en-inner"><canvas id="hero3d" aria-hidden="true"></canvas><div class="en-story"><small>Live online · Ages 7–17 · Three days</small>
-<h2 data-ab-headline>Build it. Test it.<br>Show how it works.</h2>
+<div class="en-inner"><canvas id="hero3d" tabindex="0" role="application" aria-roledescription="3D rover viewport" aria-label="Interactive 3D Aperture rover. Drag to orbit or use arrow keys to steer." aria-describedby="hero3d-cue hero3d-status"></canvas><div class="en-story"><small>Live online · Ages 7–17 · Three days</small>
+<h1 data-ab-headline>Build it. Test it.<br>Show how it works.</h1>
 <p>Code a rover, design a game or teach an AI system when to say “I don’t know.” In six live hours with Pratik, your child builds a demo and learns to explain the decisions behind it.</p>
 <div class="en-amount"><b class="en-amount-strong">Beginner $149 · Intermediate $179 · Advanced $199</b></div>
-<p id="season">Limited Pacific-time slots remaining for January</p>
+<p id="season">Pacific time · Availability confirmed by email.</p>
 <div class="en-actions"><a href="/pricing#choose" data-ab-cta="choose-camp">Choose your camp →</a><a href="/camps?catalog=all" data-ab-cta="see-projects">See all 35 projects</a></div>
 <p class="en-trust">Taught live by Pratik “Parry” Singh · B.S. Computer Science · Former manager of theCoderSchool · Mentored a district-winning Congressional App Challenge team</p>
 <blockquote class="en-quote">“The coaches and staff are amazing and patient.” <cite>— Parent at theCoderSchool, July 2023</cite></blockquote>
+</div><div class="hero3d-hud" role="region" aria-label="3D rover mission controls">
+<div class="hero3d-cue" id="hero3d-cue"><span class="hero3d-cue-icon" aria-hidden="true">⇄</span><span data-cue-text>Drag to orbit · Arrow keys to steer</span></div>
+<div class="hero3d-controls">
+<div class="hero3d-missions" role="group" aria-label="Rover missions">
+<button type="button" class="hero3d-btn" data-mission="route" data-href="/rover-lab?mission=route" aria-pressed="false"><span>01</span>Route</button>
+<button type="button" class="hero3d-btn" data-mission="turn" data-href="/rover-lab?mission=turn" aria-pressed="false"><span>02</span>Turn</button>
+<button type="button" class="hero3d-btn" data-mission="deliver" data-href="/rover-lab?mission=deliver" aria-pressed="false"><span>03</span>Deliver</button>
+</div>
+<a class="hero3d-lab" id="hero3d-lab" href="/rover-lab" data-base-href="/rover-lab">Rover Lab <span aria-hidden="true">↗</span></a>
+</div>
+<p class="hero3d-status" id="hero3d-status" role="status" aria-live="polite">Ready · Choose Route, Turn or Deliver to drive the rover.</p>
 </div></div>
 <script src="/ab.js?v=1"></script>
 <div class="en-strip"><a href="/pricing?siblings=2#choose">Two siblings from $288 →</a><span>Request a spot. We confirm dates by email before payment.</span></div>
 <section class="lead-capture lead-capture--hero" id="lead-capture" data-lead-capture aria-label="Free project challenge signup">
-<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-hero">Get the free project challenge</h2><p class="lc-dek">A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
+<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-hero">Get the free project challenge</h2><p class="lc-dek" id="lc-dek-hero" data-lc-dek>A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
 <form class="lc-form" action="/api/subscribe" method="post" data-lc-form data-source="home-hero" novalidate>
 <label class="lc-label" for="lc-email-hero">Email address</label>
 <div class="lc-row"><input class="lc-input" id="lc-email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="parent@example.com" required maxlength="254" aria-describedby="lc-consent-hero lc-privacy-hero"><button class="lc-button" type="submit">Send me the challenge</button></div>
@@ -85,6 +96,10 @@
 <p class="lc-privacy" id="lc-privacy-hero">We only use your email to send the challenge and updates. Read our <a href="/privacy">privacy policy</a>.</p>
 <p class="lc-status" data-lc-status role="status" aria-live="polite" tabindex="-1" hidden></p>
 </form>
+<div class="lc-fallback" data-lc-fallback hidden>
+<a class="lc-button lc-fallback-cta" href="/rover-lab" data-action="rover-challenge">Try the Rover Lab challenge <span aria-hidden="true">→</span></a>
+<p class="lc-privacy" id="lc-fallback-note-hero">Open the interactive rover challenge right in your browser — no email signup required.</p>
+</div>
 </section>
 <div class="en-inner en-options"><h2>Choose a three-day camp.</h2>
 <div class="en-cards">
@@ -109,7 +124,7 @@
     <img class="pl-art" src="/brickworks.webp" srcset="/brickworks-small.webp 780w, /brickworks.webp 1280w" sizes="(max-width:760px) 100vw, 70vw" loading="lazy" decoding="async" alt="">
     <div class="pl-inner"><div class="pl-copy">
       <p class="pl-eyebrow">Live online camp · Robot Delivery · Ages 9–14</p>
-      <h1>Code a rover <br>in three days.</h1>
+      <h2>Code a rover <br>in three days.</h2>
       <p class="pl-dek">Can your simulated rover deliver nine out of ten packages? Test the tricky second turn, then show your family the fix.</p><p class="pl-terms">$149–$199 per learner · 6 live hours on Google Meet</p>
       <div class="pl-actions"><a class="pl-primary" href="/camps">See camps &amp; dates</a><button type="button" data-jump="pl-try">Try the challenge <span aria-hidden="true">↓</span></button></div>
       <a class="pl-other" href="/camps?catalog=all">Explore all 35 projects for ages 7–17 ›</a>
@@ -167,8 +182,8 @@
 </div>
 <div id="pl-intro"><div class="pl-inner"><p class="pl-mail"><a href="mailto:aperturelearning@proton.me">aperturelearning@proton.me</a> · <a href="/contact?topic=camps">Ask about a project</a></p></div></div>
 <div class="pl-inner pl-foot" role="contentinfo" aria-label="Site footer">
-<section class="lead-capture lead-capture--footer" data-lead-capture aria-label="Free project challenge signup in footer">
-<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-footer">Get the free project challenge</h2><p class="lc-dek">A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
+<section class="lead-capture lead-capture--footer" id="lead-capture-footer" data-lead-capture aria-label="Free project challenge signup in footer">
+<div class="lc-copy"><p class="lc-eyebrow">Free project challenge</p><h2 id="lc-title-footer">Get the free project challenge</h2><p class="lc-dek" id="lc-dek-footer" data-lc-dek>A three-day build-at-home challenge for ages 7–17. Pick a project, test one change and show the evidence — sent to your inbox, free.</p></div>
 <form class="lc-form" action="/api/subscribe" method="post" data-lc-form data-source="home-footer" novalidate>
 <label class="lc-label" for="lc-email-footer">Email address</label>
 <div class="lc-row"><input class="lc-input" id="lc-email-footer" name="email" type="email" inputmode="email" autocomplete="email" placeholder="parent@example.com" required maxlength="254" aria-describedby="lc-consent-footer lc-privacy-footer"><button class="lc-button" type="submit">Send me the challenge</button></div>
@@ -177,6 +192,10 @@
 <p class="lc-privacy" id="lc-privacy-footer">We only use your email to send the challenge and updates. Read our <a href="/privacy">privacy policy</a>.</p>
 <p class="lc-status" data-lc-status role="status" aria-live="polite" tabindex="-1" hidden></p>
 </form>
+<div class="lc-fallback" data-lc-fallback hidden>
+<a class="lc-button lc-fallback-cta" href="/rover-lab" data-action="rover-challenge">Try the Rover Lab challenge <span aria-hidden="true">→</span></a>
+<p class="lc-privacy" id="lc-fallback-note-footer">Open the interactive rover challenge right in your browser — no email signup required.</p>
+</div>
 </section>
 <div class="pl-footlinks"><strong>Aperture School of Technology</strong>
 <a href="/school">About</a><a href="/schedule">Schedule</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></div>

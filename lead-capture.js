@@ -10,12 +10,14 @@
     invalid_email: 'That email doesn’t look right. Check it and try again.',
     rate_limited: 'Too many requests. Please wait a few minutes and try again.',
     email_unavailable: 'We couldn’t send the confirmation email right now. Please try again in a minute.',
+    static_unavailable: 'Email signup isn’t available on this deployment. Try the free project challenge directly in Rover Lab instead.',
     default: 'Something went wrong. Check your connection and try again.',
   };
 
   const statusOf = (form) => form.querySelector('[data-lc-status]');
   const buttonOf = (form) => form.querySelector('button[type="submit"]');
   const inputOf = (form) => form.querySelector('input[name="email"]');
+  const fallbackOf = (form) => form.closest('[data-lead-capture]')?.querySelector('[data-lc-fallback]') || null;
 
   function setStatus(form, state, message) {
     const status = statusOf(form);
@@ -58,6 +60,15 @@
     setStatus(form, 'error', message);
     const input = inputOf(form);
     if (input) input.focus();
+  }
+
+  function showStaticFallback(form) {
+    resetButton(form);
+    setStatus(form, 'error', MESSAGES.static_unavailable);
+    const fallback = fallbackOf(form);
+    if (fallback) fallback.hidden = false;
+    const status = statusOf(form);
+    if (status) status.focus({ preventScroll: false });
   }
 
   function validEmail(value) {
@@ -103,6 +114,10 @@
         return;
       }
       const code = data && typeof data.error === 'string' ? data.error : '';
+      if (!code && (res.status === 404 || res.status === 405 || res.status === 501)) {
+        showStaticFallback(form);
+        return;
+      }
       showError(form, MESSAGES[code] || MESSAGES.default);
     } catch {
       showError(form, MESSAGES.default);

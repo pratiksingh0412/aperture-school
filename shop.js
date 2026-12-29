@@ -98,6 +98,7 @@ trio.querySelectorAll('[data-vote]').forEach((b,i)=>b.onclick=()=>t('#verdict').
  function draw(){
  const key=new URLSearchParams(location.search).get('path'),p=list.find(l=>l[0]===key);
  el.classList.toggle('shopping',!p);shop.hidden=!!p;
+ const currentPanel=$('#pl-current');if(currentPanel)currentPanel.hidden=!p;
  nav.innerHTML=p?'<a href="/">All programs</a>'+old:'<a href="/guides#pathways">Pathways</a><button data-scroll="schoolGood">Causes</button><button data-jump="pl-teacher">Meet your coach</button><a href="/pricing">Pricing</a>';
  el.querySelector('.pl-bar .pl-dark').hidden=!p;
  if(!p)return;
@@ -105,7 +106,9 @@ trio.querySelectorAll('[data-vote]').forEach((b,i)=>b.onclick=()=>t('#verdict').
  const hero=$('.pl-hero');if(!hero||hero.querySelector('.quickBook'))return;
  const row=document.createElement('div');row.className='quickBook';
  row.innerHTML='<a href="'+p[5]+'">'+p[6]+' ›</a> &nbsp; <a href="'+intro(p[1])+'">Ask about this program ›</a>'+(key==='management'?' &nbsp; <a href="'+ask('Request a project management session')+'">Request coaching ›</a>':'');
- const copy=hero.querySelector('.pl-copy'),headline=copy.querySelector('h1'),line=copy.querySelector('.pl-eyebrow'),terms=copy.querySelector('.pl-terms');
+ const copy=hero.querySelector('.pl-copy'),line=copy.querySelector('.pl-eyebrow'),terms=copy.querySelector('.pl-terms');
+ let headline=copy.querySelector('h1');
+ if(!headline){const h2=copy.querySelector('h2');headline=document.createElement('h1');if(h2)h2.replaceWith(headline);}
  const details=document.createElement('section');details.className='neoDetails';
  const caption=document.createElement('h2');caption.textContent=line.textContent;
  details.append(caption,copy.querySelector('.pl-dek'));hero.after(details);

@@ -142,6 +142,23 @@
 .lc-form[data-done="true"] .lc-row,
 .lc-form[data-done="true"] .lc-label { display: none; }
 
+.lc-fallback {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.lc-fallback[hidden] { display: none; }
+
+.lc-fallback-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
 @media (max-width: 760px) {
   .lead-capture {
     grid-template-columns: 1fr;
@@ -149,6 +166,7 @@
     padding: 22px 18px;
   }
   .lc-row { flex-direction: column; }
+  .lc-fallback { justify-items: stretch; }
   .lc-button { width: 100%; }
 }
 
@@ -187,6 +205,10 @@
 }
 #edition .lead-capture .lc-button,
 #edition #shop .lead-capture .lc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: auto;
   margin: 0;
   padding: 12px 20px;
@@ -200,6 +222,8 @@
 }
 #edition .lead-capture .lc-button:hover,
 #edition #shop .lead-capture .lc-button:hover { background: #ffe98a; text-decoration: none; }
+#edition .lead-capture .lc-button:focus-visible,
+#edition #shop .lead-capture .lc-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #edition .lead-capture .lc-consent,
 #edition .lead-capture .lc-privacy,
 #edition #shop .lead-capture .lc-consent,
