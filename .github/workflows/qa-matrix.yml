@@ -1,0 +1,69 @@
+name: QA Matrix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, launch-readiness]
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    name: "page ${{ matrix.path }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        path:
+          - "/"
+          - "/pricing/"
+          - "/contact/"
+          - "/terms/"
+          - "/privacy/"
+          - "/book/"
+          - "/reschedule/"
+          - "/internship-prep/"
+          - "/camps/"
+          - "/rover-lab"
+          - "/launch-simulator"
+          - "/schedule/"
+          - "/coaching/"
+          - "/guides/"
+          - "/aperture-3d.js"
+          - "/hero3d.css"
+          - "/vendor/three.module.js"
+    steps:
+      - name: HTTP 200 on the live site
+        run: |
+          code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 -A "Mozilla/5.0" "https://aperture-technology-group.pages.dev${{ matrix.path }}")
+          echo "${{ matrix.path }} -> $code"
+          test "$code" = "200"
+
+  content:
+    name: "brand, prices, refund policy"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Brand and prices in source
+        run: |
+          grep -q "Aperture School of Technology" index.html
+          for p in 149 179 199; do
+            grep -rq "\$$p" pricing/index.html || { echo "missing \$$p in pricing/index.html"; exit 1; }
+          done
+      - name: Refund wording matches Terms §7
+        run: |
+          if grep -rn "No refunds except where required by law" pricing contact aperture-app.js program-calendar.js; then
+            echo "::error::Refund wording contradicts Terms §7"
+            exit 1
+          fi
+          grep -q "Refunds follow Terms §7" pricing/index.html
+      - name: Live pricing page refund wording
+        if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+        run: |
+          if curl -sL --max-time 20 -A "Mozilla/5.0" https://aperture-technology-group.pages.dev/pricing/ | grep -q "No refunds except where required by law"; then
+            echo "::error::Live pricing page still says 'No refunds except where required by law'"
+            exit 1
+          fi

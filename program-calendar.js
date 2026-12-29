@@ -110,7 +110,7 @@ window.programCalendar = (() => {
           <div class="pc-cost"><strong>${campSeason.amount(c)}</strong><span>Per learner · 6 hours</span></div>
           <a class="pc-main" data-pc-confirm href="${esc(campLink(e.group))}">Request Your Camp Spot →</a>
           <a class="pc-text" href="mailto:aperturelearning@proton.me?subject=Free%2030-minute%20camp%20introduction">Email for a free 30-minute intro →</a>
-          <p class="pc-note">We confirm by email before payment. Switches subject to availability. No refunds except where required by law.</p>
+          <p class="pc-note">We confirm by email before payment. Switches subject to availability. Refunds follow Terms §7: full refund at least 7 days before the first session; 50% refund or full credit 2–7 days before; credit toward a future camp less than 48 hours before.</p>
           <a class="pc-text" href="/camps?project=${encodeURIComponent(track)}&amp;week=${encodeURIComponent(e.group.id)}">View project &amp; camp details →</a>${help}`;
       }
       const fee=e.duration===60?250:300;

@@ -4501,7 +4501,7 @@ window.programCalendar = (() => {
           <div class="pc-cost"><strong>${campSeason.amount(c)}</strong><span>Per learner · 6 hours</span></div>
           <a class="pc-main" data-pc-confirm href="${esc(campLink(e.group))}">Request Your Camp Spot →</a>
           <a class="pc-text" href="mailto:aperturelearning@proton.me?subject=Free%2030-minute%20camp%20introduction">Email for a free 30-minute intro →</a>
-          <p class="pc-note">We confirm by email before payment. Switches subject to availability. No refunds except where required by law.</p>
+          <p class="pc-note">We confirm by email before payment. Switches subject to availability. Refunds follow Terms §7: full refund at least 7 days before the first session; 50% refund or full credit 2–7 days before; credit toward a future camp less than 48 hours before.</p>
           <a class="pc-text" href="/camps?project=${encodeURIComponent(track)}&amp;week=${encodeURIComponent(e.group.id)}">View project &amp; camp details →</a>${help}`;
       }
       const fee=e.duration===60?250:300;
@@ -8782,7 +8782,7 @@ const programsLive=(()=>{
         <details><summary>What does camp tuition include?</summary><p>Three two-hour online sessions for one learner, guided project work, a test plan and a final demonstration. Devices, physical kits and third-party accounts or licenses are separate. Check the project’s setup before registering.</p></details>
         <details><summary>How do we enroll?</summary><p>Choose a three-day session, a daily time and a project. Select Request Your Camp Spot and enter an adult’s email address. We’ll confirm availability by email before payment. Sending a request does not reserve a seat.</p></details>
         <details><summary>Can we start without a live class?</summary><p>Six free browser projects have three short rounds each. Pause and return in the same browser, then save a report. These are independent exercises without a coach. <a href="/camp-studio">Choose a self-paced project →</a></p></details>
-        <details><summary>What if we have a scheduling or equipment question?</summary><p><a href="/contact?topic=camps">An adult can ask privately</a> before making a payment. Review the switch and refund terms before enrolling. No refunds except where required by law. To switch dates or projects, reply to your confirmation email. Your original booking remains in place until the organizer confirms the switch.</p></details>
+        <details><summary>What if we have a scheduling or equipment question?</summary><p><a href="/contact?topic=camps">An adult can ask privately</a> before making a payment. Review the switch and refund terms before enrolling. Refunds follow Terms §7: full refund at least 7 days before the first session; 50% refund or full credit 2–7 days before; credit toward a future camp less than 48 hours before. To switch dates or projects, reply to your confirmation email. Your original booking remains in place until the organizer confirms the switch.</p></details>
        </div>
     </section>`
   }
@@ -8858,7 +8858,7 @@ const programsLive=(()=>{
        </div>
        </div>
        <dialog class="lp-dialog" id="camp-example" aria-labelledby="plan-title"><div class="lp-dialog-tools"><span>Guided project</span><button type="button" data-closeplan aria-label="Close camp plan">Close ×</button></div><div class="lp-dialog-body"></div></dialog>
-       <div class="cl-summary"><div>An adult requests a spot for one project. We confirm the time by email before payment. Switches are allowed subject to availability. No refunds except where required by law.</div><div><a href="#parents" data-family>Meet your coach &amp; FAQs</a><a href="#day-plan" data-day>Sample session</a></div></div>
+       <div class="cl-summary"><div>An adult requests a spot for one project. We confirm the time by email before payment. Switches are allowed subject to availability. Refunds follow Terms §7: full refund at least 7 days before the first session; 50% refund or full credit 2–7 days before; credit toward a future camp less than 48 hours before.</div><div><a href="#parents" data-family>Meet your coach &amp; FAQs</a><a href="#day-plan" data-day>Sample session</a></div></div>
        ${parentGuide()}
        <a class="cl-pass" href="/passport"><span><b>Technology Passport</b> Keep your test results, see the next skill or test into a course.</span><strong>Open dashboard →</strong></a>
        <section class="lp-lead lp-camp-lead">${cover('brickworks','Golden robot on a city delivery course',true)}
