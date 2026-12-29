@@ -1,15 +1,18 @@
-# Wrangler configuration for Cloudflare Pages Functions
-# This configures the /api/subscribe function with D1 binding
+name = "aperture-technology-group"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
 
-name = "aperture-school"
-workers_dev = true
-compatibility_date = "2026-12-29"
+[[d1_databases]]
+binding = "BOOKING_DB"
+database_name = "aperture-reschedule-e7af8d"
+database_id = "41d838e3-bdfe-48db-a611-e464c7c42ecd"
 
-# D1 database binding (free tier)
-[d1_databases]
-# The name "DB" matches the reference in the function code
-DB = "aperture-leads-free"
+[[d1_databases]]
+binding = "GRAPH_DB"
+database_name = "aperture-school-graph"
+database_id = "568cca59-9e8e-40d3-aea9-820d1b76e78c"
 
-# Pages Functions configuration
-[functions]
-api = "./functions/api/subscribe.js"
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "aperture-leads-free"
+database_id = "b2eb57dd-61f3-4ada-b15b-79ab860541ec"

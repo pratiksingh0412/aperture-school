@@ -135,6 +135,38 @@ async function store(db,body,key) {
   return reply(201,{accepted:true,reference:body.id});
 }
 
+// Lead intake: stores the email in LEADS_DB. No IP, user agent or log line is
+// kept; the honeypot field and a global per-minute cap reject bots before any
+// write. Only the email, source tag and a timestamp are stored.
+const EMAIL=/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+let leadsReady=null;
+async function subscribe(request,db){
+  if(typeof db?.prepare!=='function'||typeof db.batch!=='function')return unavailable();
+  if(request.method!=='POST')return reply(405,{error:'method_not_allowed'},{Allow:'POST'});
+  const origin=request.headers.get('origin');
+  const site=request.headers.get('sec-fetch-site');
+  if((origin!==null&&origin!==url_origin(request))||(site&&site!=='same-origin'))return fail(403,'same_origin_required');
+  let body;
+  try{body=await request.json()}catch{return fail(400,'invalid_json')}
+  if(!exact(body,['email','website','source']))return fail(400,'invalid_request');
+  if(typeof body.website!=='string'||body.website.trim()!=='')return fail(403,'spam_detected');
+  const email=body.email;
+  if(typeof email!=='string'||email.length>254||!EMAIL.test(email))return fail(400,'invalid_email');
+  const source=body.source;
+  if(typeof source!=='string'||source.length>32||!/^[a-z0-9][a-z0-9_-]{0,31}$/i.test(source))return fail(400,'invalid_request');
+  leadsReady||=db.prepare('CREATE TABLE IF NOT EXISTS leads(email TEXT PRIMARY KEY,source TEXT,created_at TEXT NOT NULL)').run();
+  if(!await leadsReady.then(()=>true).catch(()=>false))return unavailable();
+  const minute=new Date(Date.now()-60000).toISOString();
+  const flood=await db.prepare('SELECT COUNT(*) AS n FROM leads WHERE created_at>?').bind(minute).first().catch(()=>null);
+  if(!flood)return unavailable();
+  if(flood.n>=30)return fail(429,'intake_busy');
+  const stored=await db.prepare('INSERT INTO leads(email,source,created_at) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING')
+    .bind(email,source,new Date().toISOString()).run().catch(()=>null);
+  if(!stored?.success)return unavailable();
+  return reply(200,{ok:true});
+}
+function url_origin(request){try{return new URL(request.url).origin}catch{return ''}}
+
 export default {
   async fetch(request,env,ctx) {
     try {
@@ -145,6 +177,7 @@ export default {
       if (path!=='/api' && !path.startsWith('/api/')) return await env.ASSETS.fetch(request);
       if (url.protocol!=='https:') return fail(403,'https_required');
       if(path==='/api/graph'||path==='/api/graph/status'||path==='/api/graph/passport.js')return await publicGraph(request,url,env.GRAPH_DB);
+      if(path==='/api/subscribe')return await subscribe(request,env.LEADS_DB);
       const publicKey=path==='/api/reschedule-key';
       if (!publicKey && path!=='/api/reschedule') return fail(404,'not_found');
       if (url.search || url.hash) return fail(400,'invalid_request');
