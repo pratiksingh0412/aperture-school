@@ -55,8 +55,9 @@
     fan52426: { headline: 'Unlock your childs potential with hands-on coding camps starting at 149' },
     fan54299: { headline: 'Aperture School of Technology: Ignite Your Child\'s Digital Potential' },
     fan58010: { headline: 'Turn Your Child\'s Imagination Into Real Apps at Aperture School of Technology' },
+    fan59838: { headline: 'Build Your First Game at Aperture School of Technology Starting at $149' },
   };
-  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154', 'fan98062', 'fan99986', 'fan1842', 'fan3686', 'fan5562', 'fan7426', 'fan9282', 'fan11202', 'fan13054', 'fan14887', 'fan16842', 'fan18702', 'fan20562', 'fan22462', 'fan24282', 'fan26146', 'fan28003', 'fan29906', 'fan31789', 'fan33633', 'fan35557', 'fan39286', 'fan42976', 'fan46726', 'fan48586', 'fan52426', 'fan54299', 'fan58010'];
+  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154', 'fan98062', 'fan99986', 'fan1842', 'fan3686', 'fan5562', 'fan7426', 'fan9282', 'fan11202', 'fan13054', 'fan14887', 'fan16842', 'fan18702', 'fan20562', 'fan22462', 'fan24282', 'fan26146', 'fan28003', 'fan29906', 'fan31789', 'fan33633', 'fan35557', 'fan39286', 'fan42976', 'fan46726', 'fan48586', 'fan52426', 'fan54299', 'fan58010', 'fan59838'];
 
   // FNV-1a 32-bit hash. UUIDs are uniform, so hash % 3 is uniform too.
   function hash(text) {
