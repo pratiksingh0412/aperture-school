@@ -44,8 +44,9 @@
     fan24282: { headline: 'Code Your Child\'s Future with Aperture School of Technology' },
     fan26146: { headline: 'Turn screen time into skill time with expert-led coding camps at Aperture School of Technology' },
     fan28003: { headline: 'Aperture School of Technology Makes Coding Fun for Kids' },
+    fan29906: { headline: 'Start Coding Adventures at Aperture School of Technology' },
   };
-  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154', 'fan98062', 'fan99986', 'fan1842', 'fan3686', 'fan5562', 'fan7426', 'fan9282', 'fan11202', 'fan13054', 'fan14887', 'fan16842', 'fan18702', 'fan20562', 'fan22462', 'fan24282', 'fan26146', 'fan28003'];
+  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154', 'fan98062', 'fan99986', 'fan1842', 'fan3686', 'fan5562', 'fan7426', 'fan9282', 'fan11202', 'fan13054', 'fan14887', 'fan16842', 'fan18702', 'fan20562', 'fan22462', 'fan24282', 'fan26146', 'fan28003', 'fan29906'];
 
   // FNV-1a 32-bit hash. UUIDs are uniform, so hash % 3 is uniform too.
   function hash(text) {
