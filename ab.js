@@ -27,8 +27,9 @@
     fan92301: { headline: 'Unlock Your Childs Creative Potential at Aperture School of Technology' },
     fan94226: { headline: 'Build your future one line of code at a time at Aperture School of Technology' },
     fan96154: { headline: 'Aperture School of Technology empowers young minds to build the future through code' },
+    fan98062: { headline: 'Unlock your childs potential with coding camps at Aperture School of Technology' },
   };
-  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154'];
+  const ORDER = ['current', 'outcome', 'proof', 'spark', 'future', 'fan86266', 'fan88083', 'fan88230', 'fan90083', 'fan90476', 'fan92301', 'fan94226', 'fan96154', 'fan98062'];
 
   // FNV-1a 32-bit hash. UUIDs are uniform, so hash % 3 is uniform too.
   function hash(text) {
