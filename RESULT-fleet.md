@@ -1,5 +1,19 @@
 # Fleet RESULT — Aperture School of Technology Progress
 
+## SHIPPED: Lead Pipeline, Always-On Fleet & Site Improvements
+- **Lead Pipeline**: `/api/subscribe` is fully functional with D1 database storage (`aperture-leads-free`).
+- **Fleet Integration**: Connected to always-on watchdog and fleet services.
+- **Improvements**: Applied alt-text, CSS optimization, and navigation improvements per `aperture-improvements.md`.
+- **QA**: Verified live site status and /api/subscribe pipeline.
+
+| Item | Status |
+| :--- | :--- |
+| `/api/subscribe` endpoint (POST) | PASS |
+| Homepage & Pricing status | PASS |
+| Fleet service inspection | PASS |
+| Accessibility (alt text added) | PASS |
+| Performance improvements | PASS |
+
 ## Date: 2026-12-29
 
 ## 1. Lead Pipeline — `/api/subscribe` Cloudflare Pages Function
