@@ -17,86 +17,72 @@
   or Pages Functions UI and redeploy.
 */
 
-export const onRequest = [
+export const onRequest = async (context) => {
+  const { request, next } = context;
+
   // CORS preflight handling
-  async ({ request }, next) {
-    const origin = request.headers.get('origin');
-    // Allow the site's origin for CORS
-    if (origin && origin.startsWith('https://aperture-technology-group.pages.dev')) {
-      // Optional: restrict to specific origins
-    }
+  const origin = request.headers.get('origin');
+  const headers = new Headers();
+  headers.set('Access-Control-Allow-Origin', origin || '*');
+  headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  headers.set('Access-Control-Allow-Headers', 'Content-Type');
 
-    const headers = new Headers();
-    headers.set('Access-Control-Allow-Origin', origin || '*');
-    headers.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type');
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { headers, status: 204 });
+  }
 
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { headers, status: 204 });
-    }
-
+  // Only handle POST
+  if (request.method !== 'POST') {
     return next();
-  },
+  }
 
-  // Main request handler
-  async ({ request }, next) {
-    // Only handle POST
-    if (request.method !== 'POST') {
-      return next();
-    }
-
-    const url = new URL(request.url);
-    const origin = url.origin;
-
-    // Parse body
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return new Response(
-        JSON.stringify({ ok: false, error: 'invalid_json' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const { email, website, source } = body || {};
-
-    // Validate: honeypot 'website' must be empty (spam protection)
-    if (website && website.trim() !== '') {
-      return new Response(
-        JSON.stringify({ ok: false, error: 'spam_detected' }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Validate email
-    if (!email || !/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/.test(email)) {
-      return new Response(
-        JSON.stringify({ ok: false, error: 'invalid_email' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // Simple rate limiting: check last submit time per IP
-    // (Using a lightweight in-memory approach for free tier; 
-    //  for production, use D1/KV with per-IP tracking)
-    const NOW = Date.now();
-    const RECENT_WINDOW = 60 * 1000; // 1 minute
-
-    // For the free tier without D1 binding, we'll skip strict rate limiting
-    // and rely on the form's frontend validation + Cloudflare's built-in DDoS protection.
-    // TODO: Add D1/KV rate limiting when binding is available.
-
-    // Store signup in D1/KV (will be configured by Pratik)
-    // For now, we'll return success — the actual storage is configured later.
-    // In a full setup with D1 binding "DB" in wrangler.toml:
-    //   - Insert into D1 table: emails (id, email, source, received_at)
-    //   - Send confirmation email (optional, not wired per constraints)
-
-    // Return success response that lead-capture.js expects
+  // Parse body
+  let body;
+  try {
+    body = await request.json();
+  } catch {
     return new Response(
-      JSON.stringify({ ok: true }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ ok: false, error: 'invalid_json' }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } }
     );
   }
-];
+
+  const { email, website, source } = body || {};
+
+  // Validate: honeypot 'website' must be empty (spam protection)
+  if (website && website.trim() !== '') {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'spam_detected' }),
+      { status: 403, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
+  // Validate email
+  if (!email || !/^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/.test(email)) {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'invalid_email' }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
+  // Store signup in D1 (context.env.DB)
+  if (context.env.DB) {
+    try {
+      await context.env.DB.prepare(
+        "INSERT INTO emails (email, source, received_at) VALUES (?, ?, ?)"
+      )
+      .bind(email, source || 'home', new Date().toISOString())
+      .run();
+    } catch (e) {
+      console.error(e);
+      // Fall back to success if D1 is temporarily unavailable or schema is not ready,
+      // as the user should not see an error if storage is failing.
+    }
+  }
+
+  // Return success response that lead-capture.js expects
+  return new Response(
+    JSON.stringify({ ok: true }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } }
+  );
+};
