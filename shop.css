@@ -169,3 +169,5 @@
 #future [hidden]{display:none!important}
 @media(max-width:900px){#future #viewer,#future #stages{grid-template-columns:1fr}#future .models{gap:6px}#future .models i{border-radius:10px}}
 #future .proofArt{aspect-ratio:3.24;background-position:right 48.5%}
+.productPay{display:inline-block;margin-top:.6rem;padding:.55rem .9rem;border-radius:.6rem;background:#183b2e;color:#fff;font-weight:600;text-decoration:none}
+.productPay:hover{background:#0f2820}

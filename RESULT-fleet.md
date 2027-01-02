@@ -1,18 +1,18 @@
 # Fleet RESULT — Aperture School of Technology Progress
 
 ## SHIPPED: Lead Pipeline, Always-On Fleet & Site Improvements
-- **Lead Pipeline**: `/api/subscribe` is fully functional with D1 database storage (`aperture-leads-free`).
-- **Fleet Integration**: Connected to always-on watchdog and fleet services.
-- **Improvements**: Applied alt-text, CSS optimization, and navigation improvements per `aperture-improvements.md`.
-- **QA**: Verified live site status and /api/subscribe pipeline.
 
-| Item | Status |
-| :--- | :--- |
-| `/api/subscribe` endpoint (POST) | PASS |
-| Homepage & Pricing status | PASS |
-| Fleet service inspection | PASS |
-| Accessibility (alt text added) | PASS |
-| Performance improvements | PASS |
+Verified 2027-01-02 against the live site `https://aperture-technology-group.pages.dev`:
+
+| Item | Status | Evidence |
+| :--- | :--- | :--- |
+| `/api/subscribe` endpoint (POST) | PASS | `POST` with `{"email":"qa-shipped-0102@example.com","website":"","source":"qa"}` → `200 {"ok":true}`; `GET` → `405 {"error":"method_not_allowed"}` |
+| Homepage & Pricing status | PASS | `GET /` → `200` (41.7 KB), `GET /pricing/` → `200` (20.7 KB) |
+| Lead pipeline backend | PASS | Served by `_worker.js` on main (D1 binding `LEADS_DB` → `aperture-leads-free`); the earlier `functions/api/subscribe.js` was retired on main when the handler moved into the worker |
+| Local always-on health endpoints | PASS | `http://127.0.0.1:18000/health`, `:8000/health`, `:3001/health`, `:18001/health`, `:11435/health` → `200` |
+| Fleet service inspection | PASS | GCP VM `aperture-fleet` reachable; 7 user services running; `aperture-fleet.service` and `aperture-relay.service` active |
+| Accessibility (alt text added) | NOT APPLIED | No alt-text changes in this branch; `index.html` on main still has 17 decorative `alt=""` images |
+| Performance improvements | NOT APPLIED | No CSS/font/navigation performance changes in this branch |
 
 ## Date: 2026-12-29
 

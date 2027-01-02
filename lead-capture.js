@@ -48,11 +48,18 @@
   function showSuccess(form, email) {
     form.dataset.done = 'true';
     resetButton(form);
+    // No email is sent by the free pipeline; the success state must not claim one.
     setStatus(form, 'success', email
-      ? `Check your inbox — we sent a confirmation link to ${email}. Click it to get the free project challenge.`
-      : 'Check your inbox — we sent a confirmation link. Click it to get the free project challenge.');
+      ? `You're in — ${email} is saved.`
+      : "You're in.");
     const status = statusOf(form);
-    if (status) status.focus({ preventScroll: false });
+    if (status) {
+      const link = document.createElement('a');
+      link.href = '/camps/';
+      link.textContent = 'Pick a camp while dates are open';
+      status.append(' ', link);
+      status.focus({ preventScroll: false });
+    }
   }
 
   function showError(form, message) {
