@@ -830,6 +830,10 @@ const start = () => {
 
   const ensureThreeLoaded = (immediate = false) => {
     if (!state.alive || reducedMotion || state.unavailable || threePromise) return;
+    if (innerWidth <= 820) {
+      enterUnavailableFallback('Showing static rover preview · Open Rover Lab for simulation.', 'Static rover preview · Open Rover Lab');
+      return;
+    }
     if (!probeWebGL()) {
       enterUnavailableFallback();
       return;
