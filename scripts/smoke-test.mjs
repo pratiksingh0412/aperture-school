@@ -42,6 +42,42 @@ async function checkPage(path) {
   }
 }
 
+async function checkAssets(path) {
+  try {
+    let res = await get(path);
+    if ([301, 302, 307, 308].includes(res.status)) {
+      const location = res.headers.get('location');
+      await drain(res);
+      if (!location) return report(path + ' assets', false, 'redirect without location');
+      res = await fetch(new URL(location, BASE + path), { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    }
+    const pageUrl = res.url || BASE + path;
+    const html = await res.text();
+    if (res.status !== 200) return report(path + ' assets', false, 'page status ' + res.status);
+    const refs = new Set();
+    for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)) refs.add(m[1]);
+    for (const m of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/gi)) {
+      const tag = m[0];
+      if (/\brel="(?:stylesheet|icon|preload|modulepreload)"/i.test(tag)) refs.add(m[1]);
+    }
+    const broken = [];
+    for (const ref of refs) {
+      if (ref.startsWith('data:')) continue;
+      let url;
+      try { url = new URL(ref, pageUrl); } catch { broken.push(ref); continue; }
+      if (url.origin !== ORIGIN) continue;
+      const asset = await fetch(url.href, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(() => null);
+      if (!asset) { broken.push(ref); continue; }
+      const status = asset.status;
+      await drain(asset);
+      if (status !== 200) broken.push(ref + ' -> ' + status);
+    }
+    report(path + ' assets', broken.length === 0, broken.length ? broken.slice(0, 3).join(', ') : refs.size + ' refs ok');
+  } catch (err) {
+    report(path + ' assets', false, err.message);
+  }
+}
+
 async function checkKey() {
   try {
     const res = await get('/api/reschedule-key');
@@ -90,6 +126,7 @@ async function checkReschedule() {
 
 console.log('Smoke testing ' + BASE);
 for (const path of ['/', '/pricing/', '/book/', '/privacy/', '/terms/']) await checkPage(path);
+for (const path of ['/', '/camps/', '/contact/', '/book/', '/schedule/']) await checkAssets(path);
 await checkKey();
 await checkPassport();
 await checkReschedule();
